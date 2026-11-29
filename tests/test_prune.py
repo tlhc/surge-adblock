@@ -114,6 +114,27 @@ class JunkTests(unittest.TestCase):
         self.assertTrue(prune.random_looking("459517eb349739b.com"))
         self.assertFalse(prune.random_looking("ads.example.com"))
 
+    def test_cjk_idn_is_not_junk(self):
+        entries = {
+            ".xn--wxtr9fwyxk9c.xn--io0a7i",  # 百度科技.网络
+            ".xn--xhq9mt12cf5v.xn--io0a7i",  # 京东科技.网络
+            ".xn--wxt79hbyb675a.online",     # 百度数据.online
+            ".xn--i7qt52bvsr0u0a.com",       # 雷军科技.com
+            ".xn--cksr0aw0dr1f8n8a1xm.com",  # 电影天堂官网.com
+            ".ads.example.de",
+        }
+        self.assertEqual(self.junk(entries), {".ads.example.de"})
+        self.assertEqual(prune.idna_text("xn--wxtr9fwyxk9c.xn--io0a7i"), "百度科技.网络")
+        self.assertEqual(prune.idna_text("xn--xhq9mt12cf5v.xn--io0a7i"), "京东科技.网络")
+        self.assertEqual(prune.idna_text("xn--wxt79hbyb675a.online"), "百度数据.online")
+        self.assertEqual(prune.idna_text("xn--i7qt52bvsr0u0a.com"), "雷军科技.com")
+        self.assertEqual(prune.idna_text("xn--cksr0aw0dr1f8n8a1xm.com"), "电影天堂官网.com")
+        self.assertTrue(prune.has_cjk("xn--wxtr9fwyxk9c.xn--io0a7i"))
+        self.assertFalse(prune.has_cjk("ads.example.de"))
+        self.assertEqual(self.junk({".xn--.de"}), {".xn--.de"})
+        cached = [entry for entry in prune.load_junk(prune.DATA / "junk.txt") if prune.has_cjk(entry)]
+        self.assertEqual(cached, [])
+
 
     def test_parked_and_cloak_caches(self):
         entries = {".parked.com", "parked.com", ".sst.shop.de", ".keep.com"} | set(GUARDED)
@@ -288,6 +309,24 @@ class DnsClassTests(unittest.TestCase):
         entries = {".adnet.com", "adnet2.com", ".x.adnet.com", ".adnet.cn", ".adnet.com.cn", ".pangolin.com"}
         self.assertEqual(prune.parked_candidates(entries, self.PSL, LOCAL), {"adnet2.com"})
 
+    def test_parked_and_cloak_skip_dead_and_junk(self):
+        entries = {
+            "adnet2.com",
+            "gone.com",
+            "junkapex.com",
+            ".sst.smallshop.de",
+            ".sst.other.de",
+            ".sst.junk.de",
+            ".sst.shop.com",
+        }
+        dead = {".other.de": ("2026-11-01", ""), "gone.com": ("2026-11-01", "")}
+        junk = {".sst.junk.de", "junkapex.com"}
+        self.assertEqual(prune.parked_candidates(entries, self.PSL, LOCAL, dead, junk), {"adnet2.com"})
+        self.assertEqual(
+            prune.cloak_candidates(entries, self.PSL, self.RANKED, LOCAL, dead, junk),
+            {".sst.smallshop.de"},
+        )
+
     def test_vendor_and_parking_matching(self):
         self.assertTrue(prune.is_cloaked(["x.eu.stape.net"]))
         self.assertTrue(prune.is_cloaked(["a.b.c.omtrdc.net", "other.com"]))
@@ -321,6 +360,27 @@ class DnsClassTests(unittest.TestCase):
             entries, self.PSL, None, lookup=self.lookup_for(table), log=lambda *a: None)
         self.assertEqual(parked, {"parked.com"})
         self.assertIsNone(cloaked)
+
+    def test_refresh_dns_classes_skips_pruned_names(self):
+        seen = []
+
+        def lookup(name):
+            seen.append(name)
+            if name in prune.SENTINEL_ALIVE:
+                return ("OK", (), ())
+            return ("OK", ("1.2.3.4",), ())
+
+        entries = {"parked.com", "gone.com", ".sst.smallshop.de", ".sst.junk.de"}
+        dead = {"gone.com": ("2026-11-01", "")}
+        junk = {".sst.junk.de"}
+        parked, cloaked = prune.refresh_dns_classes(
+            entries, self.PSL, self.RANKED, lookup=lookup, log=lambda *a: None, dead=dead, junk=junk)
+        self.assertEqual(parked, set())
+        self.assertEqual(cloaked, set())
+        self.assertIn("parked.com", seen)
+        self.assertIn("sst.smallshop.de", seen)
+        self.assertNotIn("gone.com", seen)
+        self.assertNotIn("sst.junk.de", seen)
 
     def test_sentinel_failure_and_empty_result_abort(self):
         with self.assertRaises(prune.RefreshAborted):
@@ -407,6 +467,28 @@ class RefreshTests(unittest.TestCase):
             self.assertEqual({p.name: p.read_bytes() for p in data.iterdir()}, before)
             self.assertIn("cache kept", out.getvalue())
 
+    def test_dns_refresh_receives_dead_and_junk(self):
+        with tempfile.TemporaryDirectory() as directory:
+            data = Path(directory)
+            write_data(data, dead="gone.com\t2026-11-01\n", junk=".junk.de\n")
+            for name in ("parked.txt", "cloak.txt"):
+                path = data / name
+                path.write_text(path.read_text().replace("2026-11-27", "2026-10-01"))
+            captured = {}
+
+            def fake(entries, psl, ranked, local=(), lookup=None, log=print, dead=None, junk=None):
+                captured["dead"] = set(dead or {})
+                captured["junk"] = set(junk or ())
+                return set(), None
+
+            with patch.object(prune, "DATA", data), \
+                 patch.object(prune, "refresh_dns_classes", side_effect=fake), \
+                 patch.object(prune, "fetch_bytes", side_effect=OSError("offline")), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(prune.refresh(today=TODAY), 0)
+        self.assertEqual(captured["dead"], {"gone.com"})
+        self.assertEqual(captured["junk"], {".junk.de"})
+
     def test_fresh_cache_skips_network(self):
         with tempfile.TemporaryDirectory() as directory:
             data = Path(directory)
@@ -427,7 +509,8 @@ class MergeIntegrationTests(unittest.TestCase):
             data.mkdir()
             base = Path(directory) / "base"
             with patch.object(merge, "fetch_all", return_value=status), patch.object(merge, "OUT", base), \
-                 patch.object(merge, "PRUNE_DIR", data), contextlib.redirect_stdout(io.StringIO()):
+                 patch.object(merge, "PRUNE_DIR", data), contextlib.redirect_stdout(io.StringIO()), \
+                 contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(merge.main(), 0)
             base_lines = set((base / "block.list").read_text().splitlines())
             victims = sorted(l for l in base_lines if l.startswith(".") and not prune.is_kept(l, LOCAL))[:3]
@@ -437,7 +520,8 @@ class MergeIntegrationTests(unittest.TestCase):
             dead = "".join(f"{v}\t2026-11-01\n" for v in victims[:2]) + "".join(f"{v}\t2026-11-01\n" for v in guarded)
             write_data(data, dead=dead, junk="".join(l + "\n" for l in [victims[2]] + exact + guarded))
             with patch.object(merge, "fetch_all", return_value=status), patch.object(merge, "OUT", out), \
-                 patch.object(merge, "PRUNE_DIR", data), contextlib.redirect_stdout(io.StringIO()):
+                 patch.object(merge, "PRUNE_DIR", data), contextlib.redirect_stdout(io.StringIO()), \
+                 contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(merge.main(), 0)
             lines = set((out / "block.list").read_text().splitlines())
             for entry in victims + exact:

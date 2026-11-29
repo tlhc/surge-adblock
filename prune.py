@@ -382,6 +382,25 @@ def foreign(host: str) -> bool:
     return len(tld) == 2 and tld not in KEEP_TLDS
 
 
+CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+
+
+def idna_text(host: str) -> str:
+    """Decode punycode labels. A label that is not IDNA is left unchanged."""
+    labels = []
+    for label in host.lstrip(".").split("."):
+        try:
+            labels.append(label.encode("ascii").decode("idna"))
+        except (UnicodeError, ValueError):
+            labels.append(label)
+    return ".".join(labels)
+
+
+def has_cjk(host: str) -> bool:
+    """True when a decoded label contains a CJK Unified Ideograph."""
+    return bool(CJK_RE.search(idna_text(host)))
+
+
 def covered(host: str, guard: Set[str]) -> bool:
     return any(a in guard for a in ancestors(host))
 
@@ -407,14 +426,14 @@ def junk_candidates(
 
     privacy: hosts from tracking-protection lists (suffix semantics); malware: threat-intel hosts.
     Entries covered by either, suffix rules that would cover a guarded child, tracker-named
-    entries, CN-related entries and kept entries are not junk.
+    entries, CN-related entries, CJK IDN names, and kept entries are not junk.
     """
     local = set(local)
     protected_parents = guard_parents(privacy) | guard_parents(malware)
     out: Set[str] = set()
     for entry in entries:
         host = entry.lstrip(".")
-        if is_kept(entry, local) or not (foreign(host) or random_looking(host)):
+        if is_kept(entry, local) or has_cjk(host) or not (foreign(host) or random_looking(host)):
             continue
         if host.rsplit(".", 1)[-1] in CN_TLDS or CN_RE.search(host):
             continue
@@ -676,15 +695,31 @@ def refresh_dead(entries: Set[str], psl: PublicSuffixes, today: dt.date, clients
     return update_dead(old, probes, first, second, today)
 
 
+def cached_pruned(entry: str, dead: Optional[Dead], junk: Set[str]) -> bool:
+    """True when entry is already omitted by the dead or junk cache."""
+    if entry in junk:
+        return True
+    return bool(dead) and is_dead(entry, dead)
+
+
 def cloak_candidates(
-    entries: Iterable[str], psl: PublicSuffixes, ranked: Set[str], local: Iterable[str] = ()
+    entries: Iterable[str],
+    psl: PublicSuffixes,
+    ranked: Set[str],
+    local: Iterable[str] = (),
+    dead: Optional[Dead] = None,
+    junk: Optional[Iterable[str]] = None,
 ) -> Set[str]:
     """Subdomain entries of a site on a non-US country-code TLD outside the Tranco top million.
 
-    Generic TLDs (.com, .net, .org, ...) and CN or nearby regions are never candidates."""
+    Generic TLDs (.com, .net, .org, ...) and CN or nearby regions are never candidates.
+    Names already listed in dead or junk are skipped."""
     local = set(local)
+    junk_set = set(junk or ())
     out: Set[str] = set()
     for entry in entries:
+        if cached_pruned(entry, dead, junk_set):
+            continue
         host = entry.lstrip(".")
         registered = psl.registered(host)
         if registered is None or registered == host or registered in ranked or is_kept(entry, local):
@@ -696,17 +731,26 @@ def cloak_candidates(
     return out
 
 
-def parked_candidates(entries: Iterable[str], psl: PublicSuffixes, local: Iterable[str] = ()) -> Set[str]:
+def parked_candidates(
+    entries: Iterable[str],
+    psl: PublicSuffixes,
+    local: Iterable[str] = (),
+    dead: Optional[Dead] = None,
+    junk: Optional[Iterable[str]] = None,
+) -> Set[str]:
     """Exact entries that name a registered domain itself, excluding CN-related and kept ones.
 
     Suffix rules are not candidates: an apex parking address does not prove its children are parked.
+    Names already listed in dead or junk are skipped.
     """
     local = set(local)
+    junk_set = set(junk or ())
     return {
         entry for entry in entries
         if not entry.startswith(".")
         and psl.registered(entry) == entry
         and not is_kept(entry, local) and not CN_RE.search(entry) and entry.rsplit(".", 1)[-1] not in CN_TLDS
+        and not cached_pruned(entry, dead, junk_set)
     }
 
 
@@ -725,14 +769,19 @@ def refresh_dns_classes(
     local: Iterable[str] = (),
     lookup: Optional[Callable] = None,
     log=print,
+    dead: Optional[Dead] = None,
+    junk: Optional[Iterable[str]] = None,
 ) -> Tuple[Set[str], Optional[Set[str]]]:
-    """(parked entries, cloaked entries); cloaked is None without the ranked list. One lookup per host."""
+    """(parked entries, cloaked entries); cloaked is None without the ranked list. One lookup per host.
+
+    Names already listed in dead or junk are not queried.
+    """
     lookup = lookup or Doh(*RESOLVERS[0]).lookup
     for name in SENTINEL_ALIVE:
         if lookup(name)[0] != "OK":
             raise RefreshAborted(f"sentinel {name} did not resolve")
-    parked_c = parked_candidates(entries, psl, local)
-    cloak_c = cloak_candidates(entries, psl, ranked, local) if ranked else set()
+    parked_c = parked_candidates(entries, psl, local, dead, junk)
+    cloak_c = cloak_candidates(entries, psl, ranked, local, dead, junk) if ranked else set()
     names = sorted({e.lstrip(".") for e in parked_c | cloak_c})
     answers: Dict[str, Tuple[str, ...]] = {}
 
@@ -873,7 +922,10 @@ def refresh(force: bool = False, today: Optional[dt.date] = None) -> int:
             except (OSError, ValueError, zipfile.BadZipFile) as error:
                 ranked = None
                 report.append(f"cloak.txt refresh skipped, cache kept ({error})")
-            parked, cloaked = refresh_dns_classes(entries, PublicSuffixes(), ranked, local)
+            parked, cloaked = refresh_dns_classes(
+                entries, PublicSuffixes(), ranked, local,
+                dead=load_dead(dead_path), junk=load_junk(junk_path),
+            )
             write_entries(DATA / "parked.txt", parked, today)
             report.append(f"parked.txt refreshed: {len(parked)} entries")
             if cloaked is not None:
