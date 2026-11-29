@@ -481,6 +481,16 @@ class MergeTests(unittest.TestCase):
             "||selector._domainkey.example.com^",
         ):
             self.assertIsNone(merge.line_to_host(line, "adblock"), line)
+        for line in (
+            "ads.example.com",
+            ".ads.example.com",
+            "DOMAIN,ads.example.com",
+            "DOMAIN-SUFFIX,ads.example.com",
+        ):
+            self.assertIsNone(merge.line_to_host(line, "adblock"), line)
+        self.assertEqual(merge.line_to_host("ads.example.com", "domainset"), "ads.example.com")
+        self.assertEqual(merge.line_to_host("DOMAIN,ads.example.com", "domainset"), "ads.example.com")
+        self.assertEqual(merge.line_to_host("DOMAIN-SUFFIX,ads.example.com", "domainset"), ".ads.example.com")
         self.assertIsNone(merge.line_to_host("DOMAIN,selector._domainkey.example.com", "domainset"))
         self.assertFalse(merge.is_valid_host("selector._domainkey.example.com"))
         self.assertFalse(merge.is_valid_host("foo.-bar.com"))

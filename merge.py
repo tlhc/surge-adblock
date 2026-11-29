@@ -341,11 +341,13 @@ def line_to_host(line: str, kind: str) -> Optional[str]:
             if not s:
                 return None
 
-    # AdGuard ||host^
+    # AdGuard ||host^ . Other lines in an adblock source are not hosts.
     m = ADG_RE.match(s)
     if m:
         h = m.group(1).lower().rstrip(".")
         return f".{h}" if is_valid_host(h) else None
+    if kind == "adblock":
+        return None
 
     # Surge/Clash typed rule
     m = RULE_RE.match(s)
