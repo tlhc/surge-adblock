@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Refresh dead-host and junk caches
+      - name: Refresh prune caches
         run: python3 prune.py refresh
         timeout-minutes: 100
         continue-on-error: true

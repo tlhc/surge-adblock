@@ -704,7 +704,9 @@ def main() -> int:
     print(f"  block: {n_rec}")
     print(f"  service filter removed: {len(service_removed)}")
     print(f"  short-root filter removed: {len(short_roots_removed)}")
-    prune.summary(f"prune: omitted {pruned['dead']} dead and {pruned['junk']} junk hosts; block.list {n_rec}")
+    prune.summary(
+        "prune: omitted " + ", ".join(f"{count} {label}" for label, count in pruned.items()) + f" hosts; block.list {n_rec}"
+    )
     if short_roots_removed:
         print("  " + ", ".join(sorted(short_roots_removed)))
     return 0
