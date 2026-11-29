@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import datetime as dt
 import ipaddress
+import os
 import re
 import ssl
 import sys
@@ -170,6 +171,93 @@ def fetch_all() -> Dict[str, dict]:
 
 
 # ---------------------------------------------------------------------------
+# Source freshness. A stale header warns; it does not stop generation.
+# ---------------------------------------------------------------------------
+STALE_SOURCE_DAYS = 30
+_MONTHS = {
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+    "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+}
+_FRESHNESS_RE = re.compile(r"(?:last modified|updated)\s*[:=]\s*(.+)", re.IGNORECASE)
+
+
+def _safe_date(year: int, month: int, day: int) -> Optional[dt.date]:
+    try:
+        return dt.date(year, month, day)
+    except ValueError:
+        return None
+
+
+def _parse_header_date(text: str) -> Optional[dt.date]:
+    """Date from an ISO value, a `DD Mon YYYY` value, or a compact YYYYMMDD timestamp."""
+    match = re.search(r"(\d{4})-(\d{2})-(\d{2})", text)
+    if match:
+        return _safe_date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+    match = re.search(r"(\d{1,2}) ([A-Za-z]{3}) (\d{4})", text)
+    if match:
+        month = _MONTHS.get(match.group(2).lower())
+        if month:
+            return _safe_date(int(match.group(3)), month, int(match.group(1)))
+    match = re.search(r"(?<!\d)(\d{4})(\d{2})(\d{2})(?:\d{6})?(?!\d)", text)
+    if match:
+        return _safe_date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+    return None
+
+
+def source_header_date(path: Path) -> Optional[dt.date]:
+    """Date from a Last modified, UPDATED, or ISO date header, if the file has one."""
+    header: List[str] = []
+    try:
+        with path.open("r", encoding="utf-8", errors="replace") as handle:
+            for index, line in enumerate(handle):
+                if index >= 40:
+                    break
+                text = line.strip()
+                if not text:
+                    continue
+                if text[0] not in "#!":
+                    break
+                header.append(text)
+    except OSError:
+        return None
+    for line in header:
+        match = _FRESHNESS_RE.search(line)
+        if match:
+            found = _parse_header_date(match.group(1))
+            if found:
+                return found
+    for line in header:
+        found = _parse_header_date(line)
+        if found:
+            return found
+    return None
+
+
+def warn_stale_sources(status: Dict[str, dict], today: Optional[dt.date] = None) -> List[str]:
+    """Warn on stderr and $GITHUB_STEP_SUMMARY when a used source is more than 30 days old."""
+    today = today or dt.datetime.now(SGT).date()
+    notes: List[str] = []
+    for key, st in status.items():
+        path = st.get("path")
+        if not path:
+            continue
+        updated = source_header_date(Path(path))
+        if updated is None:
+            continue
+        age = (today - updated).days
+        if age > STALE_SOURCE_DAYS:
+            label = st.get("label") or key
+            notes.append(f"::warning::{label} is {age} days old ({updated.isoformat()})")
+    for note in notes:
+        print(note, file=sys.stderr)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if notes and summary:
+        with open(summary, "a", encoding="utf-8") as handle:
+            handle.write("\n".join(notes) + "\n\n")
+    return notes
+
+
+# ---------------------------------------------------------------------------
 # Normalization: lowercase, leading dot for suffix rules
 # ---------------------------------------------------------------------------
 COMMENT_RE = re.compile(r"^\s*(#|!|//)")
@@ -320,7 +408,7 @@ def fold_suffixes(hosts: Iterable[str]) -> Set[str]:
 # Bare 2-label names whose only label is a generic ad/tracker word.
 # A leading-dot DOMAIN-SET line would block every subdomain of that name.
 # Exact members only — do not drop longer hosts that merely contain these words.
-# Applied after suffix fold, so folded children of a dropped root are not re-added.
+# Removed before suffix folding, so child hosts of a denied root stay.
 SHORT_ROOT_DENY = frozenset(
     {
         "ad.com",
@@ -397,6 +485,7 @@ SERVICE_EXACT_DENY = frozenset(
         "janapi.jd.com",
         "ju.taobao.com",
         "kepler.jd.com",
+        "license.vod2.myqcloud.com",
         "mapi.m.jd.com",
         "nexus.officeapps.live.com",
         "nexusrules.officeapps.live.com",
@@ -416,6 +505,7 @@ SERVICE_EXACT_DENY = frozenset(
         "syndication.twitter.com",
         "syndication.x.com",
         "szlong.weixin.qq.com",
+        "vpp-license-proxy.aliyuncs.com",
         "widget.weibo.com",
         "widgets.twimg.com",
     }
@@ -582,11 +672,31 @@ BLOCK_SOURCES = (
 )
 
 
+def cn_related(host: str) -> bool:
+    """True when host uses a CN TLD or matches the CN keyword list in prune.CN_RE."""
+    bare = host.lstrip(".")
+    return bare.rsplit(".", 1)[-1] in prune.CN_TLDS or bool(prune.CN_RE.search(bare))
+
+
+def filter_advertising_lite(hosts: Iterable[str]) -> Set[str]:
+    """Drop non-CN exact entries from archived BM7 AdvertisingLite.
+
+    Leading-dot suffix rules and CN-related exact entries stay.
+    """
+    return {host for host in hosts if host.startswith(".") or cn_related(host)}
+
+
 def build_block_set(loaded: Dict[str, Set[str]]) -> Tuple[Set[str], Set[str], Set[str]]:
-    """Merge, exclude protected services, suffix-fold. Returns (hosts, service_removed, short_roots_removed)."""
+    """Merge, exclude protected services, drop short roots, then suffix-fold.
+
+    Returns (hosts, service_removed, short_roots_removed).
+    """
     rec: Set[str] = set()
     for key in BLOCK_SOURCES:
-        rec |= loaded[key]
+        hosts = loaded[key]
+        if key == "advertising_lite":
+            hosts = filter_advertising_lite(hosts)
+        rec |= hosts
     rec = {
         h for h in rec
         if not any(
@@ -600,8 +710,9 @@ def build_block_set(loaded: Dict[str, Set[str]]) -> Tuple[Set[str], Set[str], Se
     rec, service_removed = drop_service_hosts(rec)
     rec.update(LOCAL_SUFFIX_HOSTS)
     rec.update(LOCAL_EXACT_HOSTS)
+    # Before suffix folding, so child hosts of a denied short root stay.
+    rec, short_roots_removed = drop_short_roots(rec)
     rec_folded = fold_suffixes(rec)
-    rec_folded, short_roots_removed = drop_short_roots(rec_folded)
     return rec_folded, service_removed, short_roots_removed
 
 
@@ -633,6 +744,7 @@ def main() -> int:
             )
         return 1
 
+    warn_stale_sources(status)
     rec_folded, service_removed, short_roots_removed = build_block_set(loaded)
     rec_folded, pruned = prune.apply(rec_folded, PRUNE_DIR, LOCAL_SUFFIX_HOSTS | LOCAL_EXACT_HOSTS)
 

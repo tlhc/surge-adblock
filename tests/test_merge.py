@@ -1,5 +1,7 @@
 import contextlib
+import datetime as dt
 import io
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -126,6 +128,144 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(folded, {".pay.com"})
         self.assertEqual(kept, set())
         self.assertEqual(removed, {".pay.com"})
+
+    def test_short_roots_removed_before_fold(self):
+        loaded = {key: set() for key in merge.BLOCK_SOURCES}
+        loaded["anti_ad"] = {
+            ".ad.page",
+            ".cdn.ad.page",
+            ".stat.pl",
+            "s4.hit.stat.pl",
+            ".analytics.com",
+            ".google.analytics.com",
+            ".doubleclick.net",
+        }
+        hosts, _, removed = merge.build_block_set(loaded)
+        self.assertEqual(removed, {".ad.page", ".stat.pl", ".analytics.com"})
+        for entry in (".cdn.ad.page", "s4.hit.stat.pl", ".google.analytics.com", ".doubleclick.net"):
+            self.assertIn(entry, hosts)
+        for name in ("ad.page", "stat.pl", "analytics.com"):
+            self.assertNotIn(name, hosts)
+            self.assertNotIn("." + name, hosts)
+
+    def test_player_license_endpoints_excluded(self):
+        for name in ("license.vod2.myqcloud.com", "vpp-license-proxy.aliyuncs.com"):
+            self.assertIn(name, merge.SERVICE_EXACT_DENY)
+            self.assertTrue(merge.service_excluded(name))
+            self.assertTrue(merge.service_excluded("." + name))
+            self.assertFalse(merge.service_excluded("cdn." + name))
+        loaded = {key: set() for key in merge.BLOCK_SOURCES}
+        loaded["onehosts_lite"] = {
+            ".license.vod2.myqcloud.com",
+            ".vpp-license-proxy.aliyuncs.com",
+            ".cdn.license.vod2.myqcloud.com",
+            ".ads.example.com",
+        }
+        hosts, removed, _ = merge.build_block_set(loaded)
+        self.assertIn(".ads.example.com", hosts)
+        self.assertIn(".cdn.license.vod2.myqcloud.com", hosts)
+        self.assertNotIn(".license.vod2.myqcloud.com", hosts)
+        self.assertNotIn(".vpp-license-proxy.aliyuncs.com", hosts)
+        self.assertIn(".license.vod2.myqcloud.com", removed)
+        self.assertIn(".vpp-license-proxy.aliyuncs.com", removed)
+
+    def test_advertising_lite_drops_non_cn_exact(self):
+        hosts = {
+            ".doubleclick.net",
+            "proofpoint.com",
+            "37signals.com",
+            "bufferapp.com",
+            "91mobiles.com",
+            "axept.io",
+            "avis-verifies.com",
+            "autopilothq.com",
+            "hccwwz.cn",
+            "baidu-ads.com",
+            "360yield.com",
+            ".example.cn",
+            "s4.hit.stat.pl",
+        }
+        self.assertEqual(
+            merge.filter_advertising_lite(hosts),
+            {".doubleclick.net", "hccwwz.cn", "baidu-ads.com", "360yield.com", ".example.cn"},
+        )
+        self.assertTrue(merge.cn_related("hccwwz.cn"))
+        self.assertTrue(merge.cn_related("baidu-ads.com"))
+        self.assertTrue(merge.cn_related(".qq.com"))
+        self.assertFalse(merge.cn_related("proofpoint.com"))
+        parsed = merge.parse_hosts(merge.SOURCES / "bm7_advertising_lite_domain.list", "domainset")
+        filtered = merge.filter_advertising_lite(parsed)
+        for host in (
+            "proofpoint.com",
+            "37signals.com",
+            "bufferapp.com",
+            "91mobiles.com",
+            "axept.io",
+            "avis-verifies.com",
+            "autopilothq.com",
+        ):
+            self.assertIn(host, parsed)
+            self.assertNotIn(host, filtered)
+        self.assertIn(".doubleclick.net", filtered)
+        self.assertNotIn("s4.hit.stat.pl", filtered)
+        self.assertTrue(any(not host.startswith(".") and merge.cn_related(host) for host in filtered))
+        self.assertTrue(all(host in filtered for host in parsed if host.startswith(".") or merge.cn_related(host)))
+        self.assertTrue(all(
+            host not in filtered for host in parsed if not host.startswith(".") and not merge.cn_related(host)
+        ))
+
+    def test_source_header_dates(self):
+        expect = {
+            "anti_ad_surge2.txt": dt.date(2026, 11, 29),
+            "bm7_advertising_lite_domain.list": dt.date(2025, 12, 8),
+            "bm7_httpdns.list": dt.date(2025, 6, 6),
+            "hagezi_normal_onlydomains.txt": dt.date(2026, 11, 28),
+            "hagezi_popupads_onlydomains.txt": dt.date(2026, 11, 28),
+            "hagezi_doh_domains.txt": dt.date(2026, 11, 28),
+            "onehosts_lite_adblock.txt": dt.date(2026, 9, 3),
+            "geekdada_tracking_protection_filter.txt": None,
+            "hagezi_doh_ipv4.txt": None,
+        }
+        for name, found in expect.items():
+            self.assertEqual(merge.source_header_date(merge.SOURCES / name), found, name)
+
+    def test_stale_source_warning(self):
+        today = dt.date(2026, 11, 29)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fresh = root / "fresh.txt"
+            edge = root / "edge.txt"
+            stale = root / "stale.txt"
+            iso = root / "iso.txt"
+            nodate = root / "nodate.txt"
+            fresh.write_text("# Last modified: 28 Nov 2026 23:24 UTC\n.example.com\n")
+            edge.write_text("# UPDATED: 2026-10-30 00:00:00\n.example.com\n")
+            stale.write_text("# UPDATED: 2025-12-08 02:03:36\nproofpoint.com\n")
+            iso.write_text("! Last modified: 2026-09-03T12:23:55.742Z\n||a.com^\n")
+            nodate.write_text(".example.com\n")
+            self.assertEqual((today - dt.date(2026, 10, 30)).days, 30)
+            status = {
+                "fresh": {"ok": True, "path": fresh, "label": "fresh list"},
+                "edge": {"ok": True, "path": edge, "label": "edge list"},
+                "stale": {"ok": True, "path": stale, "label": "BM7 AdvertisingLite_Domain"},
+                "iso": {"ok": True, "path": iso, "label": "1Hosts Lite"},
+                "nodate": {"ok": True, "path": nodate, "label": "no date"},
+                "missing": {"ok": False, "path": None, "label": "missing"},
+            }
+            summary = root / "summary.md"
+            with patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(summary)}):
+                with contextlib.redirect_stderr(io.StringIO()) as err:
+                    notes = merge.warn_stale_sources(status, today)
+            text = err.getvalue()
+            self.assertEqual(notes, [
+                "::warning::BM7 AdvertisingLite_Domain is 356 days old (2025-12-08)",
+                "::warning::1Hosts Lite is 87 days old (2026-09-03)",
+            ])
+            self.assertEqual(text, "\n".join(notes) + "\n")
+            self.assertEqual(summary.read_text(), "\n".join(notes) + "\n\n")
+            self.assertNotIn("fresh list", text)
+            self.assertNotIn("edge list", text)
+            self.assertNotIn("no date", text)
 
     def test_service_exclusions_keep_specific_hosts(self):
         hosts = {
@@ -358,7 +498,7 @@ class MergeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with patch.object(merge, "fetch_all", return_value=status), patch.object(merge, "OUT", Path(directory)), \
                  patch.object(merge, "PRUNE_DIR", Path(directory) / "no-prune"):
-                with contextlib.redirect_stdout(io.StringIO()):
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                     self.assertEqual(merge.main(), 0)
             block_text = (Path(directory) / "block.list").read_text()
             lines = set(block_text.splitlines())
@@ -445,8 +585,24 @@ class MergeTests(unittest.TestCase):
                 ".ads.twitter.com",
                 ".ads.x.com",
                 ".ad.weibo.com",
+                ".cdn.ad.page",
+                ".google.analytics.com",
             ):
                 self.assertIn(entry, lines)
+            for host in (
+                "proofpoint.com",
+                "37signals.com",
+                "bufferapp.com",
+                "91mobiles.com",
+                "axept.io",
+                "avis-verifies.com",
+                "autopilothq.com",
+                "ad.page",
+                "analytics.com",
+                "stat.pl",
+            ):
+                self.assertNotIn(host, lines)
+                self.assertNotIn("." + host, lines)
             functional = {
                 "img2.360buyimg.com",
                 "static-alias-1.360buyimg.com",
@@ -501,6 +657,9 @@ class MergeTests(unittest.TestCase):
                         continue
                     suffix = parsed.startswith(".")
                     host = parsed[1:] if suffix else parsed
+                    if sourceFile == "bm7_advertising_lite_domain.list" and not suffix and not merge.cn_related(host):
+                        self.assertNotIn(parsed, lines)
+                        continue
                     # parents includes host, so a suffix source requires "." + host or a suffix ancestor.
                     parents = {".".join(host.split(".")[i:]) for i in range(len(host.split(".")) - 1)}
                     if merge.service_excluded(host) or parents & merge.SHORT_ROOT_DENY or parents & {"safebrowsing.googleapis.com", "safebrowsing.urlsec.qq.com"}:
