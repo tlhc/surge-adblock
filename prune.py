@@ -6,7 +6,6 @@ merge.py calls apply() after suffix folding. apply() only reads cached files:
 
   data/dead.txt    names that did not resolve (NXDOMAIN on two DoH resolvers)
   data/junk.txt    foreign-ccTLD / IDN / random-looking ad entries
-  data/parked.txt  exact registered-domain entries whose address is a parking lander
   data/cloak.txt   first-party subdomains of small non-US ccTLD sites that CNAME to a tracking vendor
 
 `python3 prune.py refresh` rewrites the caches at most once every REFRESH_DAYS
@@ -17,7 +16,7 @@ dead.txt rows are tab separated: name, first NXDOMAIN date, optional alive-since
   .zone.tld   registered domain is NXDOMAIN: every suffix or exact entry under it is dead
   host.tld    exact host is NXDOMAIN: dead for an exact entry only (an NXDOMAIN apex of a
               suffix entry can still have resolvable children)
-A row is dropped only after the name has resolved on every check for DEAD_RETURN_DAYS.
+A row is removed when the name resolves (OK) on either resolver.
 """
 
 from __future__ import annotations
@@ -42,7 +41,6 @@ from typing import Callable, Dict, Iterable, List, Optional, Set, Tuple
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 REFRESH_DAYS = 7
-DEAD_RETURN_DAYS = 30
 STALE_WARN_DAYS = 21
 
 RESOLVERS = (("cloudflare-dns.com", "/dns-query"), ("dns.alidns.com", "/dns-query"))
@@ -70,14 +68,17 @@ TRACKER_RE = re.compile(
     r"analytic|metric|telemetr|track|stat\b|stats|pixel|beacon|collect|insight|sgtm|gtm|tagging|matomo|"
     r"piwik|umami|plausible|segment|sst\b|smetrics|measure|\blogs?\b|metrika|heatmap|rum\b|events?\b"
 )
-# Mainland China brand names and TLDs: never pruned as junk.
-CN_RE = re.compile(
-    r"qq|baidu|alibaba|aliyun|alicdn|taobao|tmall|xiaomi|miui|huawei|hicloud|oppo|heytap|vivo|"
-    r"bytedance|snssdk|toutiao|douyin|kuaishou|weibo|sina|sohu|163|126\.net|netease|jd\.com|360|"
-    r"iqiyi|youku|bilibili|zhihu|xiaohongshu|pinduoduo|meituan|umeng|getui|jpush|mob\.com|gdt|"
-    r"sogou|cnzz|tencent|wechat|weixin|alipay|amap|autonavi|ximalaya|kugou|kuwo|miaozhen|admaster|"
-    r"myqcloud|dbankcloud|hispace|71\.am"
+# Mainland China brand labels and a few multi-label domains. Tokens match a whole
+# label (or the whole domain), so substrings such as "qq" inside 0hqq3dnjf.com do not.
+_CN_LABELS = (
+    "163|360|admaster|alibaba|alicdn|alipay|aliyun|amap|autonavi|baidu|bilibili|bytegecko|"
+    "bytedance|cnzz|dbankcloud|douyin|gdt|getui|heytap|hicloud|hispace|huawei|iqiyi|jpush|"
+    "kuaishou|kugou|kuwo|meituan|miaozhen|miui|myqcloud|netease|oppo|pinduoduo|qq|sina|"
+    "snssdk|sogou|sohu|taobao|tencent|tmall|toutiao|umeng|vivo|wechat|weibo|weixin|"
+    "xiaohongshu|xiaomi|ximalaya|youku|zhihu"
 )
+_CN_DOMAINS = r"126\.net|71\.am|jd\.com|mob\.com"
+CN_RE = re.compile(rf"(?:^|\.)(?:{_CN_LABELS})(?:\.|$)|(?:^|\.)(?:{_CN_DOMAINS})(?:\.|$)")
 CN_TLDS = frozenset({"cn", "hk", "tw", "mo"})
 # Regions whose small sites are not treated as irrelevant by the cloak rule.
 HOME_TLDS = CN_TLDS | frozenset("sg my jp kr th vn id ph".split())
@@ -175,6 +176,33 @@ KEEP_TLDS = CN_TLDS | frozenset(
     "pw vc ms so im is ag bz mn nu fo st tk ml ga cf gq".split()
 )
 
+# Well-known ad parents. Junk pruning does not drop these names or their subdomains.
+AD_PARENT_HOSTS = frozenset(
+    {
+        "adv.yandex.ru",
+        "ads.yandex.ru",
+        "advertising.yandex.ru",
+        "an.yandex.ru",
+        "chinaliftoff-creatives.io",
+        "clck.yandex.ru",
+        "direct.yandex.ru",
+        "tiktokv.eu",
+        "tiktokw.eu",
+    }
+)
+
+
+def ad_parent_protected(entry: str) -> bool:
+    """True for a known ad parent, a name under one, doubleclick.*, or adservice.google.*."""
+    host = entry.lstrip(".").lower()
+    if any(host == name or host.endswith("." + name) for name in AD_PARENT_HOSTS):
+        return True
+    labels = host.split(".")
+    if "doubleclick" in labels:
+        return True
+    return any(labels[i] == "adservice" and labels[i + 1] == "google" for i in range(len(labels) - 1))
+
+
 # Dedicated tracking vendors that sites reach through a CNAME on their own domain
 # (first-party tagging, server-side GTM hosting, email click tracking, affiliate redirects).
 CLOAK_VENDORS = frozenset(
@@ -184,20 +212,6 @@ CLOAK_VENDORS = frozenset(
     "xray-superpixel.com greylabeldelivery.com nc0.co goatcounter.com at-o.net wizaly.com actionlink.jp "
     "wt-eu02.net parsely.com dataunlocker.com ebis.ne.jp oghub.io emtag.net kib.hu piwik.pro".split()
 )
-# Addresses of domain-parking and for-sale landers (Afternic/GoDaddy, HugeDomains, Sedo, Trellian,
-# Namecheap, expired-domain redirectors). A domain that resolves only here serves nothing to block.
-PARKING_IPS = frozenset(
-    "5.78.156.59 5.161.47.86 5.161.230.87 13.223.25.84 13.248.169.48 13.248.213.45 15.197.172.60 "
-    "15.197.212.58 44.232.173.249 44.233.250.75 46.62.237.138 49.13.50.5 52.38.196.63 52.40.42.113 "
-    "52.223.13.41 54.243.117.197 76.223.54.146 76.223.67.189 88.198.116.121 103.224.182.208 "
-    "103.224.182.210 103.224.182.212 103.224.182.213 103.224.182.214 103.224.182.215 103.224.182.216 "
-    "103.224.182.217 103.224.182.238 103.224.182.246 103.224.182.248 103.224.182.251 103.224.182.252 "
-    "103.224.182.253 103.224.212.142 103.224.212.210 103.224.212.211 103.224.212.213 103.224.212.214 "
-    "104.219.250.37 154.41.70.19 157.90.33.73 157.90.33.74 195.201.128.179 203.161.32.252 "
-    "207.148.248.143".split()
-)
-
-
 # ---------------------------------------------------------------------------
 # Public suffix list (single-label rules omitted; unknown TLD is a suffix by default)
 # ---------------------------------------------------------------------------
@@ -207,7 +221,7 @@ class PublicSuffixes:
         self.wild: Set[str] = set()
         self.exceptions: Set[str] = set()
         for line in path.read_text(encoding="utf-8").splitlines():
-            line = line.strip()
+            line = line.strip().lower()
             if not line or line.startswith("//"):
                 continue
             if line.startswith("!"):
@@ -233,7 +247,7 @@ class PublicSuffixes:
 
     def registered(self, host: str) -> Optional[str]:
         """eTLD+1 of host, or None when host is itself a public suffix."""
-        labels = host.split(".")
+        labels = host.strip(".").lower().split(".")
         k = self.suffix_labels(labels)
         return None if len(labels) <= k else ".".join(labels[-(k + 1):])
 
@@ -290,7 +304,6 @@ def load_junk(path: Path) -> Set[str]:
 
 ENTRY_CACHES = {
     "junk.txt": "Foreign-ccTLD, IDN or random-looking ad entries (see prune.py)",
-    "parked.txt": "Entries that resolve only to domain-parking landers (see prune.py)",
     "cloak.txt": "First-party tracker subdomains of small sites (see prune.py)",
 }
 
@@ -334,7 +347,7 @@ def is_dead(entry: str, dead: Dead) -> bool:
 
 
 def apply(entries: Set[str], data_dir: Path, local: Iterable[str] = ()) -> Tuple[Set[str], Dict[str, int]]:
-    """Drop cached dead, junk, parked and cloaked entries; returns (kept, counts)."""
+    """Drop cached dead, junk, and cloaked entries; returns (kept, counts)."""
     local = set(local)
     dead = load_dead(data_dir / "dead.txt")
     caches = [(name[:-4], load_junk(data_dir / name)) for name in ENTRY_CACHES]
@@ -347,9 +360,11 @@ def apply(entries: Set[str], data_dir: Path, local: Iterable[str] = ()) -> Tuple
             counts["dead"] += 1
         else:
             for label, cache in caches:
-                # A parked apex does not prove children of a suffix rule are parked.
-                if entry in cache and not (label == "parked" and entry.startswith(".")):
-                    counts[label] += 1
+                if entry in cache:
+                    if label == "junk" and ad_parent_protected(entry):
+                        kept.add(entry)
+                    else:
+                        counts[label] += 1
                     break
             else:
                 kept.add(entry)
@@ -376,9 +391,11 @@ def random_looking(host: str) -> bool:
 
 
 def foreign(host: str) -> bool:
-    tld = host.rsplit(".", 1)[-1]
-    if tld.startswith("xn--") or not host.isascii():
+    """True for a non-ASCII name, any punycode label, or a non-kept two-letter TLD."""
+    labels = host.split(".")
+    if any(label.startswith("xn--") for label in labels) or not host.isascii():
         return True
+    tld = labels[-1]
     return len(tld) == 2 and tld not in KEEP_TLDS
 
 
@@ -433,7 +450,12 @@ def junk_candidates(
     out: Set[str] = set()
     for entry in entries:
         host = entry.lstrip(".")
-        if is_kept(entry, local) or has_cjk(host) or not (foreign(host) or random_looking(host)):
+        if (
+            is_kept(entry, local)
+            or ad_parent_protected(entry)
+            or has_cjk(host)
+            or not (foreign(host) or random_looking(host))
+        ):
             continue
         if host.rsplit(".", 1)[-1] in CN_TLDS or CN_RE.search(host):
             continue
@@ -552,6 +574,15 @@ class Doh:
         self.host, self.path, self.timeout = host, path, timeout
         self.local = threading.local()
 
+    def _close_conn(self) -> None:
+        conn = getattr(self.local, "conn", None)
+        if conn is not None:
+            try:
+                conn.close()
+            except (OSError, http.client.HTTPException):
+                pass
+        self.local.conn = None
+
     def lookup(self, name: str) -> Tuple[str, Tuple[str, ...], Tuple[str, ...]]:
         """(status, IPv4 addresses, CNAME targets); status as in parse_response."""
         try:
@@ -572,9 +603,9 @@ class Doh:
                 if resp.status == 429:
                     retry_after = resp.getheader("Retry-After", "")
                     delay = min(float(retry_after), 30) if retry_after.isdigit() else 4.0 * 2 ** attempt
+                self._close_conn()
             except (OSError, http.client.HTTPException):
-                pass
-            self.local.conn = None
+                self._close_conn()
             time.sleep(delay)
         return "ERR", (), ()
 
@@ -653,7 +684,7 @@ def update_dead(
     """Merge one check into the cached rows.
 
     first: status of every probe on resolver 1; second: status on resolver 2 for probes that were NX on resolver 1.
-    Dead needs NX on both. Alive needs OK on either resolver. Anything else leaves a row unchanged.
+    Dead needs NX on both. OK on either resolver drops the row immediately. Anything else leaves a row unchanged.
     """
     new: Dead = {}
     for name in probes:
@@ -662,14 +693,8 @@ def update_dead(
         row = old.get(name)
         if s1 == "NX" and s2 == "NX":
             new[name] = (row[0] if row else today.isoformat(), "")
-        elif row:
-            if "OK" in (s1, s2):
-                since = dt.date.fromisoformat(row[1]) if row[1] else today
-                if (today - since).days >= DEAD_RETURN_DAYS:
-                    continue
-                new[name] = (row[0], since.isoformat())
-            else:
-                new[name] = row
+        elif row and "OK" not in (s1, s2):
+            new[name] = row
     return new
 
 
@@ -731,35 +756,8 @@ def cloak_candidates(
     return out
 
 
-def parked_candidates(
-    entries: Iterable[str],
-    psl: PublicSuffixes,
-    local: Iterable[str] = (),
-    dead: Optional[Dead] = None,
-    junk: Optional[Iterable[str]] = None,
-) -> Set[str]:
-    """Exact entries that name a registered domain itself, excluding CN-related and kept ones.
-
-    Suffix rules are not candidates: an apex parking address does not prove its children are parked.
-    Names already listed in dead or junk are skipped.
-    """
-    local = set(local)
-    junk_set = set(junk or ())
-    return {
-        entry for entry in entries
-        if not entry.startswith(".")
-        and psl.registered(entry) == entry
-        and not is_kept(entry, local) and not CN_RE.search(entry) and entry.rsplit(".", 1)[-1] not in CN_TLDS
-        and not cached_pruned(entry, dead, junk_set)
-    }
-
-
 def is_cloaked(cnames: Iterable[str]) -> bool:
     return any(a in CLOAK_VENDORS for target in cnames for a in ancestors(target))
-
-
-def is_parked(addrs: Tuple[str, ...]) -> bool:
-    return bool(addrs) and all(a in PARKING_IPS for a in addrs)
 
 
 def refresh_dns_classes(
@@ -771,33 +769,33 @@ def refresh_dns_classes(
     log=print,
     dead: Optional[Dead] = None,
     junk: Optional[Iterable[str]] = None,
-) -> Tuple[Set[str], Optional[Set[str]]]:
-    """(parked entries, cloaked entries); cloaked is None without the ranked list. One lookup per host.
+) -> Optional[Set[str]]:
+    """Cloaked entries, or None when the ranked list is missing. One lookup per host.
 
     Names already listed in dead or junk are not queried.
     """
+    if not ranked:
+        return None
     lookup = lookup or Doh(*RESOLVERS[0]).lookup
     for name in SENTINEL_ALIVE:
         if lookup(name)[0] != "OK":
             raise RefreshAborted(f"sentinel {name} did not resolve")
-    parked_c = parked_candidates(entries, psl, local, dead, junk)
-    cloak_c = cloak_candidates(entries, psl, ranked, local, dead, junk) if ranked else set()
-    names = sorted({e.lstrip(".") for e in parked_c | cloak_c})
+    cloak_c = cloak_candidates(entries, psl, ranked, local, dead, junk)
+    names = sorted({e.lstrip(".") for e in cloak_c})
     answers: Dict[str, Tuple[str, ...]] = {}
 
     def query(name: str) -> str:
-        status, addrs, cnames = lookup(name)
-        answers[name] = (addrs, cnames) if status == "OK" else ((), ())
+        status, _addrs, cnames = lookup(name)
+        answers[name] = cnames if status == "OK" else ()
         return status
 
     t0 = time.monotonic()
     resolve_all(names, query, t0 + STAGE_DEADLINE)
-    parked = {e for e in parked_c if is_parked(answers.get(e.lstrip("."), ((), ()))[0])}
-    cloaked = {e for e in cloak_c if is_cloaked(answers.get(e.lstrip("."), ((), ()))[1])}
-    log(f"  {len(names)} lookups: {len(parked)} parked, {len(cloaked)} cloaked, {time.monotonic() - t0:.0f}s")
-    if len(names) >= 1000 and not (parked or cloaked):
-        raise RefreshAborted("no parked or cloaked host found")
-    return parked, (cloaked if ranked else None)
+    cloaked = {e for e in cloak_c if is_cloaked(answers.get(e.lstrip("."), ()))}
+    log(f"  {len(names)} lookups: {len(cloaked)} cloaked, {time.monotonic() - t0:.0f}s")
+    if len(names) >= 1000 and not cloaked:
+        raise RefreshAborted("no cloaked host found")
+    return cloaked
 
 
 def combine_guards(tracking: Iterable[str], easyprivacy_text: str, tif_text: str) -> Tuple[Set[str], Set[str]]:
@@ -880,7 +878,7 @@ def refresh(force: bool = False, today: Optional[dt.date] = None) -> int:
         return force or last is None or (today - last).days >= REFRESH_DAYS
 
     do_dead, do_junk = due(dead_path), due(junk_path)
-    do_dns = due(DATA / "parked.txt") or due(DATA / "cloak.txt")
+    do_dns = due(DATA / "cloak.txt")
     if not (do_dead or do_junk or do_dns):
         summary("prune refresh: skipped, caches are current")
         warn_if_stale(today)
@@ -922,17 +920,18 @@ def refresh(force: bool = False, today: Optional[dt.date] = None) -> int:
             except (OSError, ValueError, zipfile.BadZipFile) as error:
                 ranked = None
                 report.append(f"cloak.txt refresh skipped, cache kept ({error})")
-            parked, cloaked = refresh_dns_classes(
+            cloaked = refresh_dns_classes(
                 entries, PublicSuffixes(), ranked, local,
                 dead=load_dead(dead_path), junk=load_junk(junk_path),
             )
-            write_entries(DATA / "parked.txt", parked, today)
-            report.append(f"parked.txt refreshed: {len(parked)} entries")
             if cloaked is not None:
                 write_entries(DATA / "cloak.txt", cloaked, today)
                 report.append(f"cloak.txt refreshed: {len(cloaked)} entries")
         except (RefreshAborted, OSError) as error:
-            report.append(f"parked.txt and cloak.txt refresh skipped, caches kept ({error})")
+            report.append(f"cloak.txt refresh skipped, cache kept ({error})")
+    for line in report:
+        if "refresh skipped" in line:
+            print(f"::warning::{line}")
     summary("prune refresh: " + "; ".join(report) + f"; {time.monotonic() - started:.0f}s")
     warn_if_stale(today)
     return 0

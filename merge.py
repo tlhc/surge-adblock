@@ -40,12 +40,6 @@ SOURCES_META = {
         "kind": "domainset",
         "label": "anti-AD surge2",
     },
-    "advertising_lite": {
-        "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/AdvertisingLite/AdvertisingLite_Domain.list",
-        "file": "bm7_advertising_lite_domain.list",
-        "kind": "domainset",
-        "label": "BM7 AdvertisingLite_Domain",
-    },
     "hagezi_normal": {
         # try primary then fallbacks
         "urls": [
@@ -99,6 +93,11 @@ SOURCES_META = {
 
 UA = "surge-adblock-merge/1.0 (+https://local; merge+dedupe)"
 
+# Reject a download with fewer than this fraction of the cached parsed entries.
+SOURCE_SHRINK_RATIO = 0.70
+# Do not replace out/block.list when the new count falls below this fraction.
+BLOCK_SHRINK_RATIO = 0.90
+
 def _ssl_ctx() -> ssl.SSLContext:
     return ssl.create_default_context()
 
@@ -120,13 +119,27 @@ def download(url: str, dest: Path, timeout: int = 90) -> Tuple[bool, int, str]:
         return False, 0, f"{type(e).__name__}: {e}"
 
 
+def _count_entries(path: Path, kind: str) -> int:
+    if kind in ("ipv4", "httpdns"):
+        return len(ParseDnsRules(path, kind))
+    return len(parse_hosts(path, kind))
+
+
 def SourceIsValid(path: Path, kind: str) -> bool:
     try:
-        if kind in ("ipv4", "httpdns"):
-            return bool(ParseDnsRules(path, kind))
-        return bool(parse_hosts(path, kind))
+        return _count_entries(path, kind) > 0
     except (OSError, ValueError):
         return False
+
+
+def emit_warning(message: str) -> None:
+    """GitHub Actions warning annotation, also appended to $GITHUB_STEP_SUMMARY."""
+    line = f"::warning::{message}"
+    print(line, file=sys.stderr)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as handle:
+            handle.write(line + "\n\n")
 
 
 def fetch_all() -> Dict[str, dict]:
@@ -145,6 +158,16 @@ def fetch_all() -> Dict[str, dict]:
                 ok, last_code, last_note = download(u, candidatePath)
                 if ok and not SourceIsValid(candidatePath, meta["kind"]):
                     ok, last_note = False, "no valid rules"
+                if ok and dest.is_file() and SourceIsValid(dest, meta["kind"]):
+                    old_count = _count_entries(dest, meta["kind"])
+                    new_count = _count_entries(candidatePath, meta["kind"])
+                    if old_count and new_count < old_count * SOURCE_SHRINK_RATIO:
+                        ok = False
+                        dropped = round((1 - SOURCE_SHRINK_RATIO) * 100)
+                        last_note = (
+                            f"parsed entries fell from {old_count} to {new_count} "
+                            f"(more than {dropped}% fewer)"
+                        )
                 if ok:
                     try:
                         candidatePath.replace(dest)
@@ -158,6 +181,7 @@ def fetch_all() -> Dict[str, dict]:
             ok = True
             last_note = f"using previous source after update failure: {last_note}"
             print(f"  [CACHED] {key}: {last_note}")
+            emit_warning(f"{meta['label']} kept cached snapshot: {last_note}")
         status[key] = {
             "ok": ok,
             "code": last_code,
@@ -267,8 +291,9 @@ RULE_RE = re.compile(
     r"\s*,\s*(?P<body>[^,;#\s]+)",
     re.IGNORECASE,
 )
-# AdGuard / ABP style: ||host^  (optionally with $modifiers — we only take host)
-ADG_RE = re.compile(r"^\|\|([a-z0-9._-]+)\^", re.IGNORECASE)
+# AdGuard / ABP: ||host^ only. Modifiers ($script, $domain=, $badfilter) and /path
+# rules are rejected. Underscores are not hostname characters (_domainkey).
+ADG_RE = re.compile(r"^\|\|([a-z0-9.-]+)\^$", re.IGNORECASE)
 # bare host or .host or *.host
 HOST_RE = re.compile(r"^(?:\*\.)?\.?([a-z0-9](?:[a-z0-9.-]*[a-z0-9])?)\.?$", re.IGNORECASE)
 
@@ -282,20 +307,23 @@ SKIP_TYPES = {
 }
 
 
+# LDH label: no leading or trailing hyphen, 1–63 characters. No underscore.
+_LABEL_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
+
+
 def is_valid_host(h: str) -> bool:
+    """RFC 1123 hostname: dotted LDH labels and a non-numeric TLD."""
     if not h or len(h) > 253:
         return False
-    if "." not in h:  # require at least one dot (TLD-looking); drop bare keywords
+    h = h.lower()
+    if "." not in h or h.startswith(".") or h.endswith("."):
         return False
-    if h.startswith(".") or h.endswith("."):
-        return False
-    if "*" in h or "/" in h or " " in h:
-        return False
-    # reject IPv4-ish
-    if re.fullmatch(r"\d{1,3}(?:\.\d{1,3}){3}", h):
+    if any(ch in h for ch in "* /_"):
         return False
     labels = h.split(".")
-    if any(not lab or len(lab) > 63 for lab in labels):
+    if any(_LABEL_RE.fullmatch(lab) is None for lab in labels):
+        return False
+    if labels[-1].isdigit():
         return False
     return True
 
@@ -313,11 +341,13 @@ def line_to_host(line: str, kind: str) -> Optional[str]:
             if not s:
                 return None
 
-    # AdGuard ||host^
+    # AdGuard ||host^ . Other lines in an adblock source are not hosts.
     m = ADG_RE.match(s)
     if m:
         h = m.group(1).lower().rstrip(".")
         return f".{h}" if is_valid_host(h) else None
+    if kind == "adblock":
+        return None
 
     # Surge/Clash typed rule
     m = RULE_RE.match(s)
@@ -413,31 +443,23 @@ SHORT_ROOT_DENY = frozenset(
     {
         "ad.com",
         "ad.global",
-        "ad.gt",
         "ad.guru",
         "ad.net",
         "ad.page",
-        "ad.plus",
-        "ad.style",
-        "ad.vu",
         "ads.bid",
         "ads.cc",
         "ads.com",
         "analytics.blue",
         "analytics.com",
         "analytics.vg",
-        "metrics.io",
         "metrics.li",
         "pay.com",
-        "stat.media",
         "stat.ovh",
-        "stat.pl",
         "stat.re",
         "stat.social",
         "stats.de",
         "stats.fr",
         "stats.lt",
-        "stats.rip",
         "stats.st",
         "track.net",
         "tracker.com",
@@ -465,28 +487,45 @@ PROTECTED_HOSTS = frozenset({"safebrowsing.googleapis.com", "safebrowsing.urlsec
 # image/widget names have no source child, so exact deny uncovers nothing.
 SERVICE_EXACT_DENY = frozenset(
     {
+        "ac.dun.163.com",
+        "ac.dun.163yun.com",
+        "adapty.io",
         "aedns.weixin.qq.com",
+        "agoralab.co",
         "amdc.alipay.com",
         "amdc.m.taobao.com",
         "amdcopen.m.taobao.com",
+        "api.iqiyi.com",
         "apiinit.amap.com",
+        "apikey.map.qq.com",
         "apsrgeo.amap.com",
         "bilibili.cn",
         "chat1.jd.com",
+        "checkip.amazonaws.com",
         "clientservices.googleapis.com",
+        "cloudauth.aliyuncs.com",
+        "crl.microsoft.com",
+        "dp.im.weibo.cn",
         "game.bilibili.com",
         "gia.jd.com",
         "graph-fallback.instagram.com",
         "graph.instagram.com",
+        "gw.im.weibo.cn",
+        "gw1.im.weibo.cn",
         "gvt2.com",
         "hybrid.miniapp.taobao.com",
         "img-x.jd.com",
         "img2.360buyimg.com",
+        "interface.bilibili.com",
+        "ios.nccp.netflix.com",
+        "ir-sdk.dun.163.com",
+        "ir-sdk.dun.163yun.com",
         "janapi.jd.com",
         "ju.taobao.com",
         "kepler.jd.com",
         "license.vod2.myqcloud.com",
         "mapi.m.jd.com",
+        "msync-im1-vip6-std.easemob.com",
         "nexus.officeapps.live.com",
         "nexusrules.officeapps.live.com",
         "nsp-appgallery-cmsimg3az-drcn.obs.cn-north-2.myhuaweicloud.com",
@@ -495,19 +534,29 @@ SERVICE_EXACT_DENY = frozenset(
         "obs.cn-north-2.myhuaweicloud.com",
         "obs.cn-north-4.myhuaweicloud.com",
         "obs.cn-south-1.myhuaweicloud.com",
+        "ocsp.godaddy.com",
         "onepass.geetest.com",
         "policy.jd.com",
         "presence.teams.live.com",
+        "push.mcp.weibo.cn",
         "r2.sn-gxuo03g-3c2l.googlevideo.com",
         "r5.sn-q4flrner.googlevideo.com",
+        "search.video.iqiyi.com",
+        "seccliprod.alipay.com",
+        "security.bilibili.com",
         "simg.sinajs.cn",
         "static-alias-1.360buyimg.com",
+        "swift.com",
+        "switch.cup.com.cn",
         "syndication.twitter.com",
         "syndication.x.com",
         "szlong.weixin.qq.com",
+        "tbs.imtt.qq.com",
         "vpp-license-proxy.aliyuncs.com",
         "widget.weibo.com",
         "widgets.twimg.com",
+        "wixstatic.com",
+        "youtubei.youtube.com",
     }
 )
 
@@ -545,7 +594,10 @@ BYTEDANCE_SDK_EXACT_DENY = frozenset(
         "tnc0-aliec2.zijieapi.com",
         "tnc0-alisc1.zijieapi.com",
         "tnc0-bjlgy.zijieapi.com",
+        "tnc3-aliec2.bytedance.com",
         "tnc3-aliec2.snssdk.com",
+        "tnc3-alisc1.bytedance.com",
+        "tnc3-bjlgy.bytedance.com",
         "tnc3-aliec2.zijieapi.com",
         "tnc3-alisc1.snssdk.com",
         "tnc3-alisc1.zijieapi.com",
@@ -649,14 +701,53 @@ LOCAL_EXACT_HOSTS = frozenset(
     }
 )
 
+def _without_generated(text: str) -> str:
+    return "\n".join(line for line in text.splitlines() if not line.startswith("# Generated:")) + "\n"
+
+
 def write_list(path: Path, lines: List[str], header: List[str]) -> int:
+    """Write a list file. Skip the rewrite when only a `# Generated:` line changed."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8") as f:
-        for h in header:
-            f.write(h + "\n")
-        for line in lines:
-            f.write(line + "\n")
+    body = "\n".join([*header, *lines]) + "\n"
+    if path.is_file() and _without_generated(path.read_text(encoding="utf-8")) == _without_generated(body):
+        return len(lines)
+    path.write_text(body, encoding="utf-8")
     return len(lines)
+
+
+def domainset_entry_count(path: Path) -> Optional[int]:
+    if not path.is_file():
+        return None
+    return sum(
+        1
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines()
+        if line and not line.startswith("#")
+    )
+
+
+def block_shrink_error(path: Path, new_count: int, allow: bool) -> Optional[str]:
+    """Error text when new_count is more than 10% below an existing block list."""
+    if allow:
+        return None
+    old = domainset_entry_count(path)
+    if old is None or not old or new_count >= old * BLOCK_SHRINK_RATIO:
+        return None
+    dropped = round((1 - BLOCK_SHRINK_RATIO) * 100)
+    return (
+        f"out/block.list would shrink from {old} to {new_count} entries "
+        f"(more than {dropped}% fewer). Pass --allow-shrink to write it."
+    )
+
+
+def dns_ruleset(domains: Iterable[str], extra: Iterable[str]) -> List[str]:
+    """Deduplicated RULE-SET lines. An exact DOMAIN covered by the same suffix is omitted."""
+    rules = {f"DOMAIN-SUFFIX,{host.lstrip('.')}" for host in domains}
+    rules.update(extra)
+    return sorted(
+        rule
+        for rule in rules
+        if not (rule.startswith("DOMAIN,") and f"DOMAIN-SUFFIX,{rule[7:]}" in rules)
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -664,7 +755,6 @@ def write_list(path: Path, lines: List[str], header: List[str]) -> int:
 # ---------------------------------------------------------------------------
 BLOCK_SOURCES = (
     "anti_ad",
-    "advertising_lite",
     "hagezi_normal",
     "hagezi_popupads",
     "tracking_protection",
@@ -672,18 +762,10 @@ BLOCK_SOURCES = (
 )
 
 
-def cn_related(host: str) -> bool:
-    """True when host uses a CN TLD or matches the CN keyword list in prune.CN_RE."""
-    bare = host.lstrip(".")
-    return bare.rsplit(".", 1)[-1] in prune.CN_TLDS or bool(prune.CN_RE.search(bare))
-
-
-def filter_advertising_lite(hosts: Iterable[str]) -> Set[str]:
-    """Drop non-CN exact entries from archived BM7 AdvertisingLite.
-
-    Leading-dot suffix rules and CN-related exact entries stay.
-    """
-    return {host for host in hosts if host.startswith(".") or cn_related(host)}
+def drop_public_suffixes(hosts: Set[str]) -> Set[str]:
+    """Drop a host that is itself a public suffix. More-specific names stay."""
+    psl = prune.PublicSuffixes()
+    return {host for host in hosts if psl.registered(host.lstrip(".")) is not None}
 
 
 def build_block_set(loaded: Dict[str, Set[str]]) -> Tuple[Set[str], Set[str], Set[str]]:
@@ -693,10 +775,7 @@ def build_block_set(loaded: Dict[str, Set[str]]) -> Tuple[Set[str], Set[str], Se
     """
     rec: Set[str] = set()
     for key in BLOCK_SOURCES:
-        hosts = loaded[key]
-        if key == "advertising_lite":
-            hosts = filter_advertising_lite(hosts)
-        rec |= hosts
+        rec |= loaded[key]
     rec = {
         h for h in rec
         if not any(
@@ -712,24 +791,19 @@ def build_block_set(loaded: Dict[str, Set[str]]) -> Tuple[Set[str], Set[str], Se
     rec.update(LOCAL_EXACT_HOSTS)
     # Before suffix folding, so child hosts of a denied short root stay.
     rec, short_roots_removed = drop_short_roots(rec)
+    # Before suffix folding, so a public suffix does not swallow its children.
+    rec = drop_public_suffixes(rec)
     rec_folded = fold_suffixes(rec)
     return rec_folded, service_removed, short_roots_removed
 
 
-def main() -> int:
+def main(argv: Optional[List[str]] = None) -> int:
+    args = list(sys.argv[1:] if argv is None else argv)
+    fetch_only = "--fetch-only" in args
+    allow_shrink = "--allow-shrink" in args or os.environ.get("ALLOW_SHRINK") == "1"
+
     print("== fetch sources ==")
     status = fetch_all()
-
-    loaded: Dict[str, Set[str]] = {}
-    raw_counts: Dict[str, int] = {}
-    for key, st in status.items():
-        if not st["ok"] or st["kind"] in ("ipv4", "httpdns"):
-            continue
-        assert st["path"] is not None
-        hosts = parse_hosts(st["path"], st["kind"])
-        loaded[key] = hosts
-        raw_counts[key] = len(hosts)
-        print(f"  parsed {key}: {len(hosts)} hosts")
 
     failed_fatal = [
         key for key in SOURCES_META if not status.get(key, {}).get("ok")
@@ -745,6 +819,20 @@ def main() -> int:
         return 1
 
     warn_stale_sources(status)
+    if fetch_only:
+        return 0
+
+    loaded: Dict[str, Set[str]] = {}
+    raw_counts: Dict[str, int] = {}
+    for key, st in status.items():
+        if not st["ok"] or st["kind"] in ("ipv4", "httpdns"):
+            continue
+        assert st["path"] is not None
+        hosts = parse_hosts(st["path"], st["kind"])
+        loaded[key] = hosts
+        raw_counts[key] = len(hosts)
+        print(f"  parsed {key}: {len(hosts)} hosts")
+
     rec_folded, service_removed, short_roots_removed = build_block_set(loaded)
     rec_folded, pruned = prune.apply(rec_folded, PRUNE_DIR, LOCAL_SUFFIX_HOSTS | LOCAL_EXACT_HOSTS)
 
@@ -760,6 +848,10 @@ def main() -> int:
     ]
 
     rec_lines = to_domainset_lines(rec_folded)
+    shrink = block_shrink_error(OUT / "block.list", len(rec_lines), allow_shrink)
+    if shrink:
+        print(f"FATAL: {shrink}", file=sys.stderr)
+        return 1
 
     n_rec = write_list(
         OUT / "block.list",
@@ -770,7 +862,7 @@ def main() -> int:
             "# Contents: " + " + ".join(SOURCES_META[key]["label"] for key in BLOCK_SOURCES),
             "# Local suffix entries: " + ", ".join(sorted(LOCAL_SUFFIX_HOSTS)),
             "# Local exact entries: " + ", ".join(sorted(LOCAL_EXACT_HOSTS)),
-            "# Excludes Google/Tencent Safe Browsing, named functional-service hosts, and short roots",
+            "# Excludes Google/Tencent Safe Browsing, named functional-service hosts, short roots, and public suffixes",
         ],
     )
     for stale in (
@@ -786,15 +878,13 @@ def main() -> int:
         if sp.exists():
             sp.unlink()
 
-    dnsRules = {f"DOMAIN-SUFFIX,{host.lstrip('.')}" for host in loaded["doh_domains"]}
+    extra_dns: List[str] = []
     for key in ("doh_ipv4", "httpdns"):
         rules = ParseDnsRules(status[key]["path"], status[key]["kind"])
         raw_counts[key] = len(rules)
-        dnsRules.update(rules)
-    # DOMAIN-SUFFIX,host already covers DOMAIN,host
-    dnsRules = {rule for rule in dnsRules
-                if not (rule.startswith("DOMAIN,") and f"DOMAIN-SUFFIX,{rule[7:]}" in dnsRules)}
-    dnsCount = write_list(OUT / "dns-block-ruleset.list", sorted(dnsRules), [
+        extra_dns.extend(rules)
+    dns_lines = dns_ruleset(loaded["doh_domains"], extra_dns)
+    dnsCount = write_list(OUT / "dns-block-ruleset.list", dns_lines, [
         "# Surge RULE-SET: encrypted DNS and HTTPDNS endpoints",
         f"# Generated: {ts}",
         "# Sources: HaGeZi encrypted DNS domains + DoH IPv4 + BM7 BlockHttpDNS",
