@@ -9,7 +9,7 @@
 | geekdada Tracking Protection | 123597 |
 | 1Hosts Lite | 102259 |
 
-`out/block.list`: 287016
+`out/block.list`: 284923
 
 | DNS source | Parsed rules |
 |------------|-------------:|
