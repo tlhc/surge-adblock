@@ -2,14 +2,14 @@
 """
 Prune step for out/block.list.
 
-merge.py calls apply() after suffix folding. apply() only reads two cached files:
+merge.py calls apply() after suffix folding. apply() only reads cached files:
 
   data/dead.txt    names that did not resolve (NXDOMAIN on two DoH resolvers)
   data/junk.txt    foreign-ccTLD / IDN / random-looking ad entries
-  data/parked.txt  entries whose address is a domain-parking or for-sale lander
+  data/parked.txt  exact registered-domain entries whose address is a parking lander
   data/cloak.txt   first-party subdomains of small non-US ccTLD sites that CNAME to a tracking vendor
 
-`python3 prune.py refresh` rewrites both files at most once every REFRESH_DAYS
+`python3 prune.py refresh` rewrites the caches at most once every REFRESH_DAYS
 days. A failed or incomplete refresh leaves the cached files untouched, so
 network trouble never prunes more.
 
@@ -88,9 +88,87 @@ US_OR_GENERIC_CC = frozenset(
 )
 
 
+# IANA IDN country-code TLDs and their ASCII ccTLD. Generic IDN TLDs are absent.
+IDN_CCTLD = {
+    "xn--lgbbat1ad8j": "dz",
+    "xn--y9a3aq": "am",
+    "xn--54b7fta0cc": "bd",
+    "xn--90ais": "by",
+    "xn--90ae": "bg",
+    "xn--mgbcpq6gpa1a": "bh",
+    "xn--fiqs8s": "cn",
+    "xn--fiqz9s": "cn",
+    "xn--wgbh1c": "eg",
+    "xn--e1a4c": "eu",
+    "xn--qxa6a": "eu",
+    "xn--node": "ge",
+    "xn--qxam": "gr",
+    "xn--j6w193g": "hk",
+    "xn--4dbrk0ce": "il",
+    "xn--h2brj9c": "in",
+    "xn--fpcrj9c3d": "in",
+    "xn--gecrj9c": "in",
+    "xn--s9brj9c": "in",
+    "xn--45brj9c": "in",
+    "xn--xkc2dl3a5ee0h": "in",
+    "xn--mgbbh1a71e": "in",
+    "xn--2scrj9c": "in",
+    "xn--rvc1e0am3e": "in",
+    "xn--45br5cyl": "in",
+    "xn--3hcrj9c": "in",
+    "xn--h2breg3eve": "in",
+    "xn--h2brj9c8c": "in",
+    "xn--mgbabk7a": "in",
+    "xn--mgbgu82a": "in",
+    "xn--mgba3a4f16a": "ir",
+    "xn--mgba3a4fra": "ir",
+    "xn--mgbtx2b": "iq",
+    "xn--wgv71a": "jp",
+    "xn--mgbayh7gpa": "jo",
+    "xn--3e0b707e": "kr",
+    "xn--6i4bt7k": "kp",
+    "xn--80ao21a": "kz",
+    "xn--fzc2c9e2c": "lk",
+    "xn--xkc2al3hye2a": "lk",
+    "xn--mgbc0a9azcg": "ma",
+    "xn--d1alf": "mk",
+    "xn--l1acc": "mn",
+    "xn--mix082f": "mo",
+    "xn--mix891f": "mo",
+    "xn--mgbx4cd0ab": "my",
+    "xn--mgb9awbf": "om",
+    "xn--mgbai9azgqp6j": "pk",
+    "xn--mgbai9a5eva00b": "pk",
+    "xn--ygbi2ammx": "ps",
+    "xn--wgbl6a": "qa",
+    "xn--p1ai": "ru",
+    "xn--90a3ac": "rs",
+    "xn--mgberp4a5d4ar": "sa",
+    "xn--mgbpl2fh": "sd",
+    "xn--yfro4i67o": "sg",
+    "xn--clchc0ea0b2g2a9gcd": "sg",
+    "xn--ogbpf8fl": "sy",
+    "xn--o3cw4h": "th",
+    "xn--pgbs0dh": "tn",
+    "xn--kprw13d": "tw",
+    "xn--kpry57d": "tw",
+    "xn--j1amh": "ua",
+    "xn--mgbaam7a8h": "ae",
+    "xn--mgb2ddes": "ye",
+}
+
+
+def country_tld(tld: str):
+    """ASCII ccTLD for a two-letter or IDN country-code TLD, else None."""
+    if len(tld) == 2:
+        return tld
+    return IDN_CCTLD.get(tld)
+
+
 def non_us_tld(tld: str) -> bool:
-    """Country-code (or IDN) TLD that is not US-related. Generic TLDs are never non-US."""
-    return (len(tld) == 2 and tld not in US_OR_GENERIC_CC) or tld.startswith("xn--")
+    """Country-code (or IDN country-code) TLD that is not US-related. Generic TLDs are never non-US."""
+    cc = country_tld(tld)
+    return cc is not None and cc not in US_OR_GENERIC_CC
 # Two-letter TLDs a CN/SG/EN reader can meet, including TLDs used as generic ones.
 KEEP_TLDS = CN_TLDS | frozenset(
     "sg my jp kr us uk au ca nz ie in ph za id th vn co io tv me cc ai fm ly to ws sh gg gl ac la "
@@ -115,8 +193,8 @@ PARKING_IPS = frozenset(
     "103.224.182.210 103.224.182.212 103.224.182.213 103.224.182.214 103.224.182.215 103.224.182.216 "
     "103.224.182.217 103.224.182.238 103.224.182.246 103.224.182.248 103.224.182.251 103.224.182.252 "
     "103.224.182.253 103.224.212.142 103.224.212.210 103.224.212.211 103.224.212.213 103.224.212.214 "
-    "104.219.250.37 154.41.70.19 157.90.33.73 157.90.33.74 185.230.63.107 185.230.63.171 "
-    "185.230.63.186 195.201.128.179 203.161.32.252 207.148.248.143".split()
+    "104.219.250.37 154.41.70.19 157.90.33.73 157.90.33.74 195.201.128.179 203.161.32.252 "
+    "207.148.248.143".split()
 )
 
 
@@ -269,7 +347,8 @@ def apply(entries: Set[str], data_dir: Path, local: Iterable[str] = ()) -> Tuple
             counts["dead"] += 1
         else:
             for label, cache in caches:
-                if entry in cache:
+                # A parked apex does not prove children of a suffix rule are parked.
+                if entry in cache and not (label == "parked" and entry.startswith(".")):
                     counts[label] += 1
                     break
             else:
@@ -307,6 +386,17 @@ def covered(host: str, guard: Set[str]) -> bool:
     return any(a in guard for a in ancestors(host))
 
 
+def guard_parents(guard: Iterable[str]) -> Set[str]:
+    """Parents of guarded hosts. A suffix of one of these would cover a guarded child."""
+    out: Set[str] = set()
+    for item in guard:
+        host = item.lstrip(".")
+        labels = host.split(".")
+        for i in range(1, len(labels) - 1):
+            out.add(".".join(labels[i:]))
+    return out
+
+
 def junk_candidates(
     entries: Iterable[str],
     privacy: Set[str],
@@ -316,9 +406,11 @@ def junk_candidates(
     """Ad or unclassified entries on foreign ccTLD / IDN / random-looking names.
 
     privacy: hosts from tracking-protection lists (suffix semantics); malware: threat-intel hosts.
-    Entries covered by either, tracker-named entries, CN-related entries and kept entries are not junk.
+    Entries covered by either, suffix rules that would cover a guarded child, tracker-named
+    entries, CN-related entries and kept entries are not junk.
     """
     local = set(local)
+    protected_parents = guard_parents(privacy) | guard_parents(malware)
     out: Set[str] = set()
     for entry in entries:
         host = entry.lstrip(".")
@@ -327,6 +419,8 @@ def junk_candidates(
         if host.rsplit(".", 1)[-1] in CN_TLDS or CN_RE.search(host):
             continue
         if TRACKER_RE.search(host) or covered(host, privacy) or covered(host, malware):
+            continue
+        if entry.startswith(".") and host in protected_parents:
             continue
         out.add(entry)
     return out
@@ -344,8 +438,11 @@ def build_query(name: str) -> bytes:
 
 
 def parse_response(data: bytes) -> str:
-    """NX (NXDOMAIN), OK (NOERROR, answers or not), FAIL (SERVFAIL etc.) or ERR (not a DNS reply)."""
-    if len(data) < 12 or not data[2] & 0x80:
+    """NX (NXDOMAIN), OK (NOERROR, answers or not), FAIL (SERVFAIL etc.) or ERR (not a DNS reply).
+
+    A set TC bit is ERR: a truncated message is not evidence.
+    """
+    if len(data) < 12 or not data[2] & 0x80 or data[2] & 0x02:
         return "ERR"
     rcode = data[3] & 0x0F
     return "NX" if rcode == 3 else "OK" if rcode == 0 else "FAIL"
@@ -355,42 +452,79 @@ def _read_name(data: bytes, pos: int) -> Tuple[str, int]:
     """Domain name at pos and the offset after it in the record (follows compression pointers)."""
     labels: List[str] = []
     end = -1
+    seen: Set[int] = set()
     for _ in range(128):
+        if pos >= len(data):
+            raise ValueError("truncated name")
+        if pos in seen:
+            raise ValueError("name loop")
+        seen.add(pos)
         length = data[pos]
         if length & 0xC0 == 0xC0:
+            if pos + 1 >= len(data):
+                raise ValueError("truncated pointer")
             if end < 0:
                 end = pos + 2
             pos = (length & 0x3F) << 8 | data[pos + 1]
+        elif length & 0xC0:
+            raise ValueError("invalid length")
         elif length == 0:
             return ".".join(labels), (end if end >= 0 else pos + 1)
         else:
-            labels.append(data[pos + 1:pos + 1 + length].decode("ascii", "replace").lower())
-            pos += 1 + length
+            start, stop = pos + 1, pos + 1 + length
+            if stop > len(data):
+                raise ValueError("truncated label")
+            labels.append(data[start:stop].decode("ascii", "replace").lower())
+            pos = stop
     raise ValueError("name too long")
 
 
 def parse_reply(data: bytes) -> Tuple[str, Tuple[str, ...], Tuple[str, ...]]:
-    """(status, IPv4 addresses, CNAME targets) of a DNS reply."""
+    """(status, IPv4 addresses, CNAME targets) of a DNS reply.
+
+    Incomplete or malformed messages return ERR with no records so partial evidence is not used.
+    The question and every declared answer, authority, and additional record are checked before
+    a status is returned, including NXDOMAIN. A CNAME name must end at its declared RDLENGTH.
+    """
     status = parse_response(data)
-    if status != "OK":
-        return status, (), ()
-    addrs: List[str] = []
-    cnames: List[str] = []
+    if status == "ERR":
+        return "ERR", (), ()
     try:
         pos = 12
         for _ in range(int.from_bytes(data[4:6], "big")):
             pos = _read_name(data, pos)[1] + 4
-        for _ in range(int.from_bytes(data[6:8], "big")):
-            _, pos = _read_name(data, pos)
-            rtype, rdlen = int.from_bytes(data[pos:pos + 2], "big"), int.from_bytes(data[pos + 8:pos + 10], "big")
-            rdata = pos + 10
-            if rtype == 1 and rdlen == 4:
-                addrs.append(".".join(str(b) for b in data[rdata:rdata + 4]))
-            elif rtype == 5:
-                cnames.append(_read_name(data, rdata)[0])
-            pos = rdata + rdlen
+            if pos > len(data):
+                raise ValueError("truncated question")
+        addrs: List[str] = []
+        cnames: List[str] = []
+        sections = (
+            int.from_bytes(data[6:8], "big"),
+            int.from_bytes(data[8:10], "big"),
+            int.from_bytes(data[10:12], "big"),
+        )
+        for section, count in enumerate(sections):
+            for _ in range(count):
+                _, pos = _read_name(data, pos)
+                if pos + 10 > len(data):
+                    raise ValueError("truncated record")
+                rtype = int.from_bytes(data[pos:pos + 2], "big")
+                rdlen = int.from_bytes(data[pos + 8:pos + 10], "big")
+                rdata = pos + 10
+                if rdata + rdlen > len(data):
+                    raise ValueError("truncated rdata")
+                if rtype == 5:
+                    cname, cname_end = _read_name(data, rdata)
+                    if cname_end != rdata + rdlen:
+                        raise ValueError("truncated cname")
+                    if section == 0 and status == "OK":
+                        cnames.append(cname)
+                elif section == 0 and status == "OK" and rtype == 1 and rdlen == 4:
+                    addrs.append(".".join(str(b) for b in data[rdata:rdata + 4]))
+                pos = rdata + rdlen
     except (IndexError, ValueError):
-        pass
+        return "ERR", (), ()
+    if status != "OK":
+        return status, (), ()
     return status, tuple(addrs), tuple(cnames)
 
 
@@ -461,7 +595,7 @@ def resolve_all(
                 for future in finished:
                     status = future.result()
                     results[futures.pop(future)] = status
-                    errors += status == "ERR"
+                    errors += status in ("ERR", "FAIL")
                     done_count += 1
                 if time.monotonic() > deadline:
                     raise RefreshAborted("deadline")
@@ -556,18 +690,22 @@ def cloak_candidates(
         if registered is None or registered == host or registered in ranked or is_kept(entry, local):
             continue
         tld = registered.rsplit(".", 1)[-1]
-        if not non_us_tld(tld) or tld in HOME_TLDS or CN_RE.search(host):
+        if not non_us_tld(tld) or country_tld(tld) in HOME_TLDS or CN_RE.search(host):
             continue
         out.add(entry)
     return out
 
 
 def parked_candidates(entries: Iterable[str], psl: PublicSuffixes, local: Iterable[str] = ()) -> Set[str]:
-    """Entries that name a registered domain itself, excluding CN-related and kept ones."""
+    """Exact entries that name a registered domain itself, excluding CN-related and kept ones.
+
+    Suffix rules are not candidates: an apex parking address does not prove its children are parked.
+    """
     local = set(local)
     return {
         entry for entry in entries
-        if psl.registered(entry.lstrip(".")) == entry.lstrip(".")
+        if not entry.startswith(".")
+        and psl.registered(entry) == entry
         and not is_kept(entry, local) and not CN_RE.search(entry) and entry.rsplit(".", 1)[-1] not in CN_TLDS
     }
 
@@ -611,6 +749,18 @@ def refresh_dns_classes(
     if len(names) >= 1000 and not (parked or cloaked):
         raise RefreshAborted("no parked or cloaked host found")
     return parked, (cloaked if ranked else None)
+
+
+def combine_guards(tracking: Iterable[str], easyprivacy_text: str, tif_text: str) -> Tuple[Set[str], Set[str]]:
+    """Privacy and malware guard hosts. Each downloaded list is validated before it is combined."""
+    easy = parse_easyprivacy(easyprivacy_text)
+    if len(easy) < MIN_EASYPRIVACY:
+        raise OSError("easyprivacy too small")
+    malware = parse_plain(tif_text)
+    if len(malware) < MIN_TIF:
+        raise OSError("tif too small")
+    privacy = {host.lstrip(".") for host in tracking} | easy
+    return privacy, malware
 
 
 def fetch_bytes(url: str, timeout: int = 120) -> bytes:
@@ -705,11 +855,9 @@ def refresh(force: bool = False, today: Optional[dt.date] = None) -> int:
 
     if do_junk:
         try:
-            privacy = {host.lstrip(".") for host in loaded["tracking_protection"]}
-            privacy |= parse_easyprivacy(fetch_text(EASYPRIVACY_URL))
-            malware = parse_plain(fetch_text(TIF_URL))
-            if len(privacy) < MIN_EASYPRIVACY or len(malware) < MIN_TIF:
-                raise OSError("guard list too small")
+            privacy, malware = combine_guards(
+                loaded["tracking_protection"], fetch_text(EASYPRIVACY_URL), fetch_text(TIF_URL)
+            )
             junk = junk_candidates(entries, privacy, malware, local)
             write_junk(junk_path, junk, today)
             report.append(f"junk.txt refreshed: {len(junk)} entries")
