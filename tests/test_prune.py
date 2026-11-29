@@ -20,8 +20,8 @@ GUARDED = {
 }
 
 
-def write_data(directory, dead="", junk="", parked="", cloak=""):
-    for name, text in (("dead", dead), ("junk", junk), ("parked", parked), ("cloak", cloak)):
+def write_data(directory, dead="", junk="", cloak=""):
+    for name, text in (("dead", dead), ("junk", junk), ("cloak", cloak)):
         (directory / f"{name}.txt").write_text("# refreshed: 2026-11-27\n" + text)
 
 
@@ -46,14 +46,14 @@ class ApplyTests(unittest.TestCase):
             write_data(data, dead=dead, junk="".join(e + "\n" for e in protected | {".junk.de"}))
             kept, counts = prune.apply(entries, data, LOCAL)
         self.assertEqual(kept, protected | {".kept.com"})
-        self.assertEqual(counts, {"dead": 1, "junk": 1, "parked": 0, "cloak": 0})
+        self.assertEqual(counts, {"dead": 1, "junk": 1, "cloak": 0})
 
     def test_apply_without_cache_prunes_nothing(self):
         entries = {".a.com", "b.example.net", ".c.de"}
         with tempfile.TemporaryDirectory() as directory:
             kept, counts = prune.apply(entries, Path(directory), LOCAL)
         self.assertEqual(kept, entries)
-        self.assertEqual(counts, {"dead": 0, "junk": 0, "parked": 0, "cloak": 0})
+        self.assertEqual(counts, {"dead": 0, "junk": 0, "cloak": 0})
 
     def test_junk_list_is_exact_match(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -84,7 +84,7 @@ class JunkTests(unittest.TestCase):
             ".plain-privacy.nl",        # in a tracking-protection list
             ".sub.plain-privacy2.nl",   # parent in a tracking-protection list
             ".phish-shop.br",           # in threat intel
-            ".adx.qq-ad.ru",            # CN brand
+            ".ad.qq.ru",                # CN label
             ".adserver.example.cn",     # CN TLD
             ".ad.example.hk",
             ".msg.71.am",               # CN vendor on a foreign TLD
@@ -106,7 +106,7 @@ class JunkTests(unittest.TestCase):
         self.assertEqual(self.junk(entries), set())
 
     def test_foreign_and_random_helpers(self):
-        for host in ("a.de", "a.com.br", "a.xn--p1ai", "a.eu", "a.ru"):
+        for host in ("a.de", "a.com.br", "a.xn--p1ai", "a.eu", "a.ru", "xn--i7qt52bvsr0u0a.com"):
             self.assertTrue(prune.foreign(host), host)
         for host in ("a.com", "a.cn", "a.sg", "a.co.uk", "a.io", "a.tv", "a.net", "a.hk"):
             self.assertFalse(prune.foreign(host), host)
@@ -136,18 +136,51 @@ class JunkTests(unittest.TestCase):
         self.assertEqual(cached, [])
 
 
-    def test_parked_and_cloak_caches(self):
-        entries = {".parked.com", "parked.com", ".sst.shop.de", ".keep.com"} | set(GUARDED)
+    def test_cn_labels_do_not_match_substrings(self):
+        self.assertIsNone(prune.CN_RE.search("0hqq3dnjf.com"))
+        self.assertIsNone(prune.CN_RE.search("survivorsbenefits.com"))
+        self.assertIsNone(prune.CN_RE.search("qq-ad.ru"))
+        self.assertIsNone(prune.CN_RE.search("notjd.com"))
+        for host in ("qq.com", "ads.qq.com", "bytegecko.com", "foo.bytegecko.com", "jd.com", "api.jd.com", "126.net", "msg.71.am"):
+            self.assertIsNotNone(prune.CN_RE.search(host), host)
+
+    def test_known_ad_parents_are_not_junk(self):
+        entries = {
+            ".an.yandex.ru",
+            ".ads.yandex.ru",
+            ".advertising.yandex.ru",
+            ".adv.yandex.ru",
+            ".direct.yandex.ru",
+            ".clck.yandex.ru",
+            ".ads.edadeal.yandex.ru",
+            ".adservice.google.de",
+            ".adservice.google.co.uk",
+            ".doubleclick.de",
+            ".tiktokv.eu",
+            ".ad.tiktokv.eu",
+            ".tiktokw.eu",
+            ".cdn.chinaliftoff-creatives.io",
+            ".plain-ad.de",
+        }
+        self.assertEqual(self.junk(entries), {".ads.edadeal.yandex.ru", ".plain-ad.de"})
         with tempfile.TemporaryDirectory() as directory:
             data = Path(directory)
-            write_data(
-                data,
-                parked=".parked.com\nparked.com\n" + "".join(e + "\n" for e in GUARDED),
-                cloak=".sst.shop.de\n",
-            )
+            protected = "\n".join(entry for entry in entries if entry != ".plain-ad.de") + "\n"
+            write_data(data, junk=protected + ".plain-ad.de\n")
             kept, counts = prune.apply(entries, data, LOCAL)
-        self.assertEqual(kept, {".parked.com", ".keep.com"} | set(GUARDED))
-        self.assertEqual(counts, {"dead": 0, "junk": 0, "parked": 1, "cloak": 1})
+        self.assertIn(".plain-ad.de", entries - kept)
+        self.assertEqual(counts["junk"], 2)
+        for entry in entries - {".plain-ad.de", ".ads.edadeal.yandex.ru"}:
+            self.assertIn(entry, kept)
+
+    def test_cloak_cache(self):
+        entries = {".sst.shop.de", ".keep.com"} | set(GUARDED)
+        with tempfile.TemporaryDirectory() as directory:
+            data = Path(directory)
+            write_data(data, cloak=".sst.shop.de\n" + "".join(e + "\n" for e in GUARDED))
+            kept, counts = prune.apply(entries, data, LOCAL)
+        self.assertEqual(kept, {".keep.com"} | set(GUARDED))
+        self.assertEqual(counts, {"dead": 0, "junk": 0, "cloak": 1})
 
 
 class PublicSuffixTests(unittest.TestCase):
@@ -186,29 +219,20 @@ class UpdateDeadTests(unittest.TestCase):
         new = self.update(old, first, {".a.com": "ERR", ".b.com": "ERR", ".c.com": "ERR"})
         self.assertEqual(new, old)
 
-    def test_thirty_day_rule(self):
-        old = {".a.com": ("2026-09-01", "")}
-        probes = {".a.com"}
-        # first alive observation only starts the clock
-        row = self.update(old, {".a.com": "OK"}, {}, probes, dt.date(2026, 11, 1))
-        self.assertEqual(row, {".a.com": ("2026-09-01", "2026-11-01")})
-        # 29 days later: still pruned
-        row2 = self.update(row, {".a.com": "OK"}, {}, probes, dt.date(2026, 11, 30))
-        self.assertEqual(row2, row)
-        # 30 days later: returns to the list
-        self.assertEqual(self.update(row, {".a.com": "OK"}, {}, probes, dt.date(2026, 12, 1)), {})
-        # NXDOMAIN again resets the clock and keeps the first date
-        back = self.update(row, {".a.com": "NX"}, {".a.com": "NX"}, probes, dt.date(2026, 11, 20))
-        self.assertEqual(back, {".a.com": ("2026-09-01", "")})
+    def test_resolved_name_is_dropped_immediately(self):
+        old = {".a.com": ("2026-09-01", ""), ".b.com": ("2026-09-01", "2026-11-01")}
+        probes = {".a.com", ".b.com"}
+        self.assertEqual(self.update(old, {".a.com": "OK", ".b.com": "NX"}, {".b.com": "OK"}, probes), {})
+        self.assertEqual(self.update(old, {".a.com": "ERR", ".b.com": "ERR"}, {}, probes), old)
+        self.assertEqual(
+            self.update(old, {".a.com": "NX"}, {".a.com": "NX"}, {".a.com"}),
+            {".a.com": ("2026-09-01", "")},
+        )
 
-    def test_alive_on_either_resolver_starts_the_clock(self):
+    def test_alive_on_either_resolver_drops_the_row(self):
         old = {".a.com": ("2026-09-01", ""), ".b.com": ("2026-09-01", "")}
-        # resolver 1 NX, resolver 2 OK: not dead evidence, but an alive observation
         new = self.update(old, {".a.com": "NX", ".b.com": "OK"}, {".a.com": "OK"})
-        self.assertEqual(new, {".a.com": ("2026-09-01", "2026-11-28"), ".b.com": ("2026-09-01", "2026-11-28")})
-        # 30 days after the first alive observation the rows are dropped
-        later = dt.date(2026, 12, 28)
-        self.assertEqual(self.update(new, {".a.com": "NX", ".b.com": "OK"}, {".a.com": "OK"}, today=later), {})
+        self.assertEqual(new, {})
 
     def test_stale_cache_warning(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -218,7 +242,7 @@ class UpdateDeadTests(unittest.TestCase):
                 prune.warn_if_stale(dt.date(2026, 12, 18), data)
                 self.assertEqual(out.getvalue(), "")
                 prune.warn_if_stale(dt.date(2026, 12, 19), data)
-            self.assertEqual(out.getvalue().count("::warning::"), 4)
+            self.assertEqual(out.getvalue().count("::warning::"), 3)
 
     def test_rows_for_names_no_longer_listed_are_dropped(self):
         old = {".a.com": ("2026-10-01", ""), ".gone.com": ("2026-10-01", "")}
@@ -305,13 +329,8 @@ class DnsClassTests(unittest.TestCase):
         for tld in ("com", "net", "org", "app", "dev", "us", "io", "co", "ai", "tv", "pr", "xn--55qx5d"):
             self.assertFalse(prune.non_us_tld(tld), tld)
 
-    def test_parked_candidates(self):
-        entries = {".adnet.com", "adnet2.com", ".x.adnet.com", ".adnet.cn", ".adnet.com.cn", ".pangolin.com"}
-        self.assertEqual(prune.parked_candidates(entries, self.PSL, LOCAL), {"adnet2.com"})
-
-    def test_parked_and_cloak_skip_dead_and_junk(self):
+    def test_cloak_skips_dead_and_junk(self):
         entries = {
-            "adnet2.com",
             "gone.com",
             "junkapex.com",
             ".sst.smallshop.de",
@@ -321,7 +340,6 @@ class DnsClassTests(unittest.TestCase):
         }
         dead = {".other.de": ("2026-11-01", ""), "gone.com": ("2026-11-01", "")}
         junk = {".sst.junk.de", "junkapex.com"}
-        self.assertEqual(prune.parked_candidates(entries, self.PSL, LOCAL, dead, junk), {"adnet2.com"})
         self.assertEqual(
             prune.cloak_candidates(entries, self.PSL, self.RANKED, LOCAL, dead, junk),
             {".sst.smallshop.de"},
@@ -332,10 +350,6 @@ class DnsClassTests(unittest.TestCase):
         self.assertTrue(prune.is_cloaked(["a.b.c.omtrdc.net", "other.com"]))
         self.assertFalse(prune.is_cloaked(["stape.net.evil.com", "cdn.example.com"]))
         self.assertFalse(prune.is_cloaked([]))
-        ip = sorted(prune.PARKING_IPS)[0]
-        self.assertTrue(prune.is_parked((ip,)))
-        self.assertFalse(prune.is_parked((ip, "1.2.3.4")))
-        self.assertFalse(prune.is_parked(()))
 
     def lookup_for(self, table):
         def lookup(name):
@@ -343,23 +357,16 @@ class DnsClassTests(unittest.TestCase):
         return lookup
 
     def test_refresh_dns_classes(self):
-        park = sorted(prune.PARKING_IPS)[0]
         table = {
-            "parked.com": ("OK", (park,), ()),
-            "live.com": ("OK", ("1.2.3.4",), ()),
             "sst.smallshop.de": ("OK", ("5.6.7.8",), ("euo.stape.net",)),
             "metrics.other.de": ("OK", ("5.6.7.8",), ("cdn.example.com",)),
-            "err.com": ("ERR", (), ()),
         }
-        entries = {".parked.com", "parked.com", ".live.com", ".sst.smallshop.de", ".metrics.other.de"}
-        parked, cloaked = prune.refresh_dns_classes(
+        entries = {".live.com", ".sst.smallshop.de", ".metrics.other.de"}
+        cloaked = prune.refresh_dns_classes(
             entries, self.PSL, self.RANKED, lookup=self.lookup_for(table), log=lambda *a: None)
-        self.assertEqual(parked, {"parked.com"})
         self.assertEqual(cloaked, {".sst.smallshop.de"})
-        parked, cloaked = prune.refresh_dns_classes(
-            entries, self.PSL, None, lookup=self.lookup_for(table), log=lambda *a: None)
-        self.assertEqual(parked, {"parked.com"})
-        self.assertIsNone(cloaked)
+        self.assertIsNone(prune.refresh_dns_classes(
+            entries, self.PSL, None, lookup=self.lookup_for(table), log=lambda *a: None))
 
     def test_refresh_dns_classes_skips_pruned_names(self):
         seen = []
@@ -370,14 +377,12 @@ class DnsClassTests(unittest.TestCase):
                 return ("OK", (), ())
             return ("OK", ("1.2.3.4",), ())
 
-        entries = {"parked.com", "gone.com", ".sst.smallshop.de", ".sst.junk.de"}
+        entries = {"gone.com", ".sst.smallshop.de", ".sst.junk.de"}
         dead = {"gone.com": ("2026-11-01", "")}
         junk = {".sst.junk.de"}
-        parked, cloaked = prune.refresh_dns_classes(
+        cloaked = prune.refresh_dns_classes(
             entries, self.PSL, self.RANKED, lookup=lookup, log=lambda *a: None, dead=dead, junk=junk)
-        self.assertEqual(parked, set())
         self.assertEqual(cloaked, set())
-        self.assertIn("parked.com", seen)
         self.assertIn("sst.smallshop.de", seen)
         self.assertNotIn("gone.com", seen)
         self.assertNotIn("sst.junk.de", seen)
@@ -386,7 +391,7 @@ class DnsClassTests(unittest.TestCase):
         with self.assertRaises(prune.RefreshAborted):
             prune.refresh_dns_classes({".a.com"}, self.PSL, self.RANKED, lookup=lambda n: ("FAIL", (), ()),
                                       log=lambda *a: None)
-        entries = {f"d{i}.com" for i in range(1500)}
+        entries = {f".sst.shop{i}.de" for i in range(1500)}
         with self.assertRaises(prune.RefreshAborted):
             prune.refresh_dns_classes(entries, self.PSL, self.RANKED, lookup=self.lookup_for({}),
                                       log=lambda *a: None)
@@ -400,6 +405,53 @@ class DnsClassTests(unittest.TestCase):
 
 
 class DohTests(unittest.TestCase):
+    def test_lookup_closes_connection_unless_status_is_200(self):
+        closed = []
+
+        class Resp:
+            def __init__(self, status, body=b""):
+                self.status = status
+                self._body = body
+
+            def read(self):
+                return self._body
+
+            def getheader(self, name, default=""):
+                return default
+
+        class Conn:
+            def __init__(self, *args, **kwargs):
+                self.mode = Conn.mode
+
+            def request(self, *args, **kwargs):
+                if self.mode == "boom":
+                    raise OSError("boom")
+
+            def getresponse(self):
+                if self.mode == "ok":
+                    return Resp(200, reply(0))
+                return Resp(500)
+
+            def close(self):
+                closed.append(self)
+
+        doh = prune.Doh("dns.example", "/dns-query")
+        with patch.object(prune.http.client, "HTTPSConnection", Conn), patch.object(prune.time, "sleep"):
+            Conn.mode = "http"
+            self.assertEqual(doh.lookup("a.example.com")[0], "ERR")
+            self.assertEqual(len(closed), 4)
+            self.assertIsNone(doh.local.conn)
+            closed.clear()
+            Conn.mode = "boom"
+            self.assertEqual(doh.lookup("a.example.com")[0], "ERR")
+            self.assertEqual(len(closed), 4)
+            self.assertIsNone(doh.local.conn)
+            closed.clear()
+            Conn.mode = "ok"
+            self.assertEqual(doh.lookup("a.example.com")[0], "OK")
+            self.assertEqual(closed, [])
+            self.assertIsNotNone(doh.local.conn)
+
     def test_wire_format(self):
         self.assertEqual(prune.build_query("a.bc")[12:], b"\x01a\x02bc\x00\x00\x01\x00\x01")
         for bad in ("é.com", "a..com", "x" * 64 + ".com"):
@@ -466,20 +518,20 @@ class RefreshTests(unittest.TestCase):
                 self.assertEqual(prune.refresh(today=TODAY), 0)
             self.assertEqual({p.name: p.read_bytes() for p in data.iterdir()}, before)
             self.assertIn("cache kept", out.getvalue())
+            self.assertIn("::warning::", out.getvalue())
 
     def test_dns_refresh_receives_dead_and_junk(self):
         with tempfile.TemporaryDirectory() as directory:
             data = Path(directory)
             write_data(data, dead="gone.com\t2026-11-01\n", junk=".junk.de\n")
-            for name in ("parked.txt", "cloak.txt"):
-                path = data / name
-                path.write_text(path.read_text().replace("2026-11-27", "2026-10-01"))
+            path = data / "cloak.txt"
+            path.write_text(path.read_text().replace("2026-11-27", "2026-10-01"))
             captured = {}
 
             def fake(entries, psl, ranked, local=(), lookup=None, log=print, dead=None, junk=None):
                 captured["dead"] = set(dead or {})
                 captured["junk"] = set(junk or ())
-                return set(), None
+                return None
 
             with patch.object(prune, "DATA", data), \
                  patch.object(prune, "refresh_dns_classes", side_effect=fake), \
@@ -513,8 +565,14 @@ class MergeIntegrationTests(unittest.TestCase):
                  contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(merge.main(), 0)
             base_lines = set((base / "block.list").read_text().splitlines())
-            victims = sorted(l for l in base_lines if l.startswith(".") and not prune.is_kept(l, LOCAL))[:3]
-            exact = sorted(l for l in base_lines if not l.startswith(("#", ".")) and not prune.is_kept(l, LOCAL))[:2]
+            victims = sorted(
+                l for l in base_lines
+                if l.startswith(".") and not prune.is_kept(l, LOCAL) and not prune.ad_parent_protected(l)
+            )[:3]
+            exact = sorted(
+                l for l in base_lines
+                if not l.startswith(("#", ".")) and not prune.is_kept(l, LOCAL) and not prune.ad_parent_protected(l)
+            )[:2]
             guarded = sorted(l for l in base_lines if prune.KEEP_RE.search(l))
             self.assertTrue(guarded)
             dead = "".join(f"{v}\t2026-11-01\n" for v in victims[:2]) + "".join(f"{v}\t2026-11-01\n" for v in guarded)

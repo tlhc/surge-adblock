@@ -10,8 +10,8 @@ import merge
 
 class FetchFallbackTests(unittest.TestCase):
     def test_failed_update_keeps_source_and_continues(self):
-        oldData = (merge.SOURCES / "anti_ad_surge2.txt").read_bytes()
-        nextData = (merge.SOURCES / "bm7_advertising_lite_domain.list").read_bytes()
+        oldData = b".cached.example.com\ntrack.example.net\n"
+        nextData = b".fresh.example.org\n"
         catalog = {
             "first": {"file": "first.txt", "url": "https://first.invalid", "kind": "domainset", "label": "first"},
             "next": {"file": "next.txt", "url": "https://next.invalid", "kind": "domainset", "label": "next"},
@@ -29,7 +29,8 @@ class FetchFallbackTests(unittest.TestCase):
                     return (success if "first" in url else True), 200, case
 
                 with patch.object(merge, "SOURCES", sourceDir), patch.object(merge, "SOURCES_META", catalog), \
-                     patch.object(merge, "download", side_effect=Download), contextlib.redirect_stdout(io.StringIO()):
+                     patch.object(merge, "download", side_effect=Download), \
+                     contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                     status = merge.fetch_all()
                 self.assertEqual(oldPath.read_bytes() == oldData, True, "old source was overwritten")
                 self.assertTrue(status["first"]["ok"])
