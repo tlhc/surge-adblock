@@ -438,8 +438,11 @@ def build_query(name: str) -> bytes:
 
 
 def parse_response(data: bytes) -> str:
-    """NX (NXDOMAIN), OK (NOERROR, answers or not), FAIL (SERVFAIL etc.) or ERR (not a DNS reply)."""
-    if len(data) < 12 or not data[2] & 0x80:
+    """NX (NXDOMAIN), OK (NOERROR, answers or not), FAIL (SERVFAIL etc.) or ERR (not a DNS reply).
+
+    A set TC bit is ERR: a truncated message is not evidence.
+    """
+    if len(data) < 12 or not data[2] & 0x80 or data[2] & 0x02:
         return "ERR"
     rcode = data[3] & 0x0F
     return "NX" if rcode == 3 else "OK" if rcode == 0 else "FAIL"
@@ -479,11 +482,13 @@ def _read_name(data: bytes, pos: int) -> Tuple[str, int]:
 def parse_reply(data: bytes) -> Tuple[str, Tuple[str, ...], Tuple[str, ...]]:
     """(status, IPv4 addresses, CNAME targets) of a DNS reply.
 
-    Incomplete or malformed answers return ERR with no records so partial evidence is not used.
+    Incomplete or malformed messages return ERR with no records so partial evidence is not used.
+    The question and every declared answer, authority, and additional record are checked before
+    a status is returned, including NXDOMAIN. A CNAME name must end at its declared RDLENGTH.
     """
     status = parse_response(data)
-    if status != "OK":
-        return status, (), ()
+    if status == "ERR":
+        return "ERR", (), ()
     try:
         pos = 12
         for _ in range(int.from_bytes(data[4:6], "big")):
@@ -492,22 +497,34 @@ def parse_reply(data: bytes) -> Tuple[str, Tuple[str, ...], Tuple[str, ...]]:
                 raise ValueError("truncated question")
         addrs: List[str] = []
         cnames: List[str] = []
-        for _ in range(int.from_bytes(data[6:8], "big")):
-            _, pos = _read_name(data, pos)
-            if pos + 10 > len(data):
-                raise ValueError("truncated record")
-            rtype = int.from_bytes(data[pos:pos + 2], "big")
-            rdlen = int.from_bytes(data[pos + 8:pos + 10], "big")
-            rdata = pos + 10
-            if rdata + rdlen > len(data):
-                raise ValueError("truncated rdata")
-            if rtype == 1 and rdlen == 4:
-                addrs.append(".".join(str(b) for b in data[rdata:rdata + 4]))
-            elif rtype == 5:
-                cnames.append(_read_name(data, rdata)[0])
-            pos = rdata + rdlen
+        sections = (
+            int.from_bytes(data[6:8], "big"),
+            int.from_bytes(data[8:10], "big"),
+            int.from_bytes(data[10:12], "big"),
+        )
+        for section, count in enumerate(sections):
+            for _ in range(count):
+                _, pos = _read_name(data, pos)
+                if pos + 10 > len(data):
+                    raise ValueError("truncated record")
+                rtype = int.from_bytes(data[pos:pos + 2], "big")
+                rdlen = int.from_bytes(data[pos + 8:pos + 10], "big")
+                rdata = pos + 10
+                if rdata + rdlen > len(data):
+                    raise ValueError("truncated rdata")
+                if rtype == 5:
+                    cname, cname_end = _read_name(data, rdata)
+                    if cname_end != rdata + rdlen:
+                        raise ValueError("truncated cname")
+                    if section == 0 and status == "OK":
+                        cnames.append(cname)
+                elif section == 0 and status == "OK" and rtype == 1 and rdlen == 4:
+                    addrs.append(".".join(str(b) for b in data[rdata:rdata + 4]))
+                pos = rdata + rdlen
     except (IndexError, ValueError):
         return "ERR", (), ()
+    if status != "OK":
+        return status, (), ()
     return status, tuple(addrs), tuple(cnames)
 
 

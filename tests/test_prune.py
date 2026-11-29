@@ -236,6 +236,32 @@ class ReplyTests(unittest.TestCase):
         self.assertEqual(prune.parse_reply(reply(3)), ("NX", (), ()))
         self.assertEqual(prune.parse_reply(reply(0, [(1, bytes(4))])[:-3]), ("ERR", (), ()))
         self.assertEqual(prune.parse_reply(b"x"), ("ERR", (), ()))
+        truncated = bytearray(reply(0, [(1, bytes([1, 2, 3, 4]))]))
+        truncated[2] |= 0x02
+        self.assertEqual(prune.parse_response(bytes(truncated)), "ERR")
+        self.assertEqual(prune.parse_reply(bytes(truncated)), ("ERR", (), ()))
+        truncated_nx = bytearray(reply(3))
+        truncated_nx[2] |= 0x02
+        self.assertEqual(prune.parse_reply(bytes(truncated_nx)), ("ERR", (), ()))
+        for offset in (8, 10):
+            short = bytearray(reply(0 if offset == 8 else 3))
+            short[offset:offset + 2] = (1).to_bytes(2, "big")
+            self.assertEqual(prune.parse_reply(bytes(short)), ("ERR", (), ()))
+        self.assertEqual(prune.parse_reply(reply(3)[:-4]), ("ERR", (), ()))
+        complete = bytearray(reply(0, [(1, bytes([1, 2, 3, 4]))]))
+        ns = b"\xc0\x0c" + (2).to_bytes(2, "big") + b"\x00\x01\x00\x00\x00\x3c" + (2).to_bytes(2, "big") + b"\xc0\x0e"
+        extra = b"\xc0\x0c" + (1).to_bytes(2, "big") + b"\x00\x01\x00\x00\x00\x3c" + (4).to_bytes(2, "big") + bytes([9, 9, 9, 9])
+        complete[8:10] = (1).to_bytes(2, "big")
+        complete[10:12] = (1).to_bytes(2, "big")
+        complete += ns + extra
+        self.assertEqual(prune.parse_reply(bytes(complete)), ("OK", ("1.2.3.4",), ()))
+
+    def test_cname_rdlength_must_cover_name(self):
+        cname = b"\x03euo\x05stape\x03net\x00"
+        packet = bytearray(reply(0, [(5, cname)]))
+        rdlen_at = len(packet) - len(cname) - 2
+        packet[rdlen_at:rdlen_at + 2] = (1).to_bytes(2, "big")
+        self.assertEqual(prune.parse_reply(bytes(packet)), ("ERR", (), ()))
 
 
 class DnsClassTests(unittest.TestCase):

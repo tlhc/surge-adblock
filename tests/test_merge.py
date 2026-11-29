@@ -486,21 +486,30 @@ class MergeTests(unittest.TestCase):
             with self.subTest(protected=host):
                 self.assertFalse(any(host == line or (line.startswith(".") and
                     (host == line[1:] or host.endswith(line))) for line in lines))
+        kind_by_file = {meta["file"]: meta["kind"] for meta in merge.SOURCES_META.values()}
         for sourceFile in ("geekdada_tracking_protection_filter.txt", "onehosts_lite_adblock.txt", "hagezi_normal_onlydomains.txt", "hagezi_popupads_onlydomains.txt", "bm7_advertising_lite_domain.list"):
             with self.subTest(source=sourceFile):
                 missing = []
+                kind = kind_by_file[sourceFile]
                 for entry in (merge.SOURCES / sourceFile).read_text().splitlines():
-                    host = entry.strip().lower().lstrip(".")
-                    if not host or entry.startswith(("#", "!")) or entry == "[Adblock Plus]":
-                        continue
                     if sourceFile == "onehosts_lite_adblock.txt":
-                        self.assertTrue(host.startswith("||") and host.endswith("^"), host)
-                        host = host[2:-1]
+                        stripped = entry.strip().lower()
+                        if stripped and not entry.startswith(("!", "#")) and stripped != "[adblock plus]":
+                            self.assertTrue(stripped.startswith("||") and stripped.endswith("^"), stripped)
+                    parsed = merge.line_to_host(entry, kind)
+                    if not parsed:
+                        continue
+                    suffix = parsed.startswith(".")
+                    host = parsed[1:] if suffix else parsed
+                    # parents includes host, so a suffix source requires "." + host or a suffix ancestor.
                     parents = {".".join(host.split(".")[i:]) for i in range(len(host.split(".")) - 1)}
                     if merge.service_excluded(host) or parents & merge.SHORT_ROOT_DENY or parents & {"safebrowsing.googleapis.com", "safebrowsing.urlsec.qq.com"}:
                         continue
-                    if not any("." + parent in lines or parent in lines for parent in parents):
-                        missing.append(host)
+                    covered = any("." + parent in lines for parent in parents)
+                    if not suffix:
+                        covered = covered or host in lines
+                    if not covered:
+                        missing.append(parsed)
                 self.assertEqual(len(missing), 0, f"Source entries missing: {missing[:5]}")
         with self.subTest(advertising="doubleclick.net"):
             self.assertIn(".doubleclick.net", lines)
