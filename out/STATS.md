@@ -2,14 +2,14 @@
 
 | Source | Parsed hosts |
 |--------|-------------:|
-| anti-AD surge2 | 102599 |
+| anti-AD surge2 | 100540 |
 | BM7 AdvertisingLite_Domain | 37692 |
-| HaGeZi Normal onlydomains | 179862 |
-| HaGeZi Pop-Up Ads | 71376 |
-| geekdada Tracking Protection | 123588 |
+| HaGeZi Normal onlydomains | 179778 |
+| HaGeZi Pop-Up Ads | 71429 |
+| geekdada Tracking Protection | 123597 |
 | 1Hosts Lite | 102259 |
 
-`out/block.list`: 319485
+`out/block.list`: 278824
 
 | DNS source | Parsed rules |
 |------------|-------------:|
