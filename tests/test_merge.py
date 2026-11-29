@@ -215,19 +215,24 @@ class MergeTests(unittest.TestCase):
         ))
 
     def test_source_header_dates(self):
-        expect = {
-            "anti_ad_surge2.txt": dt.date(2026, 11, 29),
-            "bm7_advertising_lite_domain.list": dt.date(2025, 12, 8),
-            "bm7_httpdns.list": dt.date(2025, 6, 6),
-            "hagezi_normal_onlydomains.txt": dt.date(2026, 11, 28),
-            "hagezi_popupads_onlydomains.txt": dt.date(2026, 11, 28),
-            "hagezi_doh_domains.txt": dt.date(2026, 11, 28),
-            "onehosts_lite_adblock.txt": dt.date(2026, 9, 3),
-            "geekdada_tracking_protection_filter.txt": None,
-            "hagezi_doh_ipv4.txt": None,
-        }
-        for name, found in expect.items():
-            self.assertEqual(merge.source_header_date(merge.SOURCES / name), found, name)
+        samples = (
+            ("last-modified", "# Last modified: 28 Nov 2026 23:24 UTC\n.example.com\n", dt.date(2026, 11, 28)),
+            ("updated", "# UPDATED: 2025-12-08 02:03:36\nproofpoint.com\n", dt.date(2025, 12, 8)),
+            ("iso", "! Last modified: 2026-09-03T12:23:55.742Z\n||a.com^\n", dt.date(2026, 9, 3)),
+            ("iso-basic", "#VER=20261129074952\n.a.com\n", dt.date(2026, 11, 29)),
+            ("none", ".example.com\n", None),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name, text, expected in samples:
+                with self.subTest(header=name):
+                    path = root / f"{name}.txt"
+                    path.write_text(text)
+                    self.assertEqual(merge.source_header_date(path), expected)
+        for path in sorted(p for p in merge.SOURCES.iterdir() if p.is_file()):
+            found = merge.source_header_date(path)
+            if found is not None:
+                self.assertIsInstance(found, dt.date)
 
     def test_stale_source_warning(self):
         today = dt.date(2026, 11, 29)
