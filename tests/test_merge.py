@@ -486,7 +486,7 @@ class MergeTests(unittest.TestCase):
             with self.subTest(protected=host):
                 self.assertFalse(any(host == line or (line.startswith(".") and
                     (host == line[1:] or host.endswith(line))) for line in lines))
-        for sourceFile in ("geekdada_tracking_protection_filter.txt", "onehosts_lite_adblock.txt", "hagezi_normal_onlydomains.txt", "hagezi_popupads_onlydomains.txt"):
+        for sourceFile in ("geekdada_tracking_protection_filter.txt", "onehosts_lite_adblock.txt", "hagezi_normal_onlydomains.txt", "hagezi_popupads_onlydomains.txt", "bm7_advertising_lite_domain.list"):
             with self.subTest(source=sourceFile):
                 missing = []
                 for entry in (merge.SOURCES / sourceFile).read_text().splitlines():
@@ -499,7 +499,7 @@ class MergeTests(unittest.TestCase):
                     parents = {".".join(host.split(".")[i:]) for i in range(len(host.split(".")) - 1)}
                     if merge.service_excluded(host) or parents & merge.SHORT_ROOT_DENY or parents & {"safebrowsing.googleapis.com", "safebrowsing.urlsec.qq.com"}:
                         continue
-                    if not any("." + parent in lines for parent in parents):
+                    if not any("." + parent in lines or parent in lines for parent in parents):
                         missing.append(host)
                 self.assertEqual(len(missing), 0, f"Source entries missing: {missing[:5]}")
         with self.subTest(advertising="doubleclick.net"):

@@ -92,8 +92,13 @@ class JunkTests(unittest.TestCase):
             ".cdn.dbankcloud.ru",
             ".x.hispace.eu",
             ".control-ad.de",           # control: plain foreign ad host is junk
+            ".admatic.de",              # suffix covering a guarded descendant
         }
-        junk = self.junk(entries, privacy={"plain-privacy.nl", "plain-privacy2.nl"}, malware={"phish-shop.br"})
+        junk = self.junk(
+            entries,
+            privacy={"plain-privacy.nl", "plain-privacy2.nl", "dsp-service.admatic.de"},
+            malware={"phish-shop.br"},
+        )
         self.assertEqual(junk, {".control-ad.de"})
 
     def test_keep_list_is_not_junk(self):
@@ -111,12 +116,16 @@ class JunkTests(unittest.TestCase):
 
 
     def test_parked_and_cloak_caches(self):
-        entries = {".parked.com", ".sst.shop.de", ".keep.com"} | set(GUARDED)
+        entries = {".parked.com", "parked.com", ".sst.shop.de", ".keep.com"} | set(GUARDED)
         with tempfile.TemporaryDirectory() as directory:
             data = Path(directory)
-            write_data(data, parked=".parked.com\n" + "".join(e + "\n" for e in GUARDED), cloak=".sst.shop.de\n")
+            write_data(
+                data,
+                parked=".parked.com\nparked.com\n" + "".join(e + "\n" for e in GUARDED),
+                cloak=".sst.shop.de\n",
+            )
             kept, counts = prune.apply(entries, data, LOCAL)
-        self.assertEqual(kept, {".keep.com"} | set(GUARDED))
+        self.assertEqual(kept, {".parked.com", ".keep.com"} | set(GUARDED))
         self.assertEqual(counts, {"dead": 0, "junk": 0, "parked": 1, "cloak": 1})
 
 
@@ -225,7 +234,7 @@ class ReplyTests(unittest.TestCase):
 
     def test_non_ok_and_truncated_replies(self):
         self.assertEqual(prune.parse_reply(reply(3)), ("NX", (), ()))
-        self.assertEqual(prune.parse_reply(reply(0, [(1, bytes(4))])[:-3])[0], "OK")
+        self.assertEqual(prune.parse_reply(reply(0, [(1, bytes(4))])[:-3]), ("ERR", (), ()))
         self.assertEqual(prune.parse_reply(b"x"), ("ERR", (), ()))
 
 
@@ -238,20 +247,20 @@ class DnsClassTests(unittest.TestCase):
             ".sst.smallshop.de", ".metrics.bigshop.com", ".sst.popular.de", ".smallshop.de", ".sst.shop.co.jp",
             ".sst.tiny.sg", ".sst.qq-fan.com", ".sst.cnshop.cn", ".sst.pangolin-shop.com", ".co.uk",
             ".sst.shop.co.uk", ".sst.shop.com", ".sst.shop.io", ".sst.shop.us", ".sst.shop.xn--p1ai",
-            ".sst.shop.com.br",
+            ".sst.shop.com.br", ".sst.shop.xn--fiqs8s", ".sst.shop.xn--55qx5d",
         }
         got = prune.cloak_candidates(entries, self.PSL, self.RANKED, LOCAL)
         self.assertEqual(got, {".sst.smallshop.de", ".sst.shop.co.uk", ".sst.shop.xn--p1ai", ".sst.shop.com.br"})
 
     def test_non_us_tld(self):
-        for tld in ("de", "uk", "br", "in", "xn--p1ai"):
+        for tld in ("de", "uk", "br", "in", "xn--p1ai", "xn--fiqs8s"):
             self.assertTrue(prune.non_us_tld(tld), tld)
-        for tld in ("com", "net", "org", "app", "dev", "us", "io", "co", "ai", "tv", "pr"):
+        for tld in ("com", "net", "org", "app", "dev", "us", "io", "co", "ai", "tv", "pr", "xn--55qx5d"):
             self.assertFalse(prune.non_us_tld(tld), tld)
 
     def test_parked_candidates(self):
         entries = {".adnet.com", "adnet2.com", ".x.adnet.com", ".adnet.cn", ".adnet.com.cn", ".pangolin.com"}
-        self.assertEqual(prune.parked_candidates(entries, self.PSL, LOCAL), {".adnet.com", "adnet2.com"})
+        self.assertEqual(prune.parked_candidates(entries, self.PSL, LOCAL), {"adnet2.com"})
 
     def test_vendor_and_parking_matching(self):
         self.assertTrue(prune.is_cloaked(["x.eu.stape.net"]))
@@ -277,21 +286,21 @@ class DnsClassTests(unittest.TestCase):
             "metrics.other.de": ("OK", ("5.6.7.8",), ("cdn.example.com",)),
             "err.com": ("ERR", (), ()),
         }
-        entries = {".parked.com", ".live.com", ".sst.smallshop.de", ".metrics.other.de"}
+        entries = {".parked.com", "parked.com", ".live.com", ".sst.smallshop.de", ".metrics.other.de"}
         parked, cloaked = prune.refresh_dns_classes(
             entries, self.PSL, self.RANKED, lookup=self.lookup_for(table), log=lambda *a: None)
-        self.assertEqual(parked, {".parked.com"})
+        self.assertEqual(parked, {"parked.com"})
         self.assertEqual(cloaked, {".sst.smallshop.de"})
         parked, cloaked = prune.refresh_dns_classes(
             entries, self.PSL, None, lookup=self.lookup_for(table), log=lambda *a: None)
-        self.assertEqual(parked, {".parked.com"})
+        self.assertEqual(parked, {"parked.com"})
         self.assertIsNone(cloaked)
 
     def test_sentinel_failure_and_empty_result_abort(self):
         with self.assertRaises(prune.RefreshAborted):
             prune.refresh_dns_classes({".a.com"}, self.PSL, self.RANKED, lookup=lambda n: ("FAIL", (), ()),
                                       log=lambda *a: None)
-        entries = {f".d{i}.com" for i in range(1500)}
+        entries = {f"d{i}.com" for i in range(1500)}
         with self.assertRaises(prune.RefreshAborted):
             prune.refresh_dns_classes(entries, self.PSL, self.RANKED, lookup=self.lookup_for({}),
                                       log=lambda *a: None)
@@ -321,6 +330,8 @@ class DohTests(unittest.TestCase):
         with self.assertRaises(prune.RefreshAborted):
             prune.resolve_all(names, lambda n: "ERR", 10**12, workers=4)
         with self.assertRaises(prune.RefreshAborted):
+            prune.resolve_all(names, lambda n: "FAIL", 10**12, workers=4)
+        with self.assertRaises(prune.RefreshAborted):
             prune.resolve_all(names, lambda n: "OK", 0, workers=4)
         self.assertEqual(set(prune.resolve_all(names, lambda n: "NX", 10**12, workers=4).values()), {"NX"})
 
@@ -346,6 +357,16 @@ class DohTests(unittest.TestCase):
 
 
 class RefreshTests(unittest.TestCase):
+    def test_easyprivacy_validated_before_combine(self):
+        tracking = {f"track{i}.example.com" for i in range(20)}
+        with patch.object(prune, "MIN_EASYPRIVACY", 2), patch.object(prune, "MIN_TIF", 2):
+            privacy, malware = prune.combine_guards(tracking, "||easy.example.net^\n||easy2.example.net^\n", "mal.com\nmal2.com\n")
+            self.assertIn("easy.example.net", privacy)
+            self.assertIn("track0.example.com", privacy)
+            self.assertEqual(malware, {"mal.com", "mal2.com"})
+            with self.assertRaises(OSError):
+                prune.combine_guards(tracking, "", "mal.com\nmal2.com\n")
+
     def test_failed_refresh_keeps_cached_files(self):
         with tempfile.TemporaryDirectory() as directory:
             data = Path(directory)
