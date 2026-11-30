@@ -6,10 +6,10 @@
 # Issues: https://github.com/hagezi/dns-blocklists/issues
 # Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 # Expires: 8 hours
-# Last modified: 29 Nov 2026 15:51 UTC
-# Version: 2026.1129.1551.57
+# Last modified: 30 Nov 2026 09:11 UTC
+# Version: 2026.1130.0911.41
 # Syntax: Domains (without subdomains)
-# Number of entries: 3573
+# Number of entries: 3566
 #
 ss.0001.xyz
 ns.00dani.me
@@ -976,7 +976,6 @@ doh.domreg.lt
 takhtakh.domyah.net
 dns.doserver.top
 dns.dotnet.win
-family.dns.doubleangels.com
 dotserver.douyucdn.cn
 dns35.allone.dpdns.org
 adguard.llf520.dpdns.org
@@ -1190,10 +1189,6 @@ arashi.net.eu.org
 v3.passby.eu.org
 kr.pigs.eu.org
 dns.wantfreedom.eu.org
-pan.yuhui.eu.org
-t.yuhui.eu.org
-v.yuhui.eu.org
-www.yuhui.eu.org
 ad-blocking.eu.org
 adguard-dns.eu.org
 arashi.eu.org
@@ -1208,6 +1203,7 @@ sukidayo.eu.org
 tartanbahn.eu.org
 v2rich.eu.org
 yanggan.eu.org
+yuhui.eu.org
 exns1.exalto.nu
 dns.exhome.pl
 adguard.eximpius.xyz
@@ -2443,7 +2439,6 @@ resolver.r0cket.net
 ad.r60.pl
 resolve2.r9x.cc
 h.ra3.in
-jpser.ra3.us
 dns.rabbitdns.org
 family.rabbitdns.org
 security.rabbitdns.org
@@ -2648,7 +2643,6 @@ ns.solutics.ec
 ns.solutionsbest.de
 388024.vm.spacecore.network
 adguard.spaceindex.net
-adguard.spankula.xyz
 lomoff.spb.ru
 wifrousl.spdns.de
 doh-01.spectrum.com
@@ -2683,7 +2677,7 @@ adguard.strafer.dk
 adguard.streamlas.fr
 dns.streamsmoke.com
 dns.streamvine.app
-www.vpn.stroialliance.com
+vpn.stroialliance.com
 dns.struchkov.dev
 dns.stud.cloud
 la-doh.stuptech.com
@@ -3428,7 +3422,6 @@ padermail.net
 paradise-human.shop
 pashagame456.com
 paskam.xyz
-pcgo.fun
 pdnssrvagh.online
 pepetio.xyz
 pers-dns.com
