@@ -4,6 +4,8 @@
 .ib.snssdk.com
 .xlog.snssdk.com
 .log.snssdk.com
+.stats.bingr.one
+.wstats.cyou
 .pv-track.pxtrkapp.com
 .nmgassets.com
 .bids.ws
@@ -116101,6 +116103,7 @@
 .tagman.britishairways.com
 .ct.pinterest.com
 .incoming.telemetry.mozilla.org
+.datahighway-web.fancode.com
 .observability.x5.ru
 .pixel-pinger.aistrm.net
 .ac.avito.ru
@@ -123435,6 +123438,7 @@
 .allycode.com
 .allycoop.com
 .almondbuns.com
+.almostunited.com
 .alohamiles.com
 .alongwindedguy.com
 .aloofmetal.com
@@ -123594,6 +123598,7 @@
 .birdskeeper.com
 .birthdaybelief.com
 .biscuitbox.net
+.bisontanks.com
 .biztoolsbrief.com
 .blackbelted.com
 .blackrednecks.com
@@ -123615,6 +123620,7 @@
 .bluenest.net
 .bluepontoons.com
 .bluevinebooks.com
+.bluntscalpel.com
 .blushingbeast.com
 .blushingbread.com
 .boardbumpers.com
@@ -123710,6 +123716,7 @@
 .campcounselor.net
 .cannonborough.com
 .cannonchange.com
+.cantpass.com
 .canvasandsocks.com
 .canyonpizza.net
 .capitalopera.com
@@ -123895,6 +123902,7 @@
 .cosplaygalaxy.com
 .costumeoffers.com
 .costwinner.com
+.countercommon.com
 .couponbright.com
 .couponrail.com
 .courageousbaby.com
@@ -123971,9 +123979,11 @@
 .dandyglow.com
 .dapperdiscussion.com
 .darkartsyoga.com
+.darklinear.net
 .darngavel.com
 .dashingdrop.com
 .dataconsumed.com
+.datagrapes.com
 .datapickles.com
 .datastoried.com
 .daybreaklights.com
@@ -124060,6 +124070,7 @@
 .dotshellmain.com
 .doubtdrawer.com
 .dq95d35.com
+.dragcal.com
 .dragonbats.com
 .dragontamer.net
 .drainpaste.com
