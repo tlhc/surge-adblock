@@ -6,10 +6,10 @@
 # Issues: https://github.com/hagezi/dns-blocklists/issues
 # Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 # Expires: 8 hours
-# Last modified: 08 Dec 2026 08:02 UTC
-# Version: 2026.1208.0802.03
+# Last modified: 09 Dec 2026 11:13 UTC
+# Version: 2026.1209.1113.27
 # Syntax: Domains (without subdomains)
-# Number of entries: 3591
+# Number of entries: 3589
 #
 ss.0001.xyz
 ns.00dani.me
@@ -2520,7 +2520,6 @@ trilium.rokian.net
 vps.rokian.net
 vps-1a.rokian.net
 vps-1b.rokian.net
-dns.romain.tech
 dns.ronc.ru
 vps1.rootax.org
 vps2.rootax.org
@@ -3162,7 +3161,6 @@ antrekot.name
 applied-privacy.net
 arashi.solutions
 arcticstorm.ru
-aridia.ru
 askordom.ru
 atris.cyou
 atsilva.link
