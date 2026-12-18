@@ -2,9 +2,9 @@
 
 | Source | Parsed hosts |
 |--------|-------------:|
-| geekdada Tracking Protection | 131312 |
+| geekdada Tracking Protection | 131317 |
 
-`out/block.list`: 97568
+`out/block.list`: 97530
 
 | DNS source | Parsed rules |
 |------------|-------------:|
