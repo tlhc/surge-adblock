@@ -1,4 +1,4 @@
-name: Update adblock lists
+name: Update privacy blocklist
 
 on:
   schedule:

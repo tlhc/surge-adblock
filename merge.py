@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Surge DOMAIN-SET merge.
+Surge privacy DOMAIN-SET merge.
 
-Merge domain sources, preserve exact matches, exclude protected services,
-then suffix-fold -> out/block.list.
+Merge tracking-protection hosts, preserve exact matches, exclude protected
+services, then suffix-fold -> out/block.list.
 
 Also writes out/dns-block-ruleset.list (encrypted DNS and HTTPDNS endpoints).
 """
@@ -34,42 +34,11 @@ SGT = dt.timezone(dt.timedelta(hours=8), name="SGT")
 # Upstream catalog
 # ---------------------------------------------------------------------------
 SOURCES_META = {
-    "anti_ad": {
-        "url": "https://anti-ad.net/surge2.txt",
-        "file": "anti_ad_surge2.txt",
-        "kind": "domainset",
-        "label": "anti-AD surge2",
-    },
-    "hagezi_normal": {
-        # try primary then fallbacks
-        "urls": [
-            "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/multi-onlydomains.txt",
-            "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@main/wildcard/multi-onlydomains.txt",
-        ],
-        "file": "hagezi_normal_onlydomains.txt",
-        "kind": "plain_hosts",  # bare host, no leading dot; NO *.wildcard
-        "label": "HaGeZi Normal onlydomains",
-    },
-    "hagezi_popupads": {
-        "urls": [
-            "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/popupads-onlydomains.txt",
-            "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@main/wildcard/popupads-onlydomains.txt",
-        ],
-        "file": "hagezi_popupads_onlydomains.txt",
-        "kind": "plain_hosts",
-        "label": "HaGeZi Pop-Up Ads",
-    },
     "tracking_protection": {
         "url": "https://cdn.jsdelivr.net/gh/geekdada/surge-list/domain-set/tracking-protection-filter.txt",
         "file": "geekdada_tracking_protection_filter.txt",
         "kind": "domainset",
         "label": "geekdada Tracking Protection",
-    },
-    "onehosts_lite": {
-        "url": "https://raw.githubusercontent.com/badmojr/1Hosts/master/Lite/adblock.txt",
-        "file": "onehosts_lite_adblock.txt",
-        "kind": "adblock",
-        "label": "1Hosts Lite",
     },
     "doh_domains": {
         "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/doh-onlydomains.txt",
@@ -751,14 +720,11 @@ def dns_ruleset(domains: Iterable[str], extra: Iterable[str]) -> List[str]:
 
 
 # ---------------------------------------------------------------------------
-# Block set: exclude protected services, suffix-fold, then write out/block.list.
+# Privacy block set: tracking protection only, exclude protected services,
+# suffix-fold, then write out/block.list.
 # ---------------------------------------------------------------------------
 BLOCK_SOURCES = (
-    "anti_ad",
-    "hagezi_normal",
-    "hagezi_popupads",
     "tracking_protection",
-    "onehosts_lite",
 )
 
 

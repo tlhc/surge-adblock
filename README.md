@@ -1,6 +1,6 @@
 # surge-adblock
 
-Surge ad-blocking DOMAIN-SET, with exclusions for Google and Tencent Safe Browsing service domains.
+Surge privacy-blocking DOMAIN-SET (tracking protection only), with exclusions for Google and Tencent Safe Browsing service domains.
 
 ```ini
 DOMAIN-SET,https://raw.githubusercontent.com/tlhc/surge-adblock/main/out/block.list,REJECT,pre-matching,extended-matching,update-interval=86400
@@ -12,7 +12,7 @@ The update interval is 86400 seconds. Put this line in `[Rule]` before general f
 |------|------|
 | `out/block.list` | Bare hosts match exactly; leading-dot hosts also match subdomains |
 
-Contents: anti-AD + HaGeZi Normal + HaGeZi Pop-Up Ads + [geekdada Tracking Protection](https://github.com/geekdada/surge-list) + [1Hosts Lite](https://github.com/badmojr/1Hosts), deduplicated and suffix-folded. HaGeZi's wildcard-domain feeds and 1Hosts Lite's `||host^` rules retain suffix matching. 1Hosts Lite lines other than `||host^` are ignored. Exact DOMAIN-SET entries retain exact matching, following the [Surge format](https://manual.nssurge.com/rules/domain.html). Public suffixes are dropped before suffix folding.
+Contents: [geekdada Tracking Protection](https://github.com/geekdada/surge-list), deduplicated and suffix-folded. The build includes tracking-protection hosts only; ad-focused feeds are excluded. Exact DOMAIN-SET entries retain exact matching, following the [Surge format](https://manual.nssurge.com/rules/domain.html). Public suffixes are dropped before suffix folding.
 
 The same file keeps the suffix entries `.ahdohpiechei.com`, `.mcdn.bilivideo.cn`, `.mcdn.bilivideo.com`, `.szbdyd.com`, and `.mountaintoys.cn`. It also keeps exact hostnames published in the `ali-bj-pcdn-<number>.biliapi.net` and `hw-sh-pcdn-<number>.biliapi.net` groups. An exact line matches only that hostname. This does not cover every name matched by `*pcdn*.biliapi.net`, and `biliapi.net` is not added.
 
@@ -33,7 +33,7 @@ OR,((PROTOCOL,DOH),(PROTOCOL,DOH3),(PROTOCOL,DOT),(PROTOCOL,DOQ)),Proxy
 RULE-SET,https://raw.githubusercontent.com/tlhc/surge-adblock/main/out/dns-block-ruleset.list,REJECT,no-resolve,update-interval=86400
 ```
 
-Keep this subscription free of `pre-matching`, which would run before the protocol exception. The advertising DOMAIN-SET remains separate so its DNS-stage rejection does not intercept Surge's own encrypted resolvers. Endpoint lists cover listed services; private or unlisted encrypted DNS endpoints require additional controls.
+Keep this subscription free of `pre-matching`, which would run before the protocol exception. The host DOMAIN-SET remains separate so its DNS-stage rejection does not intercept Surge's own encrypted resolvers. Endpoint lists cover listed services; private or unlisted encrypted DNS endpoints require additional controls.
 
 ## UU Remote rules
 

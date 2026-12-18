@@ -41,7 +41,7 @@ class FetchFallbackTests(unittest.TestCase):
     def test_missing_source_cache_preserves_outputs(self):
         status = {key: {"ok": True, "path": merge.SOURCES / meta["file"], "kind": meta["kind"]}
                   for key, meta in merge.SOURCES_META.items()}
-        status["anti_ad"] = {"ok": False, "path": None, "kind": "domainset"}
+        status["tracking_protection"] = {"ok": False, "path": None, "kind": "domainset"}
         with tempfile.TemporaryDirectory() as directory:
             outDir = Path(directory)
             oldData = {path.name: path.read_bytes() for path in merge.OUT.iterdir() if path.is_file()}

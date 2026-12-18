@@ -132,7 +132,7 @@ class MergeTests(unittest.TestCase):
 
     def test_short_roots_removed_before_fold(self):
         loaded = {key: set() for key in merge.BLOCK_SOURCES}
-        loaded["anti_ad"] = {
+        loaded["tracking_protection"] = {
             ".ad.page",
             ".cdn.ad.page",
             ".analytics.com",
@@ -154,7 +154,7 @@ class MergeTests(unittest.TestCase):
         for name in ("ad.com", "ads.com", "analytics.com", "pay.com", "update.com", "ad.page"):
             self.assertIn(name, merge.SHORT_ROOT_DENY)
         loaded = {key: set() for key in merge.BLOCK_SOURCES}
-        loaded["hagezi_normal"] = {
+        loaded["tracking_protection"] = {
             ".stat.pl",
             "s4.hit.stat.pl",
             ".ad.gt",
@@ -176,7 +176,7 @@ class MergeTests(unittest.TestCase):
             self.assertTrue(merge.service_excluded("." + name))
             self.assertFalse(merge.service_excluded("cdn." + name))
         loaded = {key: set() for key in merge.BLOCK_SOURCES}
-        loaded["onehosts_lite"] = {
+        loaded["tracking_protection"] = {
             ".license.vod2.myqcloud.com",
             ".vpp-license-proxy.aliyuncs.com",
             ".cdn.license.vod2.myqcloud.com",
@@ -517,7 +517,7 @@ class MergeTests(unittest.TestCase):
         for entry in suffixes:
             self.assertIsNone(psl.registered(entry.lstrip(".")), entry)
         loaded = {key: set() for key in merge.BLOCK_SOURCES}
-        loaded["anti_ad"] = set(suffixes) | {".ads.subscribepage.io", ".doubleclick.net", ".wxsnsad.tc.qq.com"}
+        loaded["tracking_protection"] = set(suffixes) | {".ads.subscribepage.io", ".doubleclick.net", ".wxsnsad.tc.qq.com"}
         hosts, _, _ = merge.build_block_set(loaded)
         for entry in suffixes:
             self.assertNotIn(entry, hosts)
@@ -570,9 +570,9 @@ class MergeTests(unittest.TestCase):
             self.assertIn(name, merge.BYTEDANCE_SDK_EXACT_DENY)
             self.assertIn(name, merge.SERVICE_EXACT_DENY)
         loaded = {key: set() for key in merge.BLOCK_SOURCES}
-        loaded["onehosts_lite"] = {"." + name for name in names + bytedance}
-        loaded["onehosts_lite"].add(".cdn.interface.bilibili.com")
-        loaded["onehosts_lite"].add(".pangolin.snssdk.com")
+        loaded["tracking_protection"] = {"." + name for name in names + bytedance}
+        loaded["tracking_protection"].add(".cdn.interface.bilibili.com")
+        loaded["tracking_protection"].add(".pangolin.snssdk.com")
         hosts, removed, _ = merge.build_block_set(loaded)
         for name in names + bytedance:
             self.assertNotIn(name, hosts)
@@ -583,14 +583,14 @@ class MergeTests(unittest.TestCase):
 
     def test_clear_ad_hosts_survive(self):
         loaded = {key: set() for key in merge.BLOCK_SOURCES}
-        loaded["anti_ad"] = {
+        loaded["tracking_protection"] = {
             ".wxsnsad.tc.qq.com",
             ".pangolin.snssdk.com",
             ".pglstatp-toutiao.com",
             ".ctobsnssdk.com",
         }
         hosts, _, _ = merge.build_block_set(loaded)
-        self.assertTrue(loaded["anti_ad"] <= hosts)
+        self.assertTrue(loaded["tracking_protection"] <= hosts)
 
     def test_write_list_ignores_generated_timestamp(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -806,6 +806,10 @@ class MergeTests(unittest.TestCase):
             with self.subTest(protected=host):
                 self.assertFalse(any(host == line or (line.startswith(".") and
                     (host == line[1:] or host.endswith(line))) for line in lines))
+        self.assertEqual(merge.BLOCK_SOURCES, ("tracking_protection",))
+        for key in ("anti_ad", "hagezi_normal", "hagezi_popupads", "onehosts_lite"):
+            with self.subTest(removedSource=key):
+                self.assertNotIn(key, merge.SOURCES_META)
 
 
 if __name__ == "__main__":
