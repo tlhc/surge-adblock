@@ -128498,7 +128498,6 @@
 .anontimes.com
 .answerswave.com
 .anxiousapples.com
-.apeorganics.com
 .applocus.com
 .applyless.com
 .appsecstudio.com
@@ -128602,7 +128601,6 @@
 .berrytots.com
 .berserkhydrant.com
 .bestboundary.com
-.bestcaradvice.com
 .bestclimbers.net
 .bestcoffeemachine.net
 .bestpriceonly.com
@@ -128718,7 +128716,6 @@
 .brownboxgroup.com
 .browndogmanor.com
 .brownmouse.net
-.browsecasts.com
 .browserguides.net
 .bruisebaseball.com
 .brunchforher.com
@@ -129029,7 +129026,6 @@
 .dapperdiscussion.com
 .darkartsyoga.com
 .darklinear.net
-.darkmeteor.com
 .darngavel.com
 .dashingdrop.com
 .dataconsumed.com
@@ -129059,7 +129055,6 @@
 .degreechariot.com
 .delicatecascade.com
 .deliciousducks.com
-.deliciousrev.com
 .deltadigs.com
 .deluxecrate.com
 .demorewards.com
@@ -129075,7 +129070,6 @@
 .dessertwhiskey.com
 .detailedgovernment.com
 .detailedkitten.com
-.detailmgr.com
 .detectdinner.com
 .detectdiscovery.com
 .detourgame.com
