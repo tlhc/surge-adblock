@@ -4,7 +4,7 @@
 |--------|-------------:|
 | geekdada Tracking Protection | 131317 |
 
-`out/block.list`: 97530
+`out/block.list`: 131075
 
 | DNS source | Parsed rules |
 |------------|-------------:|

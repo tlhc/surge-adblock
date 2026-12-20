@@ -551,7 +551,7 @@ class RefreshTests(unittest.TestCase):
 
 
 class MergeIntegrationTests(unittest.TestCase):
-    def test_merge_applies_cache_and_keeps_guard(self):
+    def test_merge_ignores_prune_caches(self):
         status = {
             key: {"ok": True, "path": merge.SOURCES / meta["file"], "kind": meta["kind"]}
             for key, meta in merge.SOURCES_META.items()
@@ -561,34 +561,32 @@ class MergeIntegrationTests(unittest.TestCase):
             data.mkdir()
             base = Path(directory) / "base"
             with patch.object(merge, "fetch_all", return_value=status), patch.object(merge, "OUT", base), \
-                 patch.object(merge, "PRUNE_DIR", data), contextlib.redirect_stdout(io.StringIO()), \
+                 contextlib.redirect_stdout(io.StringIO()), \
                  contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(merge.main(), 0)
-            base_lines = set((base / "block.list").read_text().splitlines())
-            victims = sorted(
-                l for l in base_lines
-                if l.startswith(".") and not prune.is_kept(l, LOCAL) and not prune.ad_parent_protected(l)
-            )[:3]
-            exact = sorted(
-                l for l in base_lines
-                if not l.startswith(("#", ".")) and not prune.is_kept(l, LOCAL) and not prune.ad_parent_protected(l)
-            )[:2]
-            guarded = sorted(l for l in base_lines if prune.KEEP_RE.search(l))
-            self.assertTrue(guarded)
-            dead = "".join(f"{v}\t2026-11-01\n" for v in victims[:2]) + "".join(f"{v}\t2026-11-01\n" for v in guarded)
-            write_data(data, dead=dead, junk="".join(l + "\n" for l in [victims[2]] + exact + guarded))
+            host_lines = {
+                l for l in (base / "block.list").read_text().splitlines()
+                if l and not l.startswith("#")
+            }
+            victims = sorted(l for l in host_lines if not prune.is_kept(l, LOCAL))[:3]
+            tracked = sorted(l for l in host_lines if prune.TRACKER_RE.search(l))[:2]
+            self.assertEqual(len(victims), 3)
+            self.assertTrue(tracked)
+            dead = "".join(f"{v}\t2026-11-01\n" for v in victims[:2] + tracked[:1])
+            write_data(
+                data,
+                dead=dead,
+                junk=victims[2] + "\n",
+                cloak=tracked[-1] + "\n",
+            )
             with patch.object(merge, "fetch_all", return_value=status), patch.object(merge, "OUT", out), \
-                 patch.object(merge, "PRUNE_DIR", data), contextlib.redirect_stdout(io.StringIO()), \
+                 contextlib.redirect_stdout(io.StringIO()), \
                  contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(merge.main(), 0)
             lines = set((out / "block.list").read_text().splitlines())
-            for entry in victims + exact:
-                self.assertNotIn(entry, lines)
-            for entry in guarded:
+            for entry in victims + tracked + sorted(merge.LOCAL_SUFFIX_HOSTS | merge.LOCAL_EXACT_HOSTS):
                 self.assertIn(entry, lines)
-            for entry in merge.LOCAL_SUFFIX_HOSTS | merge.LOCAL_EXACT_HOSTS:
-                self.assertIn(entry, lines)
-            self.assertEqual(len(base_lines) - len(lines), len(victims) + len(exact))
+            self.assertEqual({l for l in lines if l and not l.startswith("#")}, host_lines)
             self.assertEqual((out / "dns-block-ruleset.list").read_text().splitlines()[3:],
                              (base / "dns-block-ruleset.list").read_text().splitlines()[3:])
 

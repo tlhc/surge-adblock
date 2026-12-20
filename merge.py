@@ -27,7 +27,6 @@ import prune
 ROOT = Path(__file__).resolve().parent
 SOURCES = ROOT / "sources"
 OUT = ROOT / "out"
-PRUNE_DIR = ROOT / "data"
 SGT = dt.timezone(dt.timedelta(hours=8), name="SGT")
 
 # ---------------------------------------------------------------------------
@@ -800,7 +799,6 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"  parsed {key}: {len(hosts)} hosts")
 
     rec_folded, service_removed, short_roots_removed = build_block_set(loaded)
-    rec_folded, pruned = prune.apply(rec_folded, PRUNE_DIR, LOCAL_SUFFIX_HOSTS | LOCAL_EXACT_HOSTS)
 
     now = dt.datetime.now(SGT)
     ts = now.strftime("%Y-%m-%d %H:%M:%S UTC+8")
@@ -872,9 +870,6 @@ def main(argv: Optional[List[str]] = None) -> int:
     print(f"  block: {n_rec}")
     print(f"  service filter removed: {len(service_removed)}")
     print(f"  short-root filter removed: {len(short_roots_removed)}")
-    prune.summary(
-        "prune: omitted " + ", ".join(f"{count} {label}" for label, count in pruned.items()) + f" hosts; block.list {n_rec}"
-    )
     if short_roots_removed:
         print("  " + ", ".join(sorted(short_roots_removed)))
     return 0

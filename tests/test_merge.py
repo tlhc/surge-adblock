@@ -679,7 +679,7 @@ class MergeTests(unittest.TestCase):
                  patch.object(merge, "parse_hosts", return_value={".a.com"}), \
                  patch.object(merge, "ParseDnsRules", return_value=["IP-CIDR,1.2.3.4/32,no-resolve"]), \
                  patch.object(merge, "build_block_set", return_value=({".a.com"}, set(), set())), \
-                 patch.object(prune, "apply", side_effect=lambda entries, *args, **kwargs: (set(entries), {"dead": 0, "junk": 0, "cloak": 0})), \
+                 patch.object(prune, "apply", side_effect=AssertionError("prune applied")), \
                  contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
                 self.assertEqual(merge.main([]), 1)
             self.assertIn("shrink", err.getvalue())
@@ -689,7 +689,7 @@ class MergeTests(unittest.TestCase):
                  patch.object(merge, "parse_hosts", return_value={".a.com"}), \
                  patch.object(merge, "ParseDnsRules", return_value=["IP-CIDR,1.2.3.4/32,no-resolve"]), \
                  patch.object(merge, "build_block_set", return_value=({".a.com"}, set(), set())), \
-                 patch.object(prune, "apply", side_effect=lambda entries, *args, **kwargs: (set(entries), {"dead": 0, "junk": 0, "cloak": 0})), \
+                 patch.object(prune, "apply", side_effect=AssertionError("prune applied")), \
                  contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(merge.main(["--allow-shrink"]), 0)
             self.assertIn(".a.com", block.read_text())
@@ -715,7 +715,7 @@ class MergeTests(unittest.TestCase):
         }
         with tempfile.TemporaryDirectory() as directory:
             with patch.object(merge, "fetch_all", return_value=status), patch.object(merge, "OUT", Path(directory)), \
-                 patch.object(merge, "PRUNE_DIR", Path(directory) / "no-prune"):
+                 patch.object(prune, "apply", side_effect=AssertionError("prune applied")):
                 with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                     self.assertEqual(merge.main(), 0)
             block_text = (Path(directory) / "block.list").read_text()
