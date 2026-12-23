@@ -1,7 +1,7 @@
 # Surge DOMAIN-SET
-# Generated: 2026-12-23 00:12:10 UTC+8
+# Generated: 2026-12-24 00:12:30 UTC+8
 # Bare host: exact match; leading dot: host and subdomains
-# Hosts: 131107
+# Hosts: 131119
 # Contents: geekdada Tracking Protection
 # Local suffix entries: .ahdohpiechei.com, .mcdn.bilivideo.cn, .mcdn.bilivideo.com, .mountaintoys.cn, .szbdyd.com
 # Local exact entries: ali-bj-pcdn-08.biliapi.net, ali-bj-pcdn-11.biliapi.net, ali-bj-pcdn-12.biliapi.net, ali-bj-pcdn-16.biliapi.net, ali-bj-pcdn-19.biliapi.net, ali-bj-pcdn-24.biliapi.net, ali-bj-pcdn-25.biliapi.net, ali-bj-pcdn-28.biliapi.net, ali-bj-pcdn-37.biliapi.net, ali-bj-pcdn-68.biliapi.net, hw-sh-pcdn-06.biliapi.net, hw-sh-pcdn-08.biliapi.net, hw-sh-pcdn-10.biliapi.net, hw-sh-pcdn-107.biliapi.net, hw-sh-pcdn-112.biliapi.net, hw-sh-pcdn-12.biliapi.net, hw-sh-pcdn-14.biliapi.net, hw-sh-pcdn-15.biliapi.net, hw-sh-pcdn-18.biliapi.net, hw-sh-pcdn-19.biliapi.net, hw-sh-pcdn-26.biliapi.net, hw-sh-pcdn-29.biliapi.net, hw-sh-pcdn-37.biliapi.net, hw-sh-pcdn-96.biliapi.net
@@ -10006,9 +10006,11 @@
 .auto-ping.com
 .auto.boostpouchco.com
 .autoaffiliatenetwork.com
+.autoanew.com
 .autoappearancetraining.com
 .autoaudience.com
 .autocarinsurance.eurasc.org
+.autoeffort.com
 .autoid.com
 .autoimmunity.thermo.com
 .autoimmunity.thermofisher.com
@@ -10033,6 +10035,7 @@
 .automotive-business.vodafone.com
 .automotive.autodeskcommunications.com
 .automotive.kangan.edu.au
+.autoowns.com
 .autotrack.studyquicks.com
 .autspe.notino.hr
 .auvto.venusetfleur.com
@@ -13778,7 +13781,6 @@
 .cdn.defractal.com
 .cdn.deviceinf.com
 .cdn.dfsdk.com
-.cdn.diginetica.net
 .cdn.dminorschool.com
 .cdn.dsspn.com
 .cdn.dulceauroraa.com
@@ -14046,7 +14048,6 @@
 .cenmedia.acspubs.org
 .cenpsn.creatework.jp
 .center.io
-.centinelanalytica.com
 .centipede.davimug.com
 .central.pontebacan.pe
 .central.vanypets.com
@@ -15049,6 +15050,7 @@
 .cognitivlabs.com
 .cogxmr.travelplanet.pl
 .cohbjtqd.parfium.bg
+.cohesivemind.com
 .cohfp.chairish.com
 .cohorts.boardenhance.com
 .coikujte.g-heat.com
@@ -15557,6 +15559,7 @@
 .community.fusesource.com
 .community.onofficeom.com
 .community.rottne.com
+.commzen.com
 .company-target.com
 .comparereaction.com
 .compass.createinspireteach.com
@@ -25722,6 +25725,7 @@
 .dog.streameon.com
 .dogcollarfavourbluff.com
 .doggy.digitalninjas.com
+.doghunter.net
 .dogo.intel.cn
 .dogo.intel.co.jp
 .dogo.intel.co.kr
@@ -31023,6 +31027,7 @@
 .flacasp0.tranquilpinnacle.com
 .flag.lab.amplitude.com
 .flagcounter.com
+.flagsflyforever.com
 .flakyfeast.com
 .flameuncle.com
 .flamingo.abihome.de
@@ -58325,6 +58330,7 @@
 .matomo.21stcenturyskills.eu
 .matomo.22kf.com
 .matomo.3dpcs.eu
+.matomo.5element.by
 .matomo.5sinnekaffee.de
 .matomo.77bombaystreet.de
 .matomo.7creative.eu
@@ -73118,6 +73124,7 @@
 .px.dynamicyield.com
 .px.gfycat.com
 .px.mountain.com
+.px.srvcs.tumblr.com
 .px.staticfiles.at
 .px.ucweb.com
 .px.wpk.quark.cn
@@ -92143,6 +92150,7 @@
 .snalytics.allyz.com
 .snalytics.travel.allianz.com.au
 .snalytics.travelinsurance.ca
+.snap.licdn.com
 .snap.vintagephotolab.com
 .snapcapi.yallatoys.com
 .snappyreport.com
@@ -93164,6 +93172,7 @@
 .sqforo.darienzocollezioni.it
 .sqgvl.naoskingdom.com
 .sqhlta.rockdenim.no
+.sqm.telemetry.microsoft.com
 .sqmazf.workamajig.com
 .sqmtbdof.cocunat.com
 .sqolwzbx.almainvest.bg
@@ -115991,6 +116000,7 @@
 .tepshared.tep.test.ajo.adobe.com
 .tepwxt.bonescoffee.com
 .teqeft.allegromedical.com
+.ter-jrnl-na.vidaahub.com
 .terabytemedia.com
 .teraes.hgreg.com
 .teralog.techhub.co.kr
@@ -119823,6 +119833,7 @@
 .tracker-api.my.com
 .tracker-beam.aktuality.sk
 .tracker-dot-optimeeze.appspot.com
+.tracker-ec-force.com
 .tracker-proxy.getmimo.com
 .tracker-rec.smart-bdash.com
 .tracker-v4.gamedock.io
@@ -119981,6 +119992,7 @@
 .tracking-service.glority.com
 .tracking-sst.clicksafety.com
 .tracking-uat.veritas.com
+.tracking-vss.vidaahub.com
 .tracking-widget.fillr.com
 .tracking-www.yourtourguidetours.com
 .tracking.1updigitalmarketing.com

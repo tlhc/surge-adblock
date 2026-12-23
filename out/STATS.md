@@ -2,9 +2,9 @@
 
 | Source | Parsed hosts |
 |--------|-------------:|
-| geekdada Tracking Protection | 131349 |
+| geekdada Tracking Protection | 131361 |
 
-`out/block.list`: 131107
+`out/block.list`: 131119
 
 | DNS source | Parsed rules |
 |------------|-------------:|
