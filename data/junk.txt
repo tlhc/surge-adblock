@@ -1,2 +1,2 @@
 # Foreign-ccTLD, IDN or random-looking ad entries (see prune.py)
-# refreshed: 2026-12-18
+# refreshed: 2026-12-25
