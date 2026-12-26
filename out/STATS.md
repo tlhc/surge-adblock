@@ -2,14 +2,14 @@
 
 | Source | Parsed hosts |
 |--------|-------------:|
-| geekdada Tracking Protection | 131378 |
+| geekdada Tracking Protection | 130597 |
 
-`out/block.list`: 131136
+`out/block.list`: 130356
 
 | DNS source | Parsed rules |
 |------------|-------------:|
-| HaGeZi encrypted DNS domains | 3582 |
-| HaGeZi DoH IPv4 | 1444 |
+| HaGeZi encrypted DNS domains | 3575 |
+| HaGeZi DoH IPv4 | 1442 |
 | BM7 BlockHttpDNS | 63 |
 
-`out/dns-block-ruleset.list`: 5070 (deduplicated)
+`out/dns-block-ruleset.list`: 5061 (deduplicated)

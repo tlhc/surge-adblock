@@ -6,10 +6,10 @@
 # Issues: https://github.com/hagezi/dns-blocklists/issues
 # Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 # Expires: 8 hours
-# Last modified: 25 Dec 2026 08:02 UTC
-# Version: 2026.1225.0802.16
+# Last modified: 26 Dec 2026 08:05 UTC
+# Version: 2026.1226.0805.05
 # Syntax: Domains (without subdomains)
-# Number of entries: 3582
+# Number of entries: 3575
 #
 ss.0001.xyz
 ns.00dani.me
@@ -834,7 +834,6 @@ ams03.dnscry.pt
 aqx01.dnscry.pt
 atl01.dnscry.pt
 blr01.dnscry.pt
-bne01.dnscry.pt
 bom02.dnscry.pt
 bre01.dnscry.pt
 bts01.dnscry.pt
@@ -859,7 +858,6 @@ fra01.dnscry.pt
 fra02.dnscry.pt
 geg01.dnscry.pt
 grr01.dnscry.pt
-gva01.dnscry.pt
 haf01.dnscry.pt
 han01.dnscry.pt
 hel01.dnscry.pt
@@ -908,7 +906,6 @@ ott01.dnscry.pt
 par01.dnscry.pt
 pdx01.dnscry.pt
 ped01.dnscry.pt
-per01.dnscry.pt
 phx01.dnscry.pt
 prg01.dnscry.pt
 rdd01.dnscry.pt
@@ -918,14 +915,11 @@ sel02.dnscry.pt
 sgn01.dnscry.pt
 sin02.dnscry.pt
 sin03.dnscry.pt
-sjc01.dnscry.pt
-sjc02.dnscry.pt
 slc01.dnscry.pt
 sof01.dnscry.pt
 sto01.dnscry.pt
 sto02.dnscry.pt
 syd02.dnscry.pt
-tbs01.dnscry.pt
 tia01.dnscry.pt
 tll01.dnscry.pt
 tpa01.dnscry.pt
@@ -3042,7 +3036,6 @@ adguard.youler.com
 dns.youni.win
 fei.youtop.top
 dus.ysbs.uk
-doh.yspv.ru
 dns.ytpom.ru
 dns2.ytpom.ru
 dns.yu.dev
