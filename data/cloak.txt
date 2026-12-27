@@ -1,5 +1,5 @@
 # First-party tracker subdomains of small sites (see prune.py)
-# refreshed: 2026-12-20
+# refreshed: 2026-12-27
 .0sbm.consobaby.co.uk
 .0srhzn032t.kempfkuechen.de
 .10x.yecstore.be
@@ -132,6 +132,7 @@
 .a.reaporte.dk
 .a.receptskatt.se
 .a.sami.se
+.a.spv.se
 .a.stadio.dk
 .a.sublimatienederland.nl
 .a.svenskreshjalp.se
@@ -153,7 +154,6 @@
 .a7e.monnierfreres.de
 .a8ht.hipp.fr
 .aa.anextour.de
-.aa.db-finanzberatung.de
 .aa.sleepking.sk
 .aa.unagranavenida.cl
 .aafpgw.hickies.fr
@@ -204,7 +204,6 @@
 .abc.wisenetwork.fi
 .abc.xn--bserkater-07a.de
 .abc.zandergalerieofarts.de
-.abclag.ohboy.com.br
 .abelha.abelharainha.com.br
 .abfukv.123bestdeal.nl
 .abga.apcbank.cw
@@ -308,8 +307,8 @@
 .adtarget.fcbarcelona.co.de
 .adtarget.fcbarcelona.co.it
 .adtd.parfumdreams.fi
+.adtd.parfumdreams.ie
 .adtd.parfumdreams.pt
-.adtd.parfumdreams.se
 .adtrack.herbalia.rs
 .aduahr.outbax.com.au
 .advantage.rsabroker.ca
@@ -361,6 +360,7 @@
 .affil.peliskydog.cz
 .affil.plkshop.cz
 .affil.progamingshop.sk
+.affil.reedog.cz
 .affil.rutan.cz
 .affil.sedacky-nabytek.cz
 .affil.seminarkyza1.cz
@@ -377,7 +377,6 @@
 .affil.tadytuto.cz
 .affil.tradestreet.cz
 .affil.triko4u.cz
-.affil.vzdusin.cz
 .affil.webzisk.cz
 .affil.xgdpr.cz
 .affil.zdravetricko.cz
@@ -511,7 +510,6 @@
 .affiliates.adinternet.cz
 .affilpartneri.affilbusiness.cz
 .afg.plushandoak.ca
-.afi.lendon.pl
 .afill.e-potisk.cz
 .afjtzlch.littledeluxe.dk
 .afnkr.beautywave.rs
@@ -534,12 +532,10 @@
 .agenda.programavisaopopular.com.br
 .aggdzd.arbeitsschutz-express.de
 .aginginplace.vyta.ca
-.agnes.travelpro.ca
 .agtm.stape.qa
 .aha.aalborg-hotel-apartments.dk
 .aha.ihosairaala.fi
 .ahbyjm.fiever.com.br
-.ahfdsk.wittchen.ua
 .ahjcxebm.aarhuscharter.dk
 .ahjcxebm.danexplore.dk
 .ahjcxebm.danski.dk
@@ -582,6 +578,7 @@
 .aktigzkm.bollerup-jensen.dk
 .aktigzkm.fyr-selv.dk
 .aktigzkm.haveglad.dk
+.akxmxr.lazzulijoias.com.br
 .alat.ljuba.rs
 .alexandria.warespace.com.au
 .aline.alinecantarelli.com.br
@@ -589,7 +586,6 @@
 .alkiss.softsan.de
 .allinsurance.allinsure.ca
 .almeidanascimento.anunciojuridico.com.br
-.aloha.kitemana.es
 .aloha.kitemana.fr
 .aloha.kitemana.it
 .aloha.kitemana.nl
@@ -646,8 +642,8 @@
 .amp.psiamandamota.com.br
 .amuivz.profitent24.nl
 .amvyzr.nostalux.be
-.amydri.jetcost.no
 .an.mihonan-online.co.il
+.anajg.calisibeauty.de
 .anal.bgreens.pl
 .anal.bgreens.si
 .anal.bio-stile.it
@@ -701,6 +697,7 @@
 .analytics.boomerangtv.fr
 .analytics.boxnow.dk
 .analytics.breezeinsurance.ie
+.analytics.budget.de
 .analytics.budget.fr
 .analytics.budget.se
 .analytics.calibrecleaning.com.au
@@ -734,7 +731,6 @@
 .analytics.ellrich-kollegen.de
 .analytics.eshop.ciur.cz
 .analytics.esporteinterativo.com.br
-.analytics.expertstores.co.za
 .analytics.fashioninspiration.ro
 .analytics.fiquipedia.es
 .analytics.fitnessfirst.fi
@@ -837,7 +833,6 @@
 .analytics.oximo.be
 .analytics.palazzinacreativa.it
 .analytics.papi.nl
-.analytics.perfumehouse.sa
 .analytics.perfumestime.sa
 .analytics.pineca.at
 .analytics.pineca.ie
@@ -877,7 +872,6 @@
 .analytics.quiphire.com.au
 .analytics.raamwinkel.be
 .analytics.ratioform.ch
-.analytics.ratioform.de
 .analytics.ratioform.it
 .analytics.red.co.uk
 .analytics.regnskabshelten.dk
@@ -934,6 +928,7 @@
 .analytics.wienerberger.it
 .analytics.wienerberger.lt
 .analytics.wienerberger.mk
+.analytics.wienerberger.nl
 .analytics.wienerberger.no
 .analytics.wienerberger.ro
 .analytics.wienerberger.rs
@@ -948,7 +943,6 @@
 .analyticsmumbai.abbeyroadinstitute.in
 .analyticsresults.datev-mymarketing.de
 .analyticsresults.initiative-gemeinsam-handeln.de
-.analyticsresults.smartexperts.de
 .analyticsresults.zahltsichausbildung.de
 .andre.clpfacil.com.br
 .andreas.bringandclean.dk
@@ -984,7 +978,6 @@
 .aod719.bloominggood.eu
 .aod719.bloominggood.fr
 .aod719.bloominggood.nl
-.aohgnx.industriekids.com.au
 .aowaat.elfadistrelec.fi
 .ap.absoluteprotein.in
 .apehg.foxandfallow.com.au
@@ -1001,6 +994,7 @@
 .api-v2.kmoparkaalst.be
 .api.abicicletaporto.pt
 .api.academiasolis.com.br
+.api.adalexgois.com.br
 .api.admanamarketing.com.br
 .api.advancedtracking.com.br
 .api.advocaciajacobi.com.br
@@ -1152,7 +1146,6 @@
 .api.dolarpro.com.br
 .api.domidona.com.br
 .api.domineaconsultoria.com.br
-.api.donaris.com.br
 .api.doutorcaiomarques.com.br
 .api.draandreamorato.com.br
 .api.dradyelycampos.com.br
@@ -1394,7 +1387,6 @@
 .api.mfgodontologia.com.br
 .api.mgfsolar.com.br
 .api.mhred.com.br
-.api.michellemanfroi.com.br
 .api.mindness.pl
 .api.minhabibliaeuvouler.com.br
 .api.minhaclinicalucrativa.com.br
@@ -1711,7 +1703,6 @@
 .argos.pierrefabre-med.de
 .arlov.mekomera.se
 .arrakis.pradorey.es
-.arrlrk.edigital.hu
 .art.ecomms.art.com.au
 .art.rollinart.at
 .arthurbrent.aquadrip.se
@@ -1803,7 +1794,6 @@
 .assets2.vero.com.au
 .aswcat.allezloto.pl
 .at.danishantiqueandmodern.dk
-.at.db-finanzberatung.de
 .at.palso.se
 .at.revitotal.dk
 .at.stuffable.ca
@@ -1813,6 +1803,7 @@
 .atc.ipriceit.it
 .atc.osacommunity.it
 .atc.trentinobusinessrun.it
+.atelier.boinclo.co.uk
 .ath.arthurmaisnegocios.com.br
 .athena.accsc.com.au
 .athens.toto-tst.nl
@@ -1843,7 +1834,6 @@
 .av.mygeisha.ae
 .avalon.truewisemedia.ca
 .avrsht.wolfsburger-jobanzeiger.de
-.avvfqs.nubia.com.tr
 .awbkht.verktygsproffsen.se
 .awin.magazin-momente.de
 .awin.sevenline.com.br
@@ -1856,7 +1846,6 @@
 .axiaqpgl.ansara.de
 .axipok.afbshop.at
 .aym5.domowejroboty.pl
-.ayupmd.furniturebox.no
 .ayxewp.lextenso.fr
 .azaob.sistaco.co.nz
 .azjik.shophigh.co.uk
@@ -1874,7 +1863,6 @@
 .baahnj.bezokularow.pl
 .bab.reinoanimalpet.com.br
 .babsst.buildabear.at
-.babsst.buildabear.dk
 .bach.heinersdorff-konzerte.de
 .bach.meisterkonzerte-bremen.de
 .bach.proarte.de
@@ -1887,6 +1875,7 @@
 .bak.enkelendring.no
 .balloon.finebedding.ie
 .bamboo.hetbevallingsjurkje.nl
+.banana.depaul.org.uk
 .bananaz.dakgootgroep.nl
 .bananaz.dakgootvoordeel.nl
 .bananaz.monkz.nl
@@ -1932,7 +1921,6 @@
 .bentley.euroshop.com.pe
 .berninischulz.anunciojuridico.com.br
 .best.bertsdecorating.co.uk
-.best.cbdsfinest.de
 .best.designmycase.co.uk
 .best.ecotabs.ro
 .bestill.help.no
@@ -2082,7 +2070,6 @@
 .breadcrumb.3d-printmaster.de
 .bridge.intermundial.com.mx
 .briexp.traningspartner.se
-.brillen.demarketing.net.brillen.pl
 .bro.outdoor-cinema.uk
 .bronze.bygg.com.br
 .bsd.brandschutzdozenten.de
@@ -2103,6 +2090,7 @@
 .business.matchd.nl
 .bvz5.destinia.com.tr
 .bxbtbf.msccruises.no
+.bxpkig.automatisme-online.fr
 .byfweh8u.motorclaimsline.co.uk
 .byjpsr.bobags.com.br
 .bypassqaeu.stape.qa
@@ -2152,7 +2140,6 @@
 .camp.campingkeyeurope.se
 .campagnes.hollandmediacombinatie.nl
 .campaign.bbmbonnier.se
-.campaign.derooipannen.nl
 .campaign.fr.mazda.be
 .campaign.mazda.lu
 .campaign.mazda.sk
@@ -2272,7 +2259,6 @@
 .capi.rivive.sa
 .capi.scherrer-holz.ch
 .capi.seapointclinic.ie
-.capi.shack.com.au
 .capi.shopblancodolci.it
 .capi.singbuchverlag.ch
 .capi.smart-baby.ch
@@ -2351,6 +2337,7 @@
 .cars.smartfleetaustralia.com.au
 .cars.smartleasing.com.au
 .carsandcovers.cabriosupply.ch
+.carsandcovers.cabriosupply.co.uk
 .carsandcovers.cabriosupply.de
 .carsandcovers.cabriosupply.fr
 .carsandcovers.cabriosupply.it
@@ -2548,7 +2535,6 @@
 .clca.cell-logic.com.au
 .cleaning.aissa.com.ua
 .cleaning.skyrexpropertyservices.ca
-.clebez.paprika-shopping.be
 .cli.factorcomunicacao.com.br
 .client.winess.co.uk
 .clinic.ailesburyhairclinic.ie
@@ -2602,7 +2588,6 @@
 .cls2.clubsoda.ca
 .cluster.criare.realizaambientes.com.br
 .cluster.gralhaimoveis.com.br
-.cluster.imoveiscitalli.com.br
 .clvelzhz.eandm.bg
 .cm.czaja-feuerschalen.de
 .cm8.co-motion.ca
@@ -2662,7 +2647,6 @@
 .collect.banburypark.co.nz
 .collect.bhavnagarproperty.in
 .collect.bronnum.dk
-.collect.calvinklein.at
 .collect.calvinklein.bg
 .collect.calvinklein.ch
 .collect.calvinklein.cz
@@ -2924,7 +2908,6 @@
 .cpbwzu.currentbody.fr
 .cpgjmp.wideshop.pl
 .cpp.metododanielenovara.it
-.cpphzgin.overly.it
 .cprgh.nuudcare.fr
 .cpsekmar.cuvee-privee.ma
 .cpzmpe.peterhahn.be
@@ -3290,6 +3273,7 @@
 .d.schaffertuinhuizen.nl
 .d.schierke-harzresort.de
 .d.sinal.dk
+.d.skiwax.eu
 .d.sleepynights.se
 .d.smartstorage.ie
 .d.sobremesa.pe
@@ -3391,7 +3375,6 @@
 .dados.alinepissardini.com.br
 .dados.aplia.com.br
 .dados.barberpassapp.com.br
-.dados.biquiniscamilaalves.com.br
 .dados.bornone.com.br
 .dados.byrobertabonet.com.br
 .dados.carolineflor.com.br
@@ -3444,7 +3427,6 @@
 .dados.miralli.com.br
 .dados.mmmlite.com.br
 .dados.mudancasplizzari.com.br
-.dados.nutrimarinacardoso.com.br
 .dados.paraisoazul.com.br
 .dados.phtrading.com.br
 .dados.primeirofreela.com.br
@@ -3455,7 +3437,6 @@
 .dados.raposoprimeitalinea.com.br
 .dados.releprotecao.com.br
 .dados.rendacomgustavo.com.br
-.dados.retornar.com.br
 .dados.scbcredito.com.br
 .dados.serifo.com.br
 .dados.shopora.es
@@ -3517,6 +3498,7 @@
 .data-0d202e2d69.tirolerin.at
 .data-0d9eff53aa.kuhn-fachmedien.de
 .data-0dc128409f.watchtime.de
+.data-0de2e36f03.nitro-tv.de
 .data-0e1ca78ad4.rw-textilservice.de
 .data-11c63b1cbc.azubis.de
 .data-11c63b1cbc.fcmlive.de
@@ -3558,6 +3540,7 @@
 .data-191b2429e8.rtl-hd.de
 .data-191b2429e8.rtl.at
 .data-191b2429e8.rtlspiele.de
+.data-1b20e9021b.buildingnet.de
 .data-1b32532ce1.vogtland.de
 .data-1b8b21e54b.speedweek.de
 .data-1b8b21e54b.speedweek.eu
@@ -3601,6 +3584,7 @@
 .data-39822b659f.lampertheimer-zeitung.de
 .data-39822b659f.p-stadtkultur.de
 .data-39822b659f.rhein-liebe.de
+.data-39822b659f.vrm-immo.de
 .data-39822b659f.vrm-jobs.de
 .data-3b1647c072.entdeckertag.de
 .data-3b1647c072.landheime.de
@@ -3723,6 +3707,7 @@
 .data-4a575dad18.hamburgerjobs.de
 .data-4a5f71b500.highlight-web.de
 .data-4b48d22435.kommune21.de
+.data-4c15807c3d.geb-info.de
 .data-4ce33a993b.radiohochstifthilft.de
 .data-4d32f71c16.stadtbuecherei-nuertingen.de
 .data-4d5c7c2be6.boden-wand-decke.de
@@ -3811,6 +3796,7 @@
 .data-7c0fd2a117.pz-nightlife.de
 .data-7e48679b06.fleischerei.de
 .data-7e634b10b2.the-voice-of-germany.de
+.data-7e70b89caf.geb-info.de
 .data-7f59e1721b.bergwetter.de
 .data-7f59e1721b.planetoutdoor.de
 .data-7f9c14ceb6.telecom-handel.de
@@ -3843,7 +3829,6 @@
 .data-8b242b85ce.twjobs.de
 .data-8cbd29cf98.kabeleins.at
 .data-8e0cc612e5.lighting-jobs.de
-.data-8ec206415a.ag-sdd.de
 .data-8ec206415a.kuenste-im-exil.de
 .data-8eeb5d63be.gast.at
 .data-8fc521096f.monat.at
@@ -3881,6 +3866,7 @@
 .data-a01a8a1ba4.lampertheimer-zeitung.de
 .data-a01a8a1ba4.p-stadtkultur.de
 .data-a01a8a1ba4.rhein-liebe.de
+.data-a01a8a1ba4.vrm-immo.de
 .data-a01a8a1ba4.vrm-jobs.de
 .data-a01a8a1ba4.vrm-wochenblaetter.de
 .data-a06056e0a7.lz-job.de
@@ -3896,6 +3882,7 @@
 .data-a2c8256a75.sawmusikwelt.de
 .data-a38e203a07.job38.de
 .data-a38e203a07.radio38.de
+.data-a406cb7ed1.onpulson.de
 .data-a58f7aceaf.boden-wand-decke.de
 .data-a69d61e039.bausicherheit-online.de
 .data-a6faa6efe2.freies-wort.de
@@ -3947,7 +3934,6 @@
 .data-b8f9ef66dc.hogapage.ch
 .data-ba652c7ba3.springerpflege.de
 .data-bc153aec3e.radiogueterslohhilft.de
-.data-bc16fafbba.stadtbibliothek-reutlingen.de
 .data-bc58d40c93.nwz-auto.de
 .data-bc58d40c93.nwz-immo.de
 .data-bd417eda50.bibliothek-gruenwald.de
@@ -3965,6 +3951,7 @@
 .data-c53e1346fa.gamestar-premium.de
 .data-c53e1346fa.ninotaku.de
 .data-c626640336.ichreise.at
+.data-c626b9efa7.versicherungsmagazin.de
 .data-c62d8895bb.teleboerse.de
 .data-c662a60daa.kabeleinsdoku.de
 .data-c849cc593c.heuer-dialog.de
@@ -3987,6 +3974,7 @@
 .data-cf8fd9b799.tga-contentbase.de
 .data-container.tryadsec.com.br
 .data-d0d624845f.hcm-magazin.de
+.data-d10cac15a4.onpulson.de
 .data-d3553711cd.firmenwissen.de
 .data-d3ade84b22.hanser-fachverlag.de
 .data-d4db30a18b.borkumer-zeitung.de
@@ -4038,6 +4026,7 @@
 .data-ed1ee98a6c.portal-der-schoenheit.de
 .data-ed1ee98a6c.portal-der-zahnmedizin.de
 .data-ed1ee98a6c.schoenheit-und-medizin.de
+.data-ed9c138d79.trauer-dewezet.de
 .data-ee807be806.jobmarkt-nrw.de
 .data-ee807be806.radiohagen.de
 .data-ee807be806.radioherne.de
@@ -4056,7 +4045,6 @@
 .data-f3bb5f7732.fraenkische-rezepte.de
 .data-f3e9921e92.speedparty.at
 .data-f3e9f6e256.computer-spezial.de
-.data-f4f9925b8a.styleupyourlife.at
 .data-f59db3288b.24sport.de
 .data-f59db3288b.brokser-heiratsmarkt.de
 .data-f59db3288b.epaper-system.de
@@ -4150,7 +4138,6 @@
 .data.activemanningham.com.au
 .data.acuvera.fr
 .data.adobe.mesreith.co.uk
-.data.adventure-shop.at
 .data.advogadadaescola.com.br
 .data.aeroagency.pt
 .data.aerzte-finanz.de
@@ -4455,6 +4442,7 @@
 .data.email.state.co.nz
 .data.emails.manawabay.co.nz
 .data.emails.metro.md
+.data.emails.santanderconsumerbank.be
 .data.emails.thegibsonhotel.ie
 .data.englishbyandrew.lk
 .data.enviocerto.com.br
@@ -4473,6 +4461,7 @@
 .data.eurex.fr
 .data.evamat.sk
 .data.events.mediasuper.com.au
+.data.ewozki.eu
 .data.ewpass.com.br
 .data.experianidentityservice.co.uk
 .data.experience.firststop.eu
@@ -4626,6 +4615,7 @@
 .data.kabel-utp.pl
 .data.karlhaeussler.de
 .data.kaymakanovgarden.bg
+.data.kbrugs.ca
 .data.keevohealth.com.au
 .data.ketner.dk
 .data.kidcode.org.il
@@ -4969,6 +4959,7 @@
 .data.sowero.de
 .data.spaas.co.za
 .data.sparkpaws.at
+.data.sparkpaws.ch
 .data.spelt-afvalcontainer.nl
 .data.spielgeraete4you.de
 .data.spilt-milk.com.au
@@ -5028,6 +5019,7 @@
 .data.thuiswellness.nl
 .data.tiefenthaler-landtechnik.ch
 .data.tiendadeinsectos.es
+.data.timbertown.at
 .data.tipsy.hr
 .data.tk4express.com.br
 .data.tomteland.se
@@ -5072,7 +5064,6 @@
 .data.utranuittotupa.fi
 .data.vakprofs.nl
 .data.vanbeem.nl
-.data.vangeestracing.nl
 .data.variscite.de
 .data.vastgoedbs.nl
 .data.verkkokaapeli.fi
@@ -5085,7 +5076,6 @@
 .data.viacon.se
 .data.viladamonica.com.br
 .data.villameert.be
-.data.viromed.de
 .data.viscoma.de
 .data.vivarmer.se
 .data.vivendo.hu
@@ -5374,7 +5364,6 @@
 .dormir.dormax.pt
 .dota.labory.lt
 .dotytsji.vicebrand.com.br
-.download.mail.net.zooroyal.at
 .dp.idealista-assicurazioni.it
 .dpcsc.happyhairbrush.co.nz
 .dplhmvbt.halsobolaget.se
@@ -5427,6 +5416,7 @@
 .dt.cookinglife.de
 .dt.deinrechtsschutz.ch
 .dt.deurbeslagdirect.nl
+.dt.die-matratzenmanufaktur.de
 .dt.dt-69.de
 .dt.dt-69.nl
 .dt.elixir-parfums.nl
@@ -5579,7 +5569,6 @@
 .dwga.wt-gosen.de
 .dwga.wtmax.de
 .dwis0v-k0.zeitzusammen.de
-.dwizdq.ekosport.nl
 .dwmz.protect.tm
 .dxe2.heip.fr
 .dxfzoq.mittnamnhalsband.se
@@ -5629,13 +5618,11 @@
 .eapsqp.golvshop.se
 .eat.jero-globecroqueur.fr
 .eat9.thebeat925.ca
-.ebirzw.expe.fr
 .ebm.escolabrightminds.com.br
 .ebtxxz.travellink.se
 .ec.ecolora.de
 .ec114.boutiqueantinuisibles.fr
 .ec114.ronada.eu
-.ecbmhd.beautopia.com.au
 .eck.brettspieleck.de
 .eckje.furking.com.au
 .eckkaa.justfab.co.uk
@@ -5670,7 +5657,6 @@
 .edge.crimeandinvestigation.ca
 .edge.curiouscast.ca
 .edge.dawnpractice.co.uk
-.edge.db-finanzberatung.de
 .edge.db-versicherungsmanager.de
 .edge.decors.com.br
 .edge.demolink.ch
@@ -5711,14 +5697,12 @@
 .edm.neoslife.com.au
 .edoanta.wevo.se
 .edrbgcvw.dynaudio.de
-.edu.noemiajuda.com.br
 .eduardo.eduardofurtadog.com.br
 .educacao-data.faculdademaratlantico.com.br
 .educacional.doutorjoaopedro.com.br
 .educacional.institutogapbe.com.br
 .education.bendigotafe.edu.au
 .edxyyd.miacar.it
-.ee.gopas.cz
 .eeodvdku.fuglsang-algeservice.dk
 .eeodvdku.fuglsang-service.dk
 .eerlre.lacoste.es
@@ -5761,9 +5745,6 @@
 .eloqua.soprasteria.co.uk
 .eloqua.undergraduateexam.in
 .elq.marketingdecisions.com.au
-.elq.mouser.cl
-.elq.mouser.co.cr
-.elq.mouser.ie
 .elq.mouser.li
 .elqtrack.bendigotafe.edu.au
 .elqtracking.bbmbonnier.se
@@ -5987,7 +5968,6 @@
 .et.lerche-werbemittel.de
 .et.lioran.de
 .et.louis-moto.fi
-.et.louis.cz
 .et.louis.ie
 .et.majdic.at
 .et.ocean-pharma.de
@@ -6165,7 +6145,6 @@
 .expo.youliq.de
 .ext.gronard.de
 .exwatch.exclusievetijd.nl
-.exxzwx.szykownamama.pl
 .eye.cxfactory.pl
 .eye.mrcook.pl
 .eye.staffly.pl
@@ -6572,6 +6551,7 @@
 .g.petcloud.com.au
 .g.probatterij.nl
 .g.scharfenstein.eu
+.g.simple-pledge.de
 .g.skymaxicabs.com.au
 .g.spinkids.cz
 .g.styleboxx-klier.de
@@ -6591,7 +6571,6 @@
 .ga.derute.no
 .ga.drifti.no
 .ga.institutoriganum.cz
-.ga.maindish.in
 .ga.safehaventraining.co.uk
 .ga4.sesselshop24.de
 .ga4ss.kaltex.rs
@@ -6685,7 +6664,6 @@
 .gen.epigemic.cz
 .gengtm.webuildgood.ca
 .genova.gas-up.it
-.ger.paselo.de
 .germano.carvid.com.br
 .gerpqa.bogsboots.de
 .get.getklarify.nl
@@ -6718,6 +6696,7 @@
 .getme.tdcollection.nl
 .getme.vanharte.nl
 .getme.vloerenshoponline.nl
+.gezondheid.artrose-blog.nl
 .gf.laotraromi.cl
 .gf7t.cheques-cadeaux-culturels.fr
 .gfdlnadm.georgjensen-damask.de
@@ -6804,7 +6783,6 @@
 .gmmrg.wavea.au
 .gmqvql.furnwise.co.uk
 .gmt-stape.powermatch.dk
-.gmt.artesanimarmores.com.br
 .gmt.greetzz-ballonvaart.nl
 .gmt.liguelead.com.br
 .gmt.modema.com.br
@@ -6817,6 +6795,7 @@
 .gnkkpl.rodeowest.com.br
 .gnkzs.ehplabs.co.uk
 .gnqek.befitnow.ca
+.gnrnc.intermobilifurniture.ro
 .gnshwf.room-park.ru
 .gnuavcpc.woods.se
 .gnzzqh.nitrotek.co.uk
@@ -6857,8 +6836,6 @@
 .go.jysktraefaeldning.dk
 .go.kontract.se
 .go.liveacts.at
-.go.maxkorzh.eu
-.go.merch.maxkorzh.eu
 .go.miro-kredit.ch
 .go.mommy-rueckbildung.de
 .go.mysc.nl
@@ -6929,14 +6906,12 @@
 .gss.skatepro.co.nz
 .gss.skatepro.com.au
 .gss.skatepro.com.mx
-.gss.skatepro.cz
 .gss.skatepro.ee
 .gss.skatepro.gr
 .gss.skatepro.ie
 .gss.skatepro.lt
 .gss.skatepro.lu
 .gss.skatepro.lv
-.gss.skatepro.no
 .gss.skatepro.pt
 .gss.skatepro.ro
 .gss.skatepro.ru
@@ -6946,6 +6921,8 @@
 .gsst.bergdorf-huettenhof.de
 .gsst.devhotel-musterhof.de
 .gsst.diefitmacher.co.at
+.gsst.hotel-huettenhof.de
+.gsst.weisses-ross.de
 .gst.lybrae.nl
 .gst.vejlemusikteater.dk
 .gsyono.ateliergs.be
@@ -7001,6 +6978,7 @@
 .gtm.3mariasoficial.com.br
 .gtm.402automotive.eventonline.nl
 .gtm.4doors.cz
+.gtm.4inside.com.br
 .gtm.4wdhirecairns.com.au
 .gtm.77sol.com.br
 .gtm.7games.bet.br
@@ -7041,7 +7019,6 @@
 .gtm.adhelp.com.br
 .gtm.administradoralaco.com.br
 .gtm.administratiekantoordeliemersvof.nl
-.gtm.adomingueira.com.br
 .gtm.adoredrinks.com.br
 .gtm.adoronena.com.br
 .gtm.adr.ia.br
@@ -7404,6 +7381,7 @@
 .gtm.budaro.pl
 .gtm.buddychrist.com.br
 .gtm.buffetfinesse.com.br
+.gtm.buildingmaterials.co.uk
 .gtm.buna.mx
 .gtm.bunicio.ro
 .gtm.burdiek-haus.de
@@ -7414,6 +7392,7 @@
 .gtm.butikolivia.pl
 .gtm.butikumi.at
 .gtm.butikumi.cz
+.gtm.butikumi.de
 .gtm.bvmremovals.co.uk
 .gtm.byggresan.se
 .gtm.bymilenagigli.com.br
@@ -7522,7 +7501,6 @@
 .gtm.chinasteel.co.il
 .gtm.chocante.pl
 .gtm.chocoland.com.br
-.gtm.chocolate.com.mx
 .gtm.chrysea.com.br
 .gtm.chsbrasilengenharia.com.br
 .gtm.churrascariasabordosul.com.br
@@ -7626,7 +7604,6 @@
 .gtm.contesecontabilidade.com.br
 .gtm.contplan.com.br
 .gtm.converlab.com.br
-.gtm.convertly.de
 .gtm.convertr.com.br
 .gtm.cookoa.com.br
 .gtm.coopersinn.com.au
@@ -8336,7 +8313,6 @@
 .gtm.innovapropiedades.com.pe
 .gtm.inomega.fr
 .gtm.inovabim.com.br
-.gtm.inovacoesrurais.com.br
 .gtm.inovarecontainer.com.br
 .gtm.inovemidia.com.br
 .gtm.insightacademyedu.com.br
@@ -8378,7 +8354,6 @@
 .gtm.irrigation.co.nz
 .gtm.isabeladandaro.com.br
 .gtm.isabeldigitall.pt
-.gtm.isalatufpowerjejum.com.br
 .gtm.isapowerjejum.com.br
 .gtm.isenta.com.br
 .gtm.isenteja.com.br
@@ -8424,7 +8399,6 @@
 .gtm.jeanvernier.com.br
 .gtm.jenssenmobility.no
 .gtm.jessefilho.com.br
-.gtm.jessicatreinadora.com.br
 .gtm.jessicavoss.com.br
 .gtm.jhonioliver.com.br
 .gtm.joanabeling.com.br
@@ -8477,7 +8451,6 @@
 .gtm.kiteholland.eu
 .gtm.klin.eco.br
 .gtm.kloftatannhelsesenter.no
-.gtm.konectah.com.br
 .gtm.konpap.dk
 .gtm.konvortec-glasfassaden.de
 .gtm.koreskoleklubben.dk
@@ -8850,7 +8823,6 @@
 .gtm.monsterday.com.br
 .gtm.monteirosantosesilva.com.br
 .gtm.monteleone.com.br
-.gtm.montrealweights.ca
 .gtm.moove.com.au
 .gtm.moradaduo.com.br
 .gtm.moraremindaiatuba.com.br
@@ -8942,7 +8914,6 @@
 .gtm.nordic-high.no
 .gtm.nordic-tea.dk
 .gtm.nossacomu.com.br
-.gtm.nossodestinotravel.com.br
 .gtm.nostalgia.retrobox.app.br
 .gtm.notadecorteenem.com.br
 .gtm.notarypro.ca
@@ -9110,6 +9081,7 @@
 .gtm.pianavyshnia.cz
 .gtm.pianoacompanhamento.com.br
 .gtm.pianobliss.com.br
+.gtm.pierpaolomarotta.it
 .gtm.pigilova.lt
 .gtm.pijamasluacheia.com.br
 .gtm.pilaresdasaude.institutofernandaben.com.br
@@ -9340,7 +9312,6 @@
 .gtm.saborethos.com.br
 .gtm.safetax.com.br
 .gtm.sahkoliitto.fi
-.gtm.sahkosaarelainen.fi
 .gtm.sahkovalinta.fi
 .gtm.saludpoderosa.es
 .gtm.salvadordentalstudio.com.br
@@ -9395,7 +9366,6 @@
 .gtm.semijoias.canvaesthetic.com.br
 .gtm.seminariodemaes.com.br
 .gtm.sempreverao.com.br
-.gtm.semtix.cz
 .gtm.senhoritaminimalista.com.br
 .gtm.sensomed.com.br
 .gtm.sensortag.com.br
@@ -9449,7 +9419,6 @@
 .gtm.skinnyz.co.il
 .gtm.skjold-burne.dk
 .gtm.skylineskydiving.co.uk
-.gtm.slac.com.br
 .gtm.sleepys.no
 .gtm.smartmedsolucoes.com.br
 .gtm.smartplanilhas.com.br
@@ -9630,7 +9599,6 @@
 .gtm.tinoleggio.it
 .gtm.tiobob.com.br
 .gtm.tiobobatacado.com.br
-.gtm.tireidopapel.com.br
 .gtm.tksintercambio.com.br
 .gtm.tmobili.com.br
 .gtm.tocomsonopijamas.com.br
@@ -9793,8 +9761,6 @@
 .gtm.wallpassion.eu
 .gtm.wallpassion.fr
 .gtm.watchline.ba
-.gtm.watchstraps.com.au
-.gtm.waterbros.com.au
 .gtm.watt.se
 .gtm.wavell.dk
 .gtm.wavell.no
@@ -9861,7 +9827,6 @@
 .gtm.zapgo.co.uk
 .gtm.zaro.bd
 .gtm.zav-vita.si
-.gtm.zbaby.com.br
 .gtm.zecarretilha.com.br
 .gtm.zeeksack.de
 .gtm.zeeksack.dk
@@ -9949,7 +9914,6 @@
 .gtmserver.coruss.com.br
 .gtmserver.cukafilmes.com.br
 .gtmserver.d.justhomestay.in
-.gtmserver.deinetraumfigur-sg.ch
 .gtmserver.designerunico.com.br
 .gtmserver.digitalbonus.at
 .gtmserver.ebpos.com.br
@@ -10046,6 +10010,7 @@
 .gtpxgg.nacesty.cz
 .gtqkag.madeleine-fashion.be
 .gtrack.institutokavod.com.br
+.gtt.solutiedpf.ro
 .gtw.voimaharjoittelu.fi
 .gtyrhq.voetbalshirtskoning.be
 .guests.goldenbay.com.cy
@@ -10074,9 +10039,7 @@
 .gwt.desutter-naturally.be
 .gwt.desutter-naturally.de
 .gwt.journio.sk
-.gwt.laava.hu
 .gwt.living-stone.be
-.gwt.matezz.hu
 .gwt.mudrydom.sk
 .gwt.pickmore.co.uk
 .gwt.premed.be
@@ -10144,6 +10107,7 @@
 .has.syndicate-festival.de
 .has.themusicrepublic.es
 .hasib.passionpicks.com.bd
+.hasnat.wefixfast.com.bd
 .hatch.kiilax.fi
 .hatch.ovesta.fi
 .haueld.comfortplan.de
@@ -10236,9 +10200,9 @@
 .hinfogzi.sinful.no
 .hio.alldent-zahnzentrum-stuttgart.de
 .hiu.alldent-zahnzentrum-wiesbaden.de
+.hiuyxv.manhattanshop.it
 .hivlgfxx.fundustry.nl
 .hjws4.parfem-klik.cz
-.hjws4.parfum-klik.nl
 .hjyfhi.misterspex.fi
 .hkcciq.westfaelischer-jobanzeiger.de
 .hkgxfty.zaubererportal.de
@@ -10299,6 +10263,7 @@
 .hub.circlegroup.com.py
 .hub.contactpoint.sa
 .hub.cryacademy.com.br
+.hub.ddor.rs
 .hub.desallenfunerals.com.au
 .hub.ecobeach.com.au
 .hub.ecomemorialpark.com.au
@@ -10403,11 +10368,9 @@
 .ifdmsntw.www.ancestra.es
 .ifwqzknx.twheels.de
 .ifwqzknx.twheels.eu
-.ig.cubegroup.pl
 .igc0.destinia.at
 .igdsrj.sportscheck.at
 .igg.igreengadgets.it
-.ighbat.bagage24.nl
 .ignse.aroma360.au
 .igofvz.jdsports.at
 .igojxo.circuithair.com.br
@@ -10425,6 +10388,7 @@
 .ijtazz.boscooutlet.ru
 .iklwdj.modaferraro.com.tr
 .ilkk97e98lvg.www.sidsplumbing.ie
+.ilm.winalist.fr
 .ilm.winalist.it
 .ilm.winalist.nl
 .ilrbgltq.skabditvarksted.dk
@@ -10461,6 +10425,7 @@
 .images.one.leumicard.co.il
 .images.ops.mailbpost.be
 .images.promo.mopar.eu
+.images.response.bmw.co.nz
 .images.response.gcommerce.co.il
 .images.retail.ausbil.com.au
 .images.rx.reedexpo.ae
@@ -10482,6 +10447,7 @@
 .img.foodspring.pl
 .img.foodspring.se
 .img.interhome.be
+.img.interhome.ch
 .img.interhome.es
 .img.interhome.se
 .imkivg.smlfoodplastic.fr
@@ -10514,6 +10480,7 @@
 .info.der-gruene-max.ch
 .info.deutscher-ausbildungsleiterkongress.de
 .info.deutscher-kitaleitungskongress.de
+.info.dragons.com.au
 .info.e.msccruises.fi
 .info.e.msccruises.no
 .info.eagleeyes.com.mx
@@ -10533,6 +10500,7 @@
 .info.jgp.co.uk
 .info.junior-deutsch.ch
 .info.jusnet.pt
+.info.kanetix.ca
 .info.kantooropschiphol.nl
 .info.key2.ca
 .info.kita-aktuell.de
@@ -10576,6 +10544,7 @@
 .info.viatrisconnect.com.au
 .info.vierhetseizoen.nl
 .info.wakey.hu
+.info.weststigers.com.au
 .info.wkf.fr
 .info.youphorin.hu
 .info.zuidema.nl
@@ -10697,7 +10666,6 @@
 .ipijafji.tegeltjeswerk.nl
 .ipijfe.cuponatic.com.pe
 .ipkqcb.visby.pl
-.ipolxw.vgaps.ru
 .iqmetrics.effilee.de
 .iqmetrics.wirtschaftskurier.de
 .iqmnk.hausofinteriors.uk
@@ -10725,7 +10693,6 @@
 .iujcwb.sklep15230.shoparena.pl
 .iuqipsmm.laser4.de
 .ivegg.nuudcare.es
-.ivhbtu.gade.co.il
 .iviea.hotelcollectionofficial.com.br
 .ivudxb.geostar.pt
 .ivxmmd.bogsfootwear.co.uk
@@ -10950,6 +10917,7 @@
 .kampaania.aripaevmeedia.ee
 .kampanjat.atea.fi
 .kapu.otthoniszabaduloszoba.hu
+.kaqzb.fatbikeskopen.nl
 .karghoki.sda-akademie.de
 .kariston.anunciojuridico.com.br
 .kas.sleepypiglet.co.uk
@@ -11025,7 +10993,6 @@
 .kjcdqm.noce.pl
 .kjcesr.manzara.lt
 .kjeule.sellyhome.se
-.kjjuuy.icaniwill.fi
 .kjsdfnjkenki.media4u.pl
 .kjsdhefw.luzernehasselt.be
 .kjwbzf.mannheimer-jobanzeiger.de
@@ -11043,6 +11010,7 @@
 .kldgbt.goodiebox.dk
 .klhxyi.costakreuzfahrten.ch
 .kljdycmu.www.crnibiser.rs
+.klvkv.blossomperfumery.co.uk
 .kmegcl.radpowerbikes.eu
 .kmfdf.trywellbe.ro
 .kmss.kanzleimauss.de
@@ -11094,7 +11062,6 @@
 .krt.trickovy.cz
 .krt.trickovy.sk
 .kshtn.red-equipment.com.au
-.kskai.visionveda.in
 .kt.amishout.nl
 .kt.dlakociarzy.pl
 .kt.korvatulpat.fi
@@ -11120,11 +11087,9 @@
 .kv7pz.scandidact.dk
 .kva.kvaligo.dk
 .kvomsq.packoplock.se
-.kvoqd.madeincookware.co.uk
 .kvrmtxbq.nzfnz.org.nz
 .kvsklf.ateliergs.de
 .kwast.kwastmannen.nl
-.kwdukp.kelebek.com.tr
 .kwkhit.stuttgarter-jobanzeiger.de
 .kwveum.cosmasi.ru
 .kx.achtstellig.de
@@ -11216,6 +11181,7 @@
 .lffht.thesaltyfox.com.au
 .lfidtw.faesslerw.at
 .lgisc.livom.nl
+.lgkyhl.biurwa.pl
 .lgnxqt.vitalabo.de
 .lhaekpba.dagsmejan.de
 .lhaqtn.lyst.ca
@@ -11459,7 +11425,6 @@
 .load.api.meugatoama.com.br
 .load.api.neuroprotetor.com.br
 .load.api.nutripaulacastilho.com.br
-.load.api.okcosmeticos.com.br
 .load.api.oticasgasparetto.com.br
 .load.api.pauloandradeadvogados.com.br
 .load.api.pontocego.mixjedi.com.br
@@ -11480,7 +11445,6 @@
 .load.at.bakkiecentrebellville.co.za
 .load.at.cleaner24.bd
 .load.at.holst-living.dk
-.load.at.house-of-mind.dk
 .load.at.icoveru.dk
 .load.at.justsauna.dk
 .load.at.maasstone.nl
@@ -11684,7 +11648,6 @@
 .load.data.mountainworld.co.uk
 .load.data.mundoauditivo.pt
 .load.data.mustone.fi
-.load.data.neophoric.de
 .load.data.nextive.de
 .load.data.notar-agentur.de
 .load.data.nutrilaisvidotti.com.br
@@ -11740,7 +11703,6 @@
 .load.data.veiligdouchen.be
 .load.data.veiligdouchen.nl
 .load.data.voetbalviltjes.nl
-.load.data.voorkappers.nl
 .load.data.wedishop.dk
 .load.data.werkenbijhoppenbrouwers.nl
 .load.data.wifilampkoning.nl
@@ -11842,7 +11804,6 @@
 .load.fbapi.autismotemdireito.com.br
 .load.fbapi.robertoreflexoterapeuta.com.br
 .load.fbapi.srcmotos.com.br
-.load.fbsapi.wmbarros.com.br
 .load.fdcvjr.villavilla.no
 .load.fdhjttj.nordiccosmetics.de
 .load.ff.fifojobs.de
@@ -11865,7 +11826,6 @@
 .load.fittes.ca
 .load.flawlessfinejewelry.ie
 .load.flow.driplockerofficial.co.uk
-.load.flow.harmony-auto.de
 .load.flow.kinder-lieben-karate.de
 .load.flux.moneyrisk.hu
 .load.flyx.com.bd
@@ -12155,6 +12115,7 @@
 .load.gtm.horrentotaal.nl
 .load.gtm.horze.at
 .load.gtm.horze.be
+.load.gtm.horze.ch
 .load.gtm.horze.co.uk
 .load.gtm.horze.hu
 .load.gtm.horze.it
@@ -12163,6 +12124,7 @@
 .load.gtm.htribas.com.br
 .load.gtm.hugoreitzel.ch
 .load.gtm.huisgemaeckt.nl
+.load.gtm.humilis.it
 .load.gtm.hungrybirds.nl
 .load.gtm.iaeo.com.br
 .load.gtm.iconcancercentre.com.au
@@ -12193,7 +12155,6 @@
 .load.gtm.k9laboratories.fr
 .load.gtm.kamperenindeachterhoek.nl
 .load.gtm.kemasol.nl
-.load.gtm.kenju.dk
 .load.gtm.kidsgeluk.nl
 .load.gtm.koalify.au
 .load.gtm.koogko.dk
@@ -12369,6 +12330,7 @@
 .load.gtm.solarpris.dk
 .load.gtm.sorriaqui.com.br
 .load.gtm.sortiraparis.fr
+.load.gtm.soundxshop.co.za
 .load.gtm.spa-villa.de
 .load.gtm.sr-futebol.com.br
 .load.gtm.stairfurb.co.uk
@@ -12569,6 +12531,7 @@
 .load.llss.lampaisvetlo.rs
 .load.llss.lampaisvjetlo.ba
 .load.llss.lampaungaisma.lv
+.load.llss.lampeoglys.no
 .load.llss.lampiisvetlina.bg
 .load.llss.lampisilumini.md
 .load.loodsenmahy.be
@@ -12588,6 +12551,7 @@
 .load.lytic.cyberxcel.com.au
 .load.m.babyacademy.ie
 .load.m.deinonlineanwalt.at
+.load.m.haibu.de
 .load.m.koerperwelt.at
 .load.m.mybabyacademy.co.uk
 .load.m.projectdoctor.co.uk
@@ -12750,7 +12714,6 @@
 .load.relay.reidswitchboards.com.au
 .load.remontime.it
 .load.rensst.rennoa.dk
-.load.report.ytpi.de
 .load.rezende.consultoriarezende.com.br
 .load.road.babydink.com.au
 .load.road.head-boards.nl
@@ -12768,6 +12731,7 @@
 .load.rwt.ledscores.nl
 .load.s.amisol.no
 .load.s.antalis-verpackungen.de
+.load.s.autoaz.de
 .load.s.cleardrive.dk
 .load.s.etanco.de
 .load.s.eusamuelc.com.br
@@ -12831,7 +12795,6 @@
 .load.server.aphmedia.com.br
 .load.server.aromalink.com.br
 .load.server.artlivreoficial.com.br
-.load.server.ateliedejesus.com.br
 .load.server.aurion.dk
 .load.server.b26.com.br
 .load.server.beecorp.com.br
@@ -12855,7 +12818,6 @@
 .load.server.cursopericiasjulioethiago.com.br
 .load.server.cyincorporadora.com.br
 .load.server.dayaranhatattoo.com.br
-.load.server.dtfuv.skillprintestamparia.com.br
 .load.server.ehumu.com.bd
 .load.server.envious.com.br
 .load.server.estudaremcasareal.com.br
@@ -12871,7 +12833,6 @@
 .load.server.institutoperpetua.com.br
 .load.server.jammingjoias.com.br
 .load.server.janelabar.com.br
-.load.server.juliobotelho.com.br
 .load.server.kopagolv.se
 .load.server.kopamatta.se
 .load.server.l-artquarium.ch
@@ -12980,7 +12941,6 @@
 .load.sgtm.copenhagensmykker.dk
 .load.sgtm.cosmosco.dk
 .load.sgtm.crealty.com.au
-.load.sgtm.d-s.dk
 .load.sgtm.dansktagisolering.dk
 .load.sgtm.dockstasko.se
 .load.sgtm.doorless.nl
@@ -13047,7 +13007,6 @@
 .load.sgtm.movementworld.nl
 .load.sgtm.nabal.sk
 .load.sgtm.ninovablinds.co.uk
-.load.sgtm.nordicfoodservice.dk
 .load.sgtm.nordicskinclinic.dk
 .load.sgtm.noshirt.at
 .load.sgtm.noshirt.be
@@ -13607,7 +13566,6 @@
 .load.sst.dse-displays.de
 .load.sst.easycosmetics.nl
 .load.sst.ehbo-koffer.be
-.load.sst.ehbo-koffer.nl
 .load.sst.elannebandeira.com.br
 .load.sst.energijazivljenja.si
 .load.sst.esdhec.co.za
@@ -13840,7 +13798,6 @@
 .load.stape.califorstyle.com.br
 .load.stape.carteirasegura.com.br
 .load.stape.clinicavinculosfortaleza.com.br
-.load.stape.complicacoes.com.br
 .load.stape.concursadanasaude.com.br
 .load.stape.cortaegroup.com.br
 .load.stape.crespoadvocacia.adv.br
@@ -14047,12 +14004,14 @@
 .load.track.gentilia.it
 .load.track.gilpa.dk
 .load.track.horsepartner.dk
+.load.track.mycollectables.com.au
 .load.track.olisan.dk
 .load.track.patiolink.com.au
 .load.track.perfectpetals.com.au
 .load.track.perthborecovers.com.au
 .load.track.plantecenterfyn.dk
 .load.track.quiethue.co.in
+.load.track.retailapplianceparts.com.au
 .load.track.ridehub.com.au
 .load.track.royalhoney.com.au
 .load.track.saddlewax.com.au
@@ -14215,7 +14174,6 @@
 .looker.duvet-koenig.ch
 .loop.movebeyond.com.au
 .loqueveo.libertadinmobiliaria.es
-.lord.piercingxxl.fr
 .lore.joalheria360.com.br
 .lotus.fabpad.in
 .loumax.resamatic.fr
@@ -14290,13 +14248,12 @@
 .lume.llamenina.com.br
 .lume.referenciacapital.com.br
 .lumen.artlifehome.nl
+.lumen.cesupa.br
 .lumen.destaque18k.com.br
 .lumen.elevar369.com.br
 .lumen.firmenkauf.de
 .lumen.montecarlopoker.com.br
 .lumen.nanoni.pl
-.lumen.rivetta.eu
-.lumen.tvhut.com.bd
 .lumen.watchello.es
 .lumen.wealthhealthcheck.com.au
 .lumtjt.plumbingonline.ca
@@ -14345,6 +14302,7 @@
 .m.mybabyacademyeducation.co.uk
 .m.nealsyardremedies.ca
 .m.olympia.it
+.m.protrainings.uk
 .m.seyrlehner.at
 .m.superhumandemolition.ca
 .m.uneo.fr
@@ -14383,17 +14341,16 @@
 .mail.dolce-gusto.at
 .mail.dolce-gusto.bg
 .mail.dolce-gusto.ca
+.mail.dolce-gusto.cl
 .mail.dolce-gusto.co.cr
 .mail.dolce-gusto.co.il
 .mail.dolce-gusto.co.nz
 .mail.dolce-gusto.co.uk
 .mail.dolce-gusto.co.za
 .mail.dolce-gusto.com.au
-.mail.dolce-gusto.cz
 .mail.dolce-gusto.dk
 .mail.dolce-gusto.fi
 .mail.dolce-gusto.gr
-.mail.dolce-gusto.hu
 .mail.dolce-gusto.ie
 .mail.dolce-gusto.no
 .mail.dolce-gusto.pl
@@ -14507,13 +14464,6 @@
 .marketing.mtel.nl
 .marketing.nak.co.uk
 .marketing.nedflex.nl
-.marketing.net.brillen.at
-.marketing.net.brillen.pl
-.marketing.net.dinlokaleoptiker.dk
-.marketing.net.specsfactory.co.uk
-.marketing.net.steiner-vision.it
-.marketing.net.vsgamers.es
-.marketing.net.zooroyal.at
 .marketing.netqhealthcare.nl
 .marketing.novicell.co.uk
 .marketing.officesource.ca
@@ -14912,6 +14862,7 @@
 .metrics.beat-it-show.ch
 .metrics.bench4home.pl
 .metrics.benefitcosmetics.de
+.metrics.bestinver.es
 .metrics.bighospitalityexpo.co.uk
 .metrics.billy-elliot.ch
 .metrics.boehringer-academy.co.uk
@@ -15028,7 +14979,9 @@
 .metrics.frontline.fr
 .metrics.ftd.ca
 .metrics.fufu.ee
+.metrics.fusioneat.it
 .metrics.gemcreditline.co.nz
+.metrics.gemvisa.com.au
 .metrics.glamour.com.au
 .metrics.glucerna.ca
 .metrics.goig.com.br
@@ -15099,6 +15052,7 @@
 .metrics.langthastliv.se
 .metrics.langthesteliv.no
 .metrics.lastminute.ch
+.metrics.latitudefinancial.co.nz
 .metrics.latitudepay.com.au
 .metrics.leimer.de
 .metrics.lichthallemaag.ch
@@ -15169,6 +15123,7 @@
 .metrics.nissan.lt
 .metrics.nissan.lv
 .metrics.nith.com.br
+.metrics.nordicflame.de
 .metrics.northern.no
 .metrics.nserc.gc.ca
 .metrics.nutralis.rs
@@ -15320,7 +15275,6 @@
 .metrics.vitasure.com.tr
 .metrics.vodafone.com.gh
 .metrics.vwfinance.ca
-.metrics.vwfs.gr
 .metrics.waldkantine.ch
 .metrics.walter-cmp.de
 .metrics.wds.fi
@@ -15359,7 +15313,6 @@
 .mi.miliboo.co.uk
 .mi.miliboo.lu
 .miles.mileshypotheken.nl
-.mim26.papigames.bet.br
 .mini.bazario.lk
 .mint.growthmaker.lk
 .miqeuu.timberland.it
@@ -15567,7 +15520,6 @@
 .mtrcs.onlinepenshop.sk
 .mtrcs.penshop.dk
 .mtrcs.penshop.fi
-.mtrcs.penshop.nl
 .mtrcs.penshop.no
 .mtrcs.penshop.pt
 .mtrcs.penshop.si
@@ -15599,19 +15551,20 @@
 .mxmwqo.biosante.com.br
 .mxxqru.alinda.sk
 .my-style.livingforstyle.com.au
+.my.11teamsports.bg
 .my.11teamsports.cy
 .my.11teamsports.dk
 .my.11teamsports.ee
 .my.11teamsports.fi
 .my.11teamsports.lt
 .my.11teamsports.se
+.my.11teamsports.si
 .my.drsleeep.ae
 .my.dustro.co.uk
 .my.ez-connect.fr
 .my.keebee.in
 .my.kockensredskap.se
 .my.puhelintarvikkeet.fi
-.my.top4fitness.cz
 .my.top4fitness.gr
 .my.top4running.se
 .my.top4sport.cz
@@ -15631,6 +15584,7 @@
 .my.weplaybasketball.sk
 .my.weplayhandball.bg
 .my.weplayhandball.ch
+.my.weplayhandball.cz
 .my.weplayhandball.es
 .my.weplayhandball.eu
 .my.weplayhandball.fr
@@ -15639,6 +15593,7 @@
 .my.weplayhandball.lt
 .my.weplayhandball.nl
 .my.weplayhandball.pl
+.my.weplayhandball.ro
 .my.weplayhandball.si
 .my.weplayhandball.sk
 .my.weplayvolleyball.bg
@@ -15655,7 +15610,6 @@
 .my.weplayvolleyball.si
 .my.weplayvolleyball.sk
 .my.xactware.co.uk
-.myakiu.trendhim.ch
 .myatpe.mebelaero.ru
 .mydzyg.misterspex.no
 .myown.mcverdi.dk
@@ -15675,7 +15629,6 @@
 .n.rawang.ca
 .nacbn.northernsaunas.ca
 .nacyrs.essener-jobanzeiger.de
-.nadtos.on24.fi
 .naiegdej.najad.se
 .naim.obs-solutions.fi
 .natal.portoalegreencantada.com.br
@@ -15722,19 +15675,8 @@
 .nesdoegb.pollenkoll.se
 .nest.metricowl.co.uk
 .nest.nordicsocks.eu
-.net.deine-arena.de
-.net.fashionsisters.de
-.net.jockey.de
 .net.kampus.ro
-.net.mydays.ch
-.net.steiner-vision.at
-.net.steiner-vision.es
-.net.tradeers.de
-.net.wink.es
-.net.zooroyal.cz
 .net4ever.graciaflamenca.es
-.net4ever.kywane.es
-.network.epictv.it
 .networks.balluff.mx
 .neuiev.weinzeche.de
 .new.aplicacoes-enterprise.com.br
@@ -15784,7 +15726,6 @@
 .nhkbkv.schleswig-holstein-jobanzeiger.de
 .nickwerbung.zenmovement.ch
 .niels.matchcrafters.de
-.nigxvo.johnnybigg.com.au
 .nishanbro.yourchoice.com.bd
 .nishanst.yourchoice.com.bd
 .nishanvai.yourchoice.com.bd
@@ -15864,6 +15805,7 @@
 .novigrad.piko.hr
 .now.kulmine.de
 .now.tana.fi
+.nozvdp.distrelec.nl
 .np.alkhateeb.ae
 .npfga.nourishpetfood.co.uk
 .npjgm.petersheppard.com.au
@@ -15926,6 +15868,7 @@
 .nugjb.bescher.com.au
 .nuvem.kodagroup.com.br
 .nv.camys.com.br
+.nv.mtcshop.com.br
 .nvbflc.pinkpanda.bg
 .nvbzaw.istitutovolta.eu
 .nvpbip.picooc.ru
@@ -16147,7 +16090,6 @@
 .ouliz.bearaby.eu
 .our.sunshinecoast.qld.gov.au
 .ouro.leilatebet.art.br
-.ouujbg.farmaspeed.it
 .ouvvc.footforward.co.nz
 .ovbxpk.nabytek-bogart.cz
 .oxgyjm.livinterior.com.br
@@ -16408,7 +16350,6 @@
 .partner.naplne.cz
 .partner.naslouchamesrdcem.cz
 .partner.natubea.cz
-.partner.net.performance360.de
 .partner.neviditelnepradlo.cz
 .partner.newplace.cz
 .partner.nextprobio.cz
@@ -16478,6 +16419,7 @@
 .partner.svetcukrarov.sk
 .partner.svetruzi.cz
 .partner.sypanycaj.eu
+.partner.tattoomania.cz
 .partner.taxomat.cz
 .partner.terrapotheka.cz
 .partner.thechillidoctor.cz
@@ -16591,6 +16533,7 @@
 .partneri.razdvapujcka.cz
 .partneri.realitnishaker.cz
 .partneri.richardstepan.cz
+.partneri.roklen.cz
 .partneri.rondainvest.cz
 .partneri.salente.cz
 .partneri.samudia.cz
@@ -16773,7 +16716,6 @@
 .pl.reverze.be
 .pl.schaatsbaanmuseumplein.nl
 .pl.slotzeistlive.nl
-.pl.soudalfestival.be
 .pl.spoontechsociety.nl
 .pl.stagemagic.be
 .pl.sunrisefestival.be
@@ -16822,6 +16764,7 @@
 .pocgch.pinkmilk.de
 .pocvkdje.qualityscales.co.uk
 .podatki.avtosi.si
+.pogbd.suzannesfashions.ca
 .pok.alldent-karriere.de
 .pokrc.hotelcollection.ca
 .pol3.cheque-domicile.fr
@@ -16901,7 +16844,6 @@
 .privacy.aero-expo.de
 .privacy.amadrinks.be
 .privacy.amoonic.de
-.privacy.armagnac.de
 .privacy.buyersedge.com.au
 .privacy.dieschrankhelden.de
 .privacy.eazle.at
@@ -16910,6 +16852,7 @@
 .privacy.fitnesspoints.de
 .privacy.fitnext.de
 .privacy.gemvisa.co.nz
+.privacy.gemvisa.com.au
 .privacy.gmbhabwicklung.de
 .privacy.gomastercard.com.au
 .privacy.happyfam.de
@@ -16919,6 +16862,7 @@
 .privacy.interestfree.com.au
 .privacy.joyfitness.de
 .privacy.kanzlei-rieger.ch
+.privacy.latitudefinancial.co.nz
 .privacy.motorradwelt-bodensee.de
 .privacy.olympicfitness.de
 .privacy.online.heineken.co.za
@@ -16926,6 +16870,7 @@
 .privacy.pruadviser.co.uk
 .privacy.purgruen.de
 .privacy.resade.de
+.privacy.rubberfashion.de
 .privacy.sos144.ch
 .privacy.sportsfreund-fitness.de
 .privacy.tuningworldbodensee.de
@@ -17008,6 +16953,7 @@
 .pulse.flyparks.com.au
 .pulse.hartog.eu
 .pulse.henkelmanshop.es
+.pulse.hetadreswebshop.nl
 .pulse.implantly.co.uk
 .pulse.intersettle.nl
 .pulse.jansbabybox.nl
@@ -17091,7 +17037,6 @@
 .qadraf.frankoniamoda.ch
 .qal0.destinia.gr
 .qaqcbzxy.fit-fun.dk
-.qbcivt.army-star.dk
 .qbdkcilj.donazioni.azionecontrolafame.it
 .qbl4.ecetech.fr
 .qbvhs.sistaco.co.uk
@@ -17103,6 +17048,7 @@
 .qcl.lumar-haus.at
 .qcrfqvjt.luxtable.it
 .qctjfywk.bestpetfoods.nl
+.qdolvc.bicicletapegas.ro
 .qdqvmn.mobica.com.mx
 .qeecl.bewegungsmeister.de
 .qeezie.folm.de
@@ -17134,15 +17080,14 @@
 .qleamb.climbing247.se
 .qljnh6yvc0e4.inhuisplaza.nl
 .qlrbf.petersheppard.com.au
-.qlspmy.xlmoto.be
 .qluypx.presentedegrife.com.br
+.qmcts.vorzelte-profis.de
 .qmoyfh.xcite.com.sa
 .qmyosi.footway.fr
 .qnwact.colnaghi.com.br
 .qoisr.freynutrition.de
 .qonbxp.regensburger-jobanzeiger.de
 .qpaju.equimea.de
-.qpl9.destinia.dk
 .qptklg.espetoflex.com.br
 .qqjrmpme.partridgepoint.ca
 .qqmbvx.extrashop.sk
@@ -17322,9 +17267,7 @@
 .rfidxf.minnavnehalskaede.dk
 .rfmtcjnj.advocacialimaesantos.com.br
 .rftwmk.skin.ro
-.rfxtiu.kabelprofishop.de
 .rgcatr.7scents.hu
-.rgdmxvcz.piercingxxl.fr
 .rgeho.katoura.com.au
 .rgpd.actipay.fr
 .rgpd.alma-solarshop.de
@@ -17350,16 +17293,17 @@
 .rhsyok.nizoralshampoo.co.uk
 .rhuan.anunciojuridico.com.br
 .ric.arrive-im-herzogpark.de
+.ric.riedel-immobilien.de
 .ric.riedel-than.de
 .ric.seeleben-starnbergersee.de
 .ricfe.night-store.co.uk
 .ride.playkinetix.nl
 .rikeno.myselfiebutik.pl
+.rimdl.frive.co.uk
 .rink.baufora.de
 .rise.comprecabelo.com.br
 .rise.gift4cars.com.br
 .rise.mcgames.bet.br
-.riwnmh.novasol.co.uk
 .rizetag.akaki.odo.br
 .rizgma.tom-tailor.ch
 .rjbvma.alicesgarden.fr
@@ -17382,8 +17326,10 @@
 .rnfytdve.batterionline.se
 .rng.construtoralimac.com.br
 .rnmth.sofreshy.se
+.rnuhce.microcity.com.br
 .rnybul.gismeteo.lt
 .rnybul.gismeteo.lv
+.rnybul.gismeteo.md
 .ro.rogueraw.com.au
 .ro.rogueroyalty.com.au
 .road.autopluswa.com.au
@@ -17408,9 +17354,11 @@
 .route.atlasbus.com.ua
 .route.foto-groep.nl
 .route.fotosemeins.nl
+.rpbc1.smartblinds.at
 .rpbc1.smartblinds.be
 .rpbc1.smartblinds.co.uk
 .rpbc1.smartblinds.de
+.rpbc1.smartblinds.nl
 .rpfqvl.lokalwetter.de
 .rpfqvl.mikroklima.de
 .rpjwzl.jungheinrich-profishop.ch
@@ -17463,6 +17411,7 @@
 .rvcwmg.torbs.pl
 .rviwrh.emslaender-jobanzeiger.de
 .rvs.revitalizeseusganhos.com.br
+.rvtwqp.winparts.se
 .rvxwqd.tirendo.be
 .rvz9.destinia.co.ro
 .rwedrhgv.theaccountingcompany.co.nz
@@ -17647,7 +17596,6 @@
 .s.neek.mx
 .s.neubach-container.de
 .s.neumuhle.ch
-.s.newhamburgindependent.ca
 .s.next-at.ch
 .s.nokikaveri.fi
 .s.nomadi.de
@@ -17736,7 +17684,6 @@
 .s.tonsmartphone.fr
 .s.toolbrothers.at
 .s.toolbrothers.ch
-.s.toolbrothers.pl
 .s.transporo.de
 .s.tryrevive.co.uk
 .s.uniquebody.de
@@ -17746,6 +17693,7 @@
 .s.uttscheid.de
 .s.varbergshus.se
 .s.ventilationsshopen.se
+.s.verival.at
 .s.veteri.de
 .s.vitabay.de
 .s.vostools.be
@@ -17804,6 +17752,7 @@
 .s2.onsize.pl
 .s2.onsize.ro
 .s2.onsize.si
+.s2.onsize.sk
 .s2.plazmacsepel.hu
 .s2.plazmaveszprem.hu
 .s2.pom-pom.hu
@@ -17856,7 +17805,6 @@
 .saa.dyson.mx
 .saa.dyson.om
 .saa.dyson.qa
-.saa.dyson.sk
 .saa.tenallaccess.com.au
 .saastp.taugor.com.br
 .sab.songwear.com.br
@@ -17890,6 +17838,7 @@
 .sagor.webswatchers.com.au
 .sahbte.tairtd.ru
 .saida.lovechickids.com.br
+.saige.boinclo.co.uk
 .sala.acervodaprofessora.com.br
 .salzburg.semsea.at
 .salzsau.webnetz.de
@@ -17969,7 +17918,6 @@
 .sanalytics.metro.md
 .sanalytics.powernewz.ch
 .sanalytics.ratioform.ch
-.sanalytics.ratioform.de
 .sanalytics.ratioform.es
 .sanalytics.ratioform.it
 .sanalytics.rbs.nl
@@ -18085,6 +18033,7 @@
 .sd.hotelvejlefjord.dk
 .sd.inspari.dk
 .sd.ipwsystems.dk
+.sd.one.ro
 .sd.optikbrand.hu
 .sd.resmile.co.il
 .sd.robens.de
@@ -18106,7 +18055,6 @@
 .sdata.rb.com.au
 .sdata.rosskastanienmatten.at
 .sdata.talbau-haus.de
-.sdata.thermos.co.uk
 .sdc.allianz-autowelt.de
 .sdc.allianz-maklerakademie.de
 .sdc.allianz-vertrieb.de
@@ -18141,6 +18089,7 @@
 .secmetrics.friendscout24.es
 .secmetrics.friendscout24.it
 .secmetrics.friendscout24.nl
+.secmetrics.schaefer-shop.be
 .secu.hagertybroker.ca
 .secu.hagertyinsurance.co.uk
 .secure.bester-krankenkassen-vergleich.ch
@@ -18160,6 +18109,7 @@
 .secureanalytics.avis.lu
 .secureanalytics.avis.se
 .secureanalytics.budget.at
+.secureanalytics.budget.de
 .secureanalytics.budget.dk
 .secureanalytics.budget.es
 .secureanalytics.budget.fr
@@ -18273,7 +18223,6 @@
 .server.adcplasp.com.br
 .server.addtocart.com.bd
 .server.adeisemarcondes.com.br
-.server.adesaosemconfusao.com.br
 .server.admfinanceira.com.br
 .server.adrianoleonardi.com.br
 .server.advisi.com.br
@@ -18446,7 +18395,6 @@
 .server.bionera.ch
 .server.biotekoha.com.br
 .server.biowell.se
-.server.bitclass.com.br
 .server.blackchapter.com.br
 .server.blclinic.com.br
 .server.blinkbpo.com.br
@@ -18478,7 +18426,6 @@
 .server.bumper.com.br
 .server.buyersenergy.com.br
 .server.buymetalonline.co.uk
-.server.buynest.com.bd
 .server.bymodafitness.com.br
 .server.byraejewellery.co.uk
 .server.c2pro.com.br
@@ -18512,7 +18459,6 @@
 .server.carroetecnica.com.br
 .server.carteira.duop.com.br
 .server.casacomce.com.br
-.server.casadaarte.com.br
 .server.casadebolosvilas.com.br
 .server.casadona.com.br
 .server.casadonasa.com.br
@@ -18658,6 +18604,7 @@
 .server.digivalmedia.es
 .server.dimep.com.br
 .server.dinheirosobrandotodomes.com.br
+.server.dintrafikskolapartille.se
 .server.diovancastellani.com.br
 .server.dismoto.com.br
 .server.disparei.com.br
@@ -18690,6 +18637,7 @@
 .server.drajulianasanchez.com.br
 .server.drareginaantonelli.com.br
 .server.drathaiscouto.com.br
+.server.dravitoriacosta.com.br
 .server.draviviancampos.com.br
 .server.drcharleslopes.com.br
 .server.drdanielmuller.com.br
@@ -18714,7 +18662,6 @@
 .server.drvictorcouto.com.br
 .server.drviniciusvasconcellos.com.br
 .server.dsionline.com.br
-.server.dtf.skillprintestamparia.com.br
 .server.dubstore.com.br
 .server.duniaoliveira.com.br
 .server.duop.com.br
@@ -18824,7 +18771,6 @@
 .server.foppaeambrosi.com.br
 .server.forcexmidia.com.br
 .server.forcoder.com.br
-.server.formacaoaws.com.br
 .server.formacaobiomimetica.com.br
 .server.formacaotributaria.com.br
 .server.formatexpress.com.br
@@ -18884,6 +18830,8 @@
 .server.googledominado.com.br
 .server.gossadvogados.com.br
 .server.gptronics.com.br
+.server.grammofood.com.bd
+.server.granjarioclaro.com.br
 .server.graussolar.com.br
 .server.grow100.de
 .server.growpowercultivo.com.br
@@ -18902,7 +18850,6 @@
 .server.hackeandoconsorcios.com.br
 .server.hagastrand.se
 .server.hairing.dk
-.server.hairtech.gr
 .server.happyhomeshop.co.uk
 .server.haptictrading.de
 .server.haushub.imb.br
@@ -18945,13 +18892,11 @@
 .server.iconshopping.com.bd
 .server.idmbsb.redirecionei.com.br
 .server.idmrj.redirecionei.com.br
-.server.ig.skillprintestamparia.com.br
 .server.igtcoaching.com.br
 .server.iluminecompya.com.br
 .server.imagemdealtovalor.com.br
 .server.imani.pt
 .server.imersao.iacomtata.com.br
-.server.imersaodefibras.com.br
 .server.imersaoisesmta2e.com.br
 .server.immogroup.de
 .server.imoveispro.com.br
@@ -19036,7 +18981,6 @@
 .server.kashmira.com.bd
 .server.katerinjoyas.es
 .server.kayosa.com.br
-.server.kclub.ie
 .server.khaneducation.co.uk
 .server.khulnashops.com.bd
 .server.kioraa.com.bd
@@ -19110,6 +19054,7 @@
 .server.lovesoul.com.br
 .server.lp.cetago.com.br
 .server.lp.clinicasonorite.com.br
+.server.lp.dravitoriacosta.com.br
 .server.lp.ideiafranchising.com.br
 .server.lp.rizzostur.com.br
 .server.lp.terapeutalidiane.com.br
@@ -19291,7 +19236,6 @@
 .server.neraidochora.gr
 .server.netham.com.br
 .server.netomarquezini.com.br
-.server.neton.com.bd
 .server.neurobsb.redirecionei.com.br
 .server.neurocure.med.br
 .server.neurodesenvolvendoinfantil.com.br
@@ -19306,7 +19250,6 @@
 .server.noordshop.com.br
 .server.nordahlia.dk
 .server.nordsjaellandspsykologhus.dk
-.server.nortetravel.com.br
 .server.nossoconcurso.com.br
 .server.notredameleiloes.com.br
 .server.novafalacoproducao.com.br
@@ -19342,6 +19285,7 @@
 .server.ohlalastores.com.br
 .server.ohsheet.ch
 .server.oitocodigosdoouro.com.br
+.server.okvirtual.com.br
 .server.oldsiller.com.br
 .server.oleodefascinio.com.br
 .server.oliehuset.dk
@@ -19469,7 +19413,6 @@
 .server.qualitylifebarra.com.br
 .server.quallynatus.com.br
 .server.qualquerumaprendeia.com.br
-.server.queirozcarreto.com.br
 .server.queldelatorre.com.br
 .server.quemanunciavendemais.com.br
 .server.queroevoluir.com.br
@@ -19504,7 +19447,6 @@
 .server.reservemaya.com.br
 .server.resetoficial.com.br
 .server.resgatex.com.br
-.server.resinasemsensibilidade.com.br
 .server.restituicaoirvgbl.com.br
 .server.retornoaoser.com.br
 .server.revenda.metalurgicacontinental.ind.br
@@ -19574,7 +19516,6 @@
 .server.sesmtdevalor.com.br
 .server.sevenoe.com.br
 .server.sheilasemijoias.com.br
-.server.shgift.ma
 .server.shippy.com.br
 .server.shopcasachic.ca
 .server.shopecompre.com.br
@@ -19585,7 +19526,6 @@
 .server.shuvodesign.co.uk
 .server.signaturelogos.com.br
 .server.sikkerheten-selv.no
-.server.silldobrasil.com.br
 .server.silviamachadofinancas.com.br
 .server.simpleeducation.com.br
 .server.simplesbrasil.com.br
@@ -19736,7 +19676,6 @@
 .server.ufem.com.br
 .server.ukpaintball.co.uk
 .server.ulisseskiskissian.com.br
-.server.umrelo.com.bd
 .server.uniabeu.edu.br
 .server.uniconnectead.com.br
 .server.unievo.com.br
@@ -19856,6 +19795,7 @@
 .server2.colegioperegrinos.com.br
 .server2.segredosdavozqueencanta.com.br
 .server2.teslahenergiasolar.com.br
+.servera.vagasjustica.com.br
 .serveradv10x.unifast.com.br
 .serverapi.onhappy.com.br
 .serverb.vitasono.com.br
@@ -20232,7 +20172,6 @@
 .sgtm.bicchieri.com.br
 .sgtm.biciemonopattini.it
 .sgtm.bigorange.it
-.sgtm.bijubox.ro
 .sgtm.biobrace.it
 .sgtm.biovitalis.hr
 .sgtm.biscottini.it
@@ -20305,6 +20244,7 @@
 .sgtm.caporiccio.it
 .sgtm.cardinalescarpe.it
 .sgtm.cardirect.dk
+.sgtm.caribeazul.com.pe
 .sgtm.carolucio.it
 .sgtm.carrierefreres.co.uk
 .sgtm.casadoads.com.br
@@ -20440,9 +20380,11 @@
 .sgtm.elevelife.com.br
 .sgtm.elipse.eu
 .sgtm.elisaramirez.mx
+.sgtm.elk.at
 .sgtm.elkhaus.de
 .sgtm.ellisdebona.it
 .sgtm.ellocognome.co.uk
+.sgtm.elmaxweb.it
 .sgtm.elysianlifestyle.it
 .sgtm.emlar-materace.pl
 .sgtm.emlar-matratze.de
@@ -20456,7 +20398,6 @@
 .sgtm.escapecampus.it
 .sgtm.espevia.it
 .sgtm.essedisrl.eu
-.sgtm.estime.com.br
 .sgtm.etco.co.nz
 .sgtm.etec.ac.nz
 .sgtm.eusoumarcospaulo.com.br
@@ -20618,7 +20559,6 @@
 .sgtm.ibixfrance.fr
 .sgtm.ibixiberica.es
 .sgtm.ibizapremium.ca
-.sgtm.icase.com.bd
 .sgtm.icexl.co.nz
 .sgtm.idealmove.cz
 .sgtm.ihorizons.gr
@@ -20686,6 +20626,7 @@
 .sgtm.kleaning.fr
 .sgtm.kleaning.it
 .sgtm.kleaning.pt
+.sgtm.kleineskarussell.de
 .sgtm.kleinkind-ernaehrung.de
 .sgtm.klimadynon.se
 .sgtm.klimaklean.it
@@ -20786,7 +20727,6 @@
 .sgtm.midhaus.com.br
 .sgtm.migliarimarketsolutions.eu
 .sgtm.milalai.com.br
-.sgtm.milhascomatheus.com.br
 .sgtm.mindmaze.cz
 .sgtm.mindpath.ie
 .sgtm.mineralissima.nl
@@ -20969,7 +20909,6 @@
 .sgtm.preplife.dk
 .sgtm.presensimpro.se
 .sgtm.previon.it
-.sgtm.prezzemoloevitale.co.uk
 .sgtm.priscilarochadermato.com.br
 .sgtm.probusiness.dk
 .sgtm.prodesidomesi.cz
@@ -21043,7 +20982,6 @@
 .sgtm.rostislavova4.cz
 .sgtm.routerbits.co.uk
 .sgtm.roverkob.dk
-.sgtm.royalbeauty.it
 .sgtm.royalcarts.com.br
 .sgtm.rslider.com.br
 .sgtm.rsmarkets.com.au
@@ -21112,7 +21050,6 @@
 .sgtm.smartphoto.co.uk
 .sgtm.smartphoto.dk
 .sgtm.smartpricing.it
-.sgtm.smartwood.pl
 .sgtm.smilrejser.dk
 .sgtm.socialseason.com.au
 .sgtm.soellshof.de
@@ -21135,7 +21072,6 @@
 .sgtm.stanbarry.fr
 .sgtm.stanbarry.nl
 .sgtm.stape.psicologapreterossi.it
-.sgtm.starbucks.com.cy
 .sgtm.starlumen.com.br
 .sgtm.startsro.sk
 .sgtm.stefanotraslochi.it
@@ -21272,7 +21208,6 @@
 .sgtm.uwex.com.br
 .sgtm.v10.ch
 .sgtm.vanguardprague.cz
-.sgtm.vbs-hobby.at
 .sgtm.vbs-hobby.be
 .sgtm.vbs-hobby.cz
 .sgtm.vbs-hobby.it
@@ -21460,7 +21395,6 @@
 .sjpmlnna.shacks.co.uk
 .sk0.monnierfreres.eu
 .skadeservice.recover.dk
-.skbx.barhockerwelt.de
 .skbx.easygloves.co.uk
 .skbx.forwardeducation.co.uk
 .skbx.furnitureforyoultd.co.uk
@@ -21475,8 +21409,6 @@
 .skbx.mundodeltaburete.es
 .skbx.mychildsroom.co.uk
 .skbx.rondaleyscooters.co.uk
-.skbx.royalequestrian.co.uk
-.skbx.scotch-soda.eu
 .skbx.sgabellidabar.it
 .skbx.trailberg.ie
 .skbx.trilogystores.co.uk
@@ -21605,7 +21537,6 @@
 .smetrics.amway-qas.es
 .smetrics.amway-qas.fr
 .smetrics.amway-qas.it
-.smetrics.amway-qas.nl
 .smetrics.amway.ch
 .smetrics.amway.fi
 .smetrics.amway.pt
@@ -21678,6 +21609,7 @@
 .smetrics.bestdrive.fr
 .smetrics.bestdrive.hu
 .smetrics.bestdrive.sk
+.smetrics.bestinver.es
 .smetrics.betriebsratspraxis24.de
 .smetrics.bi-onkoakademie.de
 .smetrics.bicanadaequine.ca
@@ -21772,7 +21704,6 @@
 .smetrics.casinospiele.de
 .smetrics.cat-care.nl
 .smetrics.catdogexperts.be
-.smetrics.catxpert.dk
 .smetrics.catxpert.se
 .smetrics.ced-kompass.de
 .smetrics.charter.no
@@ -21819,6 +21750,7 @@
 .smetrics.crocs.se
 .smetrics.crocsespana.es
 .smetrics.crystalsummer.co.uk
+.smetrics.ctshirts.co.uk
 .smetrics.cua.com.au
 .smetrics.cuahealth.com.au
 .smetrics.cuentasclaras.es
@@ -21925,6 +21857,7 @@
 .smetrics.gc-gruppe.at
 .smetrics.gemcreditline.co.nz
 .smetrics.gemvisa.co.nz
+.smetrics.gemvisa.com.au
 .smetrics.getmehome.ca
 .smetrics.globecard.dk
 .smetrics.glucerna.ca
@@ -21960,6 +21893,7 @@
 .smetrics.immuno-oncologie.nl
 .smetrics.immunooncology.be
 .smetrics.imunologiabms.com.br
+.smetrics.independentcitymarket.ca
 .smetrics.indigenoushealthpathways.ca
 .smetrics.infomedics.it
 .smetrics.infomelanoma2020.es
@@ -22044,10 +21978,12 @@
 .smetrics.kone.sk
 .smetrics.kone.ua
 .smetrics.krebs.de
+.smetrics.landrover.com.au
 .smetrics.langthastliv.se
 .smetrics.langthesteliv.dk
 .smetrics.langthundliv.se
 .smetrics.latijereta.com.ar
+.smetrics.latitudefinancial.co.nz
 .smetrics.latitudepay.com.au
 .smetrics.leasy.se
 .smetrics.lebonrythme.lu
@@ -22207,7 +22143,6 @@
 .smetrics.poesis.de
 .smetrics.poker.de
 .smetrics.pordentrodaesclerodermia.com.br
-.smetrics.potterybarn.com.au
 .smetrics.potterybarnkids.com.au
 .smetrics.pradaxa.co.uk
 .smetrics.pradaxa.de
@@ -22296,52 +22231,6 @@
 .smetrics.scandichotels.de
 .smetrics.scandichotels.dk
 .smetrics.scarboroughtoyota.ca
-.smetrics.schindler-berufsbildung.ch
-.smetrics.schindler-cz.cz
-.smetrics.schindler-pk.ch
-.smetrics.schindler.ae
-.smetrics.schindler.at
-.smetrics.schindler.ba
-.smetrics.schindler.be
-.smetrics.schindler.ch
-.smetrics.schindler.cl
-.smetrics.schindler.co.il
-.smetrics.schindler.co.nz
-.smetrics.schindler.co.uk
-.smetrics.schindler.co.za
-.smetrics.schindler.com.br
-.smetrics.schindler.com.mm
-.smetrics.schindler.com.tr
-.smetrics.schindler.com.ve
-.smetrics.schindler.de
-.smetrics.schindler.dk
-.smetrics.schindler.ee
-.smetrics.schindler.eg
-.smetrics.schindler.es
-.smetrics.schindler.fi
-.smetrics.schindler.fr
-.smetrics.schindler.hr
-.smetrics.schindler.ie
-.smetrics.schindler.in
-.smetrics.schindler.it
-.smetrics.schindler.lt
-.smetrics.schindler.lu
-.smetrics.schindler.lv
-.smetrics.schindler.ma
-.smetrics.schindler.mt
-.smetrics.schindler.mx
-.smetrics.schindler.nl
-.smetrics.schindler.no
-.smetrics.schindler.pe
-.smetrics.schindler.pl
-.smetrics.schindler.pt
-.smetrics.schindler.ro
-.smetrics.schindler.rs
-.smetrics.schindler.sa
-.smetrics.schindler.se
-.smetrics.schindler.si
-.smetrics.schindler.sk
-.smetrics.schindler.uy
 .smetrics.schweinekrankheiten.de
 .smetrics.seat-auto.pl
 .smetrics.seat.be
@@ -22378,8 +22267,6 @@
 .smetrics.sky.es
 .smetrics.snapfish.ca
 .smetrics.snapfish.ch
-.smetrics.snapfish.fr
-.smetrics.snapfish.it
 .smetrics.snapfish.nl
 .smetrics.snapfish.no
 .smetrics.snapfish.pt
@@ -22426,6 +22313,7 @@
 .smetrics.tecget.de
 .smetrics.tecoloco.co.cr
 .smetrics.tecoloco.com.do
+.smetrics.tele.fi
 .smetrics.tendux.de
 .smetrics.terragy.de
 .smetrics.tfg-gruppe.de
@@ -22516,7 +22404,6 @@
 .smetrics.vonageforhome.ca
 .smetrics.vorespfa.dk
 .smetrics.vwfinance.ca
-.smetrics.vwfs.gr
 .smetrics.vwfs.se
 .smetrics.weloveholl.fr
 .smetrics.westelm.com.au
@@ -22763,7 +22650,6 @@
 .srv.autologiq.ca
 .srv.barakah.ca
 .srv.barakah.org.uk
-.srv.brentwoodpharmacy.ca
 .srv.cavalons.fr
 .srv.cienciasdelcomportamiento.es
 .srv.countrytowerssuites.mx
@@ -23011,6 +22897,7 @@
 .ss.bundgaardshoes.de
 .ss.bundgaardshoes.fr
 .ss.businesskolding.dk
+.ss.butshop.pl
 .ss.buyspares.at
 .ss.buyspares.de
 .ss.buyspares.it
@@ -23307,7 +23194,6 @@
 .ss.gezondheidspot.nl
 .ss.ggen.sa
 .ss.giantstorage.co.uk
-.ss.gioielleriaperdichizzi.it
 .ss.gippslandmonitor.com.au
 .ss.giuratrad.it
 .ss.gladkropp.se
@@ -23394,7 +23280,6 @@
 .ss.hotelmetropolitan.it
 .ss.hotelmokambo.it
 .ss.houkjaerbegravelse.dk
-.ss.hurleys.co.uk
 .ss.huscompagniet.dk
 .ss.husforbi.dk
 .ss.husonline.dk
@@ -23618,7 +23503,6 @@
 .ss.mjm.co.uk
 .ss.mk-pixels.com.au
 .ss.mobelkillarna.se
-.ss.mobilitybrasil.com.br
 .ss.modasamurai.cl
 .ss.modenafoodboutique.it
 .ss.modove.pl
@@ -23652,7 +23536,6 @@
 .ss.mynxtcar.be
 .ss.mysticgardenfestival.nl
 .ss.nadeci.pl
-.ss.nadzwyczajnie.pl
 .ss.naimaland.rs
 .ss.nash.eu
 .ss.naturbutikken.dk
@@ -23766,7 +23649,6 @@
 .ss.pisuchytre.cz
 .ss.plantasolartitan.cl
 .ss.play-hard.dk
-.ss.plazahoteis.com.br
 .ss.plottersachen.de
 .ss.plukthee.be
 .ss.podwloskimniebem.pl
@@ -23955,7 +23837,6 @@
 .ss.soulawakeningacademy.co.uk
 .ss.spanishsworntranslators.co.uk
 .ss.sparkcandles.ca
-.ss.sparoysothers.cl
 .ss.spisfrokost.dk
 .ss.sporthilfe.ch
 .ss.ssfonline.co.uk
@@ -23990,13 +23871,8 @@
 .ss.systemedstrom.ie
 .ss.szektrend.hu
 .ss.tacklebait.at
-.ss.tacklebait.cz
-.ss.tacklebait.de
-.ss.tacklebait.fr
 .ss.tacklebait.hr
 .ss.tacklebait.it
-.ss.tacklebait.nl
-.ss.tacklebait.ro
 .ss.tacklebait.si
 .ss.tacklebait.sk
 .ss.tailorshopnearme.ae
@@ -24126,7 +24002,6 @@
 .ss.visittaipalsaari.fi
 .ss.vistaoliva.com.br
 .ss.vivsupport.nl
-.ss.vloerkledenwinkel.nl
 .ss.voecommerce.com.br
 .ss.vonalkewitz.de
 .ss.voxfi.com.br
@@ -24465,7 +24340,6 @@
 .ssl.o.univadis.co.uk
 .sslanalytics.sixt.be
 .ssls.zarocafe.com.br
-.sslstats.postescanada.ca
 .ssm.ledito.cz
 .ssmt.registrareunmarchio.it
 .ssp.betou.bet.br
@@ -24473,7 +24347,6 @@
 .ssr.adfaa.sa
 .ssr.cloudgolf.se
 .ssr.dolmer.sa
-.ssr.isuonidelledolomiti.it
 .ssr.winningstar.sa
 .ssrv.sosrelazioni.it
 .sss.aircoverwarmingdokter.nl
@@ -24485,13 +24358,13 @@
 .sss.oderland.dk
 .sss.oderland.no
 .sss.testimate.fi
+.ssst.opticalexpress.co.uk
 .ssstape.parolemigranti.it
 .ssstpea.berufungsschule.ch
 .ssswd.photosetup.ro
 .sst-data.greenvalleyhealthproducts.nl
 .sst-nordic.greenpeace.fi
 .sst-nordic.greenpeace.no
-.sst-shop.culligan.it
 .sst.1-2-drive.de
 .sst.1000hands.de
 .sst.100powerpilates.co.uk
@@ -24510,6 +24383,7 @@
 .sst.3dental.ie
 .sst.4jahreszeitengartenmobel.de
 .sst.4seizoenentuinkussens.nl
+.sst.4seizoenentuinmeubelen.nl
 .sst.4shine.nl
 .sst.6bocas.com.br
 .sst.711.be
@@ -24537,6 +24411,7 @@
 .sst.actyve.de
 .sst.adagioatelier.com.ec
 .sst.adamantiakotsampasi.gr
+.sst.adbook.verseo.pl
 .sst.adcollective.de
 .sst.addiko-fbih.ba
 .sst.addiko-rs.ba
@@ -24692,7 +24567,6 @@
 .sst.ballersclubhouse.com.au
 .sst.baloghalex.hu
 .sst.balzy.nl
-.sst.bandbet.bet.br
 .sst.bandjes.nl
 .sst.bang-vejborg.dk
 .sst.bapco-show.co.uk
@@ -24725,6 +24599,7 @@
 .sst.belle-design.co.il
 .sst.belvaro.de
 .sst.bendyrestaurant.cz
+.sst.bergische-wohnmobile.de
 .sst.bermarservizi.it
 .sst.berserker27.de
 .sst.bestag.ch
@@ -24810,7 +24685,6 @@
 .sst.boulebar.co.uk
 .sst.boulebar.dk
 .sst.boulebar.se
-.sst.bouman-dakdekkers.nl
 .sst.bovino.be
 .sst.bovino.de
 .sst.bovino.nl
@@ -25187,6 +25061,7 @@
 .sst.equs.ca
 .sst.erbozin.de
 .sst.ergonix.lt
+.sst.ergonix.pl
 .sst.eroscode.de
 .sst.erzelemsuli.hu
 .sst.esbjergmuseum.dk
@@ -25251,7 +25126,6 @@
 .sst.farmaka.sk
 .sst.farmapontocom.com.br
 .sst.farmyardfortune.co.uk
-.sst.fashionskincare.com.bd
 .sst.fasolazonwering.nl
 .sst.fast-forward-fashion.de
 .sst.fastighetsenergi.se
@@ -25368,7 +25242,6 @@
 .sst.genters.com.bd
 .sst.geoffanderson.dk
 .sst.gereedschappro.nl
-.sst.geruestbauprager.de
 .sst.gestoraia.com.br
 .sst.gethooked.dk
 .sst.getoutkayak.se
@@ -25390,6 +25263,7 @@
 .sst.goedkopedisposable.be
 .sst.goedkopedisposable.de
 .sst.goelles.at
+.sst.goflint.fr
 .sst.goldbankcomps.co.uk
 .sst.goldgas.at
 .sst.golfersparadise.com.au
@@ -25421,6 +25295,7 @@
 .sst.guerzenich-orchester.de
 .sst.guideschool.dk
 .sst.guideschool.se
+.sst.guitargeargiveaway.co.uk
 .sst.gutsycaptain.es
 .sst.gwennann.nl
 .sst.gymglamour.bg
@@ -25631,7 +25506,6 @@
 .sst.kaderspecialist.be
 .sst.kaicho.in
 .sst.kaniedenta.de
-.sst.karakikes.com.gr
 .sst.kardena.de
 .sst.kare.ch
 .sst.kariba.it
@@ -25683,11 +25557,9 @@
 .sst.korpisahko.fi
 .sst.kostholdsendring.no
 .sst.kouveld.nl
-.sst.kpfishing.fi
 .sst.kraeft-systemtechnik.de
 .sst.kreditnu.dk
 .sst.kremio.sk
-.sst.krestoffer.dk
 .sst.ks-fussbodenheizung.de
 .sst.kudohundefutter.at
 .sst.kugookukirin.ee
@@ -25710,10 +25582,10 @@
 .sst.kystlandet.dk
 .sst.l37.eu
 .sst.la-mia.nl
-.sst.laava.hu
 .sst.labo.luminol.eu
 .sst.laboratorul-de-sanatate.ro
 .sst.labrasiliana.it
+.sst.lackstore.de
 .sst.lagertilleje.dk
 .sst.lakritsroten.se
 .sst.lamp-shop.ie
@@ -25722,6 +25594,7 @@
 .sst.lamparasonline.es
 .sst.lampe-shop.at
 .sst.lampe-shop.be
+.sst.lampe-shop.ch
 .sst.lampen-shop.be
 .sst.lampesonline.fr
 .sst.lamporshop.se
@@ -25836,7 +25709,6 @@
 .sst.lumixia.fr
 .sst.lummibrazil.com.br
 .sst.lux-case.at
-.sst.lux-case.be
 .sst.lux-case.ch
 .sst.lux-case.es
 .sst.lux-case.fr
@@ -25853,6 +25725,7 @@
 .sst.maandlastenmanager.nl
 .sst.macfor.com.br
 .sst.macopine.de
+.sst.madeinasia.be
 .sst.madogkaffe.dk
 .sst.magasintktx.fr
 .sst.magbossauto.pl
@@ -25891,7 +25764,6 @@
 .sst.massucar.com.br
 .sst.mastflow.de
 .sst.matapeta.hr
-.sst.mataveranda.de
 .sst.matezz.hu
 .sst.mathe-fuer-antimathematiker.de
 .sst.matheussanfer.com.br
@@ -25977,14 +25849,12 @@
 .sst.mobelgruppen.dk
 .sst.mobilebadewanne.de
 .sst.mobilparkering.dk
-.sst.mobistoxx.be
 .sst.mobistoxx.nl
 .sst.moc-ordercenter.de
 .sst.modernaussies.com.au
 .sst.modernjewellery.com.bd
 .sst.modesbode.lv
 .sst.modestmaternity.co.uk
-.sst.modzeit.de
 .sst.mokapo.ro
 .sst.momentforlag.no
 .sst.momentswellness.com.au
@@ -26038,7 +25908,6 @@
 .sst.my-spirulina.de
 .sst.mybears.bg
 .sst.mycanadalegacy.ca
-.sst.mycarcleaning.co.uk
 .sst.mycard.com.au
 .sst.myhebamme24.de
 .sst.myoem.de
@@ -26118,10 +25987,8 @@
 .sst.nordbyggvast.se
 .sst.nordicabarbearia.com.br
 .sst.nordicbadrum.se
-.sst.nordiccretro.dk
 .sst.nordicinsights.se
 .sst.nordicprostore.se
-.sst.nordicretro.no
 .sst.nordicretro.se
 .sst.norgesbooking.no
 .sst.norio.lt
@@ -26135,7 +26002,6 @@
 .sst.nostium.nl
 .sst.notbranded.be
 .sst.notbranded.es
-.sst.notbranded.fr
 .sst.notbranded.it
 .sst.notbranded.uk
 .sst.nourish.ma
@@ -26179,7 +26045,7 @@
 .sst.onderderadarfestival.nl
 .sst.onedirect.be
 .sst.onedirect.co.uk
-.sst.onedirect.es
+.sst.onedirect.it
 .sst.onedirect.nl
 .sst.onedirect.pt
 .sst.onlineaanmeldingen.nl
@@ -26232,7 +26098,6 @@
 .sst.pack.am
 .sst.padelivarustus.ee
 .sst.padraoviral.com.br
-.sst.painreliefaustralia.com.au
 .sst.palmai.es
 .sst.palomabarandpantry.com.au
 .sst.palomat.dk
@@ -26300,6 +26165,7 @@
 .sst.pikazo.no
 .sst.pilescare.co.uk
 .sst.pimxl.nl
+.sst.pipm.eu
 .sst.pissup.de
 .sst.pissup.dk
 .sst.pissup.es
@@ -26552,7 +26418,6 @@
 .sst.shaftjeans.it
 .sst.shapeupweekend.no
 .sst.sheffieldsmiles.co.uk
-.sst.shemai.exomart.com.bd
 .sst.shinepropertyservices.ca
 .sst.shinypro.de
 .sst.shop.lagur.dk
@@ -26600,6 +26465,7 @@
 .sst.smile-4-life.de
 .sst.smilebeautifuls.de
 .sst.smilemanchester.co.uk
+.sst.smilewhite.co.uk
 .sst.snagging.primeinspections.ae
 .sst.snaprentals.co.nz
 .sst.social-dna.de
@@ -26836,7 +26702,6 @@
 .sst.tuki.ch
 .sst.tutankhamunexperience.fi
 .sst.tuxerhof.at
-.sst.tvhut.com.bd
 .sst.tvlicenceonline.co.uk
 .sst.tvrdak.sk
 .sst.tweeto.de
@@ -26899,6 +26764,7 @@
 .sst.verkeersschoolrs.nl
 .sst.verloskundigenbolwerk.nl
 .sst.versato.be
+.sst.verseo.pl
 .sst.verutum.fi
 .sst.vesiurheilu.fi
 .sst.vestidosdacecilia.com.br
@@ -26960,6 +26826,7 @@
 .sst.vwabfestival.nl
 .sst.vwcentral.com.au
 .sst.vyn.se
+.sst.vysetrenia.agel.sk
 .sst.waddengenot.nl
 .sst.waddengenotaanzee.nl
 .sst.wadlopen-pieterburen.nl
@@ -26989,7 +26856,6 @@
 .sst.welcometothe90s.nl
 .sst.welleasy.co.uk
 .sst.wellmore.dk
-.sst.wellworking.co.uk
 .sst.welovethe90s.nl
 .sst.wemood.com.br
 .sst.wenko.nl
@@ -27057,7 +26923,6 @@
 .sst.wydawnictwoyeti.eu
 .sst.xdance.it
 .sst.xlabor.it
-.sst.xn--bambustj-c5a.dk
 .sst.xtrons.co.uk
 .sst.xtrons.com.au
 .sst.xtrons.es
@@ -27106,14 +26971,12 @@
 .sst2.intothewoods.nl
 .sst2.topbrief.nl
 .sstagging.masculina.nl
-.sstat.3pagen.at
 .sstat.abix.fr
 .sstats.airfarewatchdog.co.uk
 .sstats.arbetarskydd.se
 .sstats.asadventure.co.uk
 .sstats.asadventure.lu
 .sstats.asadventure.nl
-.sstats.bodyform.co.uk
 .sstats.datamanie.cz
 .sstats.fishersci.dk
 .sstats.fishersci.lt
@@ -27212,7 +27075,6 @@
 .ssy7.destinia.com.ua
 .st.aformuladaloja.com.br
 .st.amaefestival.com.br
-.st.argoshome.bg
 .st.astrup-udlejning.dk
 .st.aulas.tatianedib.com.br
 .st.australianinvestmenteducation.com.au
@@ -27264,6 +27126,7 @@
 .st.jurereblue.com.br
 .st.klassenfahrten-kluehspies.de
 .st.kommatec-red.de
+.st.lendingexpert.co.uk
 .st.limes.cz
 .st.logschool.com.br
 .st.lyannalacos.com.br
@@ -27295,7 +27158,6 @@
 .st.srpbiblioteca.com.br
 .st.styleview.com.bd
 .st.summitalphaville.com.br
-.st.sunpoint.de
 .st.superchargemysuper.com.au
 .st.takataka.gr
 .st.wagen-eins.de
@@ -27451,7 +27313,6 @@
 .stape.anacarolinatedoldi.com.br
 .stape.anacorretorapraiagrandesp.com.br
 .stape.anafreitasacademy.com.br
-.stape.anapaulaantunesribas.com.br
 .stape.anapizzol.com.br
 .stape.anconseg.com.br
 .stape.andreabadin.com.br
@@ -27481,7 +27342,6 @@
 .stape.ararunaclinic.com.br
 .stape.archemy.com.br
 .stape.arconstreformas.com.br
-.stape.armangni.com.br
 .stape.armazemag.com.br
 .stape.armonni.com.br
 .stape.arobesconsultoria.com.br
@@ -27512,7 +27372,6 @@
 .stape.aucon.com.br
 .stape.audiovisual360.com.br
 .stape.aulasparaprofessores.com.br
-.stape.automecanicaipanema.com.br
 .stape.autopecaslojao.com.br
 .stape.autoretroclassicos.com.br
 .stape.auxiliomaternidade.app.br
@@ -27749,7 +27608,6 @@
 .stape.contabimind.com.br
 .stape.contadorceo.com.br
 .stape.conteudo.webi.com.br
-.stape.controleodonto.com.br
 .stape.convertt.com.br
 .stape.copasproducoes.com.br
 .stape.coqueteleiras.com.br
@@ -27884,7 +27742,6 @@
 .stape.drayandely.med.br
 .stape.drcaiomarcio.com.br
 .stape.drcaiosena.com.br
-.stape.drcaioteodoro.com.br
 .stape.drdanielandrade.com.br
 .stape.drdiana.ro
 .stape.drgabrielalmeida.com.br
@@ -27939,7 +27796,6 @@
 .stape.eleve.evellindesign.com.br
 .stape.elianemaekawa.com.br
 .stape.eliascoutinhosax.com.br
-.stape.elineupalhano.com.br
 .stape.elitebeluti.com.br
 .stape.eliteboard.com.br
 .stape.elitefederal.com.br
@@ -28027,7 +27883,6 @@
 .stape.exfood.com.br
 .stape.expertdodelivery.com.br
 .stape.extratosocial.com.br
-.stape.eyeco.com.br
 .stape.ezconnector.pt
 .stape.fabiodantascursos.com.br
 .stape.fabiogiusti.com.br
@@ -28141,7 +27996,6 @@
 .stape.gftcorretora.com.br
 .stape.ghsuplementos.com.br
 .stape.giobert.com.br
-.stape.gladejul.no
 .stape.glauciaambrozio.com.br
 .stape.glicopure.com.br
 .stape.glowupcristao.com.br
@@ -28242,7 +28096,6 @@
 .stape.ileaseifatokun.app.br
 .stape.ileben.cl
 .stape.ilustrepedagogica.com.br
-.stape.imeditation.com.br
 .stape.imobiliariarosilvomartins.com.br
 .stape.imojoy.pt
 .stape.impactoperfect.com.br
@@ -28259,7 +28112,6 @@
 .stape.inglescomrodrigo.com.br
 .stape.inglesfluenteonline.com.br
 .stape.inhousemarket.com.br
-.stape.inledbrasil.com.br
 .stape.innovationinstitute.se
 .stape.inof.com.br
 .stape.inovaba.com.br
@@ -28355,7 +28207,6 @@
 .stape.lauriesporte.com.br
 .stape.lauth.com.br
 .stape.lauxbrinquedos.com.br
-.stape.lavaiforro.com.br
 .stape.lavdim-alimi.ch
 .stape.lavelleformulas.com.br
 .stape.laviefashionstore.com.br
@@ -28523,7 +28374,6 @@
 .stape.marthalang.com.br
 .stape.maryfalcaovascular.com.br
 .stape.masque.com.br
-.stape.massotatianaaguiar.com.br
 .stape.mastechtecnologia.com.br
 .stape.masteramandaferreira.com.br
 .stape.matheuspavan.com.br
@@ -28794,7 +28644,6 @@
 .stape.portobelosantacatarina.com.br
 .stape.portofazendahotel.com.br
 .stape.portorealmudancas.com.br
-.stape.portorequinte.com.br
 .stape.portrasdadieta.com.br
 .stape.posgraduacaoefagro.com.br
 .stape.posgraduacaounifat.com.br
@@ -28834,7 +28683,6 @@
 .stape.protocoloemagreser.com.br
 .stape.protocolonutra.com.br
 .stape.prydligt.se
-.stape.psicologiaemdoses.com.br
 .stape.psicologoariceliosantos.com.br
 .stape.psicologofelipe.com.br
 .stape.psicologorobsonmercurio.com.br
@@ -29445,6 +29293,7 @@
 .stats.datamanie.cz
 .stats.deloittelegal.ro
 .stats.denatlahi.se
+.stats.deutschlandsim.de
 .stats.directshares.com.au
 .stats.discotel.de
 .stats.drbonisson.com.br
@@ -29516,7 +29365,6 @@
 .stats.marienhoehe-norderney.de
 .stats.mathematikos.sk
 .stats.matteocroce.it
-.stats.mijntool.nl
 .stats.milchbar-norderney.de
 .stats.mmn.ca
 .stats.modernaforsakringar.se
@@ -29530,7 +29378,6 @@
 .stats.otbivnoe.ru
 .stats.paytix.lu
 .stats.phonex.de
-.stats.postescanada.ca
 .stats.provident.cz
 .stats.provident.hu
 .stats.rad.ca
@@ -29555,10 +29402,8 @@
 .stats.simzdarma.cz
 .stats.smilefreshau.com.au
 .stats.snowman.carlomega.it
-.stats.southernphone.com.au
 .stats.spark.nz
 .stats.steirerjobs.at
-.stats.studiodeerenberg.nl
 .stats.superfoodies.nl
 .stats.svk.su
 .stats.swedishtrade.se
@@ -29706,12 +29551,12 @@
 .stp.glycowohl.de
 .stp.guardioesdolegado.com.br
 .stp.heatexengenharia.com.br
-.stp.hwn.ac.at
 .stp.intermed.de
 .stp.lec.com.br
 .stp.loja.makelife.com.br
 .stp.m3selectsc.com.br
 .stp.mbridge.pl
+.stp.mediaathome.de
 .stp.nowayco.com.br
 .stp.nutribarbarasantana.com.br
 .stp.nutripalomaquintao.com.br
@@ -29736,6 +29581,7 @@
 .stp3.steuererklaerung-polizei.de
 .stpanalytics.novafam.hu
 .stpcld.campinashipnose.com.br
+.stpcld.carolsantannavet.com.br
 .stpcld.giselemaraschin.com.br
 .stpcld.monicapsantos.com.br
 .stpcld.pitaiadigital.com.br
@@ -29854,7 +29700,6 @@
 .sub.showerlabs.nl
 .sub.snoomi.de
 .sub.snushub.dk
-.sub.takeoffcph.dk
 .sub.taxisautolux.be
 .sub.thenap.fi
 .sub.thenap.nl
@@ -30011,7 +29856,6 @@
 .swa.millesima.pt
 .swebanalytics.krakdeals.dk
 .swebanalytics.proff.se
-.swkism.moon-trade.ru
 .swm.nozemoil.nl
 .swm.supremacy.nl
 .swmkru.zlutahala.cz
@@ -30144,7 +29988,6 @@
 .t.distart.de
 .t.doorsonlineuk.co.uk
 .t.dupesandco.com.au
-.t.elitentitled.com.au
 .t.enviesdeville.fr
 .t.epirusvisioncenter.gr
 .t.erbstimme.de
@@ -30158,7 +30001,6 @@
 .t.freddystore.co.uk
 .t.futuregolf.com.au
 .t.gardslunden.se
-.t.getaway.nl
 .t.getmagna.co.nz
 .t.gflgardens.ca
 .t.giro.ch
@@ -30172,7 +30014,6 @@
 .t.homeinvest.pl
 .t.iemo.eu
 .t.imobillenegocios.com.br
-.t.inklabs.de
 .t.itgigant.nl
 .t.iwearhyspecs.ca
 .t.jeansvoorminder.nl
@@ -30210,7 +30051,6 @@
 .t.meama.de
 .t.meama.ge
 .t.mentify.de
-.t.message.dk
 .t.mhwigs.com.au
 .t.michaltoczyski.pl
 .t.miss-q.se
@@ -30381,7 +30221,6 @@
 .tags.bcas.lk
 .tags.brunoultra.com.br
 .tags.bupa.co.nz
-.tags.calvinklein.at
 .tags.calvinklein.bg
 .tags.calvinklein.ch
 .tags.calvinklein.cz
@@ -30405,7 +30244,6 @@
 .tags.hickies.eu
 .tags.igeo.com.bo
 .tags.immomiet.de
-.tags.johnnybigg.com.au
 .tags.madamstoltz.dk
 .tags.magma3.com.br
 .tags.multigroove.nl
@@ -30475,7 +30313,6 @@
 .target.ultramarfleet.ca
 .target.volkswagenfinancialservices.nl
 .target.vr-bankenportal.de
-.target.vwfs.gr
 .tato.vitaminese.com.br
 .tatu.advatx.com.br
 .tatu.arrombatattoo.com.br
@@ -30625,6 +30462,7 @@
 .testetrackeamento.assessoriarcs.com.br
 .text.benefitsatwork.ch
 .text.benefitsatwork.com.tr
+.text.benefitsatwork.es
 .text.benefitsatwork.pl
 .text.benefitsatwork.pt
 .tfgkph.eshe.es
@@ -30750,8 +30588,6 @@
 .tk.hypnia.fr
 .tk.hypnia.nl
 .tk.modco.in
-.tk.petit-bateau.be
-.tk.petit-bateau.es
 .tk.teleshopping.fr
 .tk.torkku.fi
 .tkb.taximarc-knokke.be
@@ -31047,7 +30883,6 @@
 .tr.gestion.loisirs-finance.fr
 .tr.gestion.norrsken.fr
 .tr.gestion.volvocarfinance.fr
-.tr.goatclub.com.au
 .tr.groupama-gne.fr
 .tr.hennings-yachtvertrieb.de
 .tr.heylittlegreen.de
@@ -31331,7 +31166,6 @@
 .track.ariellazari.com.br
 .track.atlasvalorum.com.br
 .track.avidata.de
-.track.avidlabs.ca
 .track.barberskabet.dk
 .track.bbmoto.ro
 .track.beautyboobie.com.br
@@ -31347,6 +31181,7 @@
 .track.canalsaudenatural.com.br
 .track.cellgenix.com.br
 .track.changersacademy.com.br
+.track.city-sightseeing.it
 .track.clarapelagio.com.br
 .track.claura.in
 .track.clubuldeenglezaonline.ro
@@ -31479,6 +31314,7 @@
 .track.mattoscalcados.com.br
 .track.mayama.com.bd
 .track.medica-japan.pl
+.track.meiko.ch
 .track.mitpegasus.com.br
 .track.mittivo.it
 .track.mosaika.it
@@ -31637,6 +31473,7 @@
 .tracking.brice.fr
 .tracking.bulava.in
 .tracking.caffecorretto.ro
+.tracking.capitalbank.jo
 .tracking.carptarget.pl
 .tracking.chadwicknutrition.com.au
 .tracking.checks.co.uk
@@ -31679,7 +31516,6 @@
 .tracking.financialfairness.org.uk
 .tracking.florianresidence.sk
 .tracking.formaxx.de
-.tracking.frantoiomuraglia.it
 .tracking.geoagentur.de
 .tracking.gesundheit-plus-magazin.at
 .tracking.gevelweb.nl
@@ -31849,7 +31685,6 @@
 .tracking.vessi.se
 .tracking.viezeanita.nl
 .tracking.virginmediao2business.co.uk
-.tracking.visionveda.in
 .tracking.vitori.de
 .tracking.vivay.be
 .tracking.walserart.at
@@ -31923,6 +31758,7 @@
 .training.hager.co.uk
 .training.indigobusiness.co.uk
 .traker.karenrosebusiness.com.br
+.traker.leonardomariani.com.br
 .transport.lp.denkocapital.com.br
 .traqueamento.mirnaborges.com.br
 .traqueamento.profissaoconstruir.com.br
@@ -32160,11 +31996,9 @@
 .ts.tennis-zone.bg
 .ts.tennis-zone.com.de
 .ts.tennis-zone.ee
-.ts.tennis-zone.fr
 .ts.tennis-zone.gr
 .ts.tennis-zone.hr
 .ts.tennis-zone.hu
-.ts.tennis-zone.it
 .ts.tennis-zone.lt
 .ts.tennis-zone.ro
 .ts.tennis-zone.sk
@@ -32174,7 +32008,6 @@
 .tskmxx.perfectlens.ca
 .tsm.inkoopedelmetaal.nl
 .tsm.silvermistjewelry.in
-.tsmwk.baiia.com.au
 .tspdn.ikv-bochum.de
 .tsrhoc.martiderm.pt
 .tss.agence-intuition.fr
@@ -32224,8 +32057,8 @@
 .ttt.poliklinika-roth.hr
 .ttt.qualedentista.it
 .tttd.parfumdreams.fi
+.tttd.parfumdreams.ie
 .tttd.parfumdreams.pt
-.tttd.parfumdreams.se
 .tucango.provelcar.cl
 .tudazy.importpris.no
 .tufcum.margaretha.se
@@ -32287,7 +32120,6 @@
 .twujydoj.werkenbijwesseling.nl
 .tx.dualfuel.uk
 .txbtpc.trainning.com.br
-.txv0.destinia.hu
 .txyqik.jjshouse.fr
 .tyjspv.bakalavr-magistr.ru
 .tykqtr.clubemarisol.com.br
@@ -32312,7 +32144,6 @@
 .uanxss.klingel.cz
 .uasmdd.icaniwill.no
 .uaxrt.meinfachwissen.de
-.ubcaih.xlmoto.dk
 .ubdnqn.ivet.hr
 .ublfkm.trendhim.no
 .ubsumw.ifp.es
@@ -32383,7 +32214,6 @@
 .ufzvgx.stylepit.se
 .ugvbua.optykaworld.pl
 .ugws.dermachershop.de
-.ugwsvh.eurorelogios.com.br
 .uhd5nn09mgml.fort-shop.kiev.ua
 .uhhmdy.jaloezieen-fabriek.nl
 .uhn9.up-france.fr
@@ -32469,7 +32299,6 @@
 .utiq.merklespaintech.es
 .utiq.mittelbayerische-stellen.de
 .utiq.motorimagazine.it
-.utiq.newshub.co.uk
 .utiq.nicotua.de
 .utiq.nrj-play.fr
 .utiq.radio.dk
@@ -32486,6 +32315,7 @@
 .utmjwd.mamasandpapas.com.kw
 .utr.utravel.it
 .uue2.destinia.ir
+.uufsanys.fit1.hu
 .uuhejd.snipes.es
 .uuopi.rubbertree.com.au
 .uuwaei.kulta-center.fi
@@ -32499,7 +32329,6 @@
 .uxgfrmvk.sosudanmark.dk
 .uxosgcxi.uk-water-filters.co.uk
 .uxvlzn.pommpoire.fr
-.uyhxjy.jdsports.se
 .uymmut.noiciposhop.hu
 .uzbmgeea.sambalproeverij.nl
 .uzfyhv.bestsecret.co.uk
@@ -32512,6 +32341,7 @@
 .v4.tesouradeouro.com.br
 .v4.vivayoha.com.br
 .v4gtm.lucascalado.com.br
+.vafsxc.radioparts.com.au
 .val.valkenstol.de
 .variedades.pop25.com.br
 .vau.stagland.hu
@@ -32623,6 +32453,7 @@
 .vofufghi.parforte.ro
 .volkswagen.euroshop.com.pe
 .volume.vytalise.co.uk
+.volume.vytalise.eu
 .voo.corvomarketing.com.br
 .voorkeuren.update.movir.nl
 .voqmux.glamira.com.tr
@@ -32856,7 +32687,6 @@
 .webcon.tomphillipzenker.de
 .webcontr-erbe.mein-erbe-tut-gutes.de
 .webcontr-magazin.mein-erbe-tut-gutes.de
-.webcontr.1a-neuware.de
 .webcontr.a-d-design.de
 .webcontr.algamar.de
 .webcontr.aulairenicus.de
@@ -32885,6 +32715,7 @@
 .webcontr.lhbl.de
 .webcontr.lindy.de
 .webcontr.luftwassertechnik.de
+.webcontr.luxentu.de
 .webcontr.maas.de
 .webcontr.mea-living.de
 .webcontr.momenture.de
@@ -32973,7 +32804,6 @@
 .wfs.euromatic-bvba.be
 .wfwrbo.fascar.com.br
 .wgrcoj.aizel.ru
-.wgtsvv.store-direct.fr
 .whahmy.timberland.es
 .whatsinforme.theaclub.de
 .whdccehc.pivari-grada-zagreba.hr
@@ -32999,7 +32829,6 @@
 .wjcfl.memobottle.com.au
 .wjmyfp.billetdavion.be
 .wjrhvx.mister-auto.no
-.wkd.red-mag.ro
 .wldot.aurevia-manufaktur.de
 .wledfpzv.www.intopit.dk
 .wlmwkz.adrop.sk
@@ -33020,7 +32849,6 @@
 .woof.psi-lekarna.cz
 .wopuqq.auntbetty.com.au
 .worek.littleloft.ch
-.work.officegear.co.za
 .work.rubberco.co.uk
 .workplace.ricoh.ie
 .workplace.ricoh.it
@@ -33032,7 +32860,6 @@
 .wqgorl.viaggigiovani.it
 .wqs4.destinia.pt
 .wqvsdy.mobilier1.ro
-.wqwkta.casadopapel.com.br
 .wrehdp.stacyadams.ca
 .wrkbha.lyst.de
 .wrqymc.myjoliecandle.es
@@ -33087,7 +32914,6 @@
 .www.manawa-mai.ac.nz
 .www.mastertag.fr
 .www.my-baby.co.il
-.www.net.spanien.de
 .www.newsplusultra.es
 .www.np6.eu
 .www.on24-webinars.co.uk
@@ -33126,7 +32952,6 @@
 .www2.maschinen-seife.de
 .www2.ongle24.be
 .www2.oni.co.uk
-.www2.proglow.it
 .www2.proglow.nl
 .www2.proglow.pl
 .www2.shareswiss.de
@@ -33178,6 +33003,7 @@
 .xhswbl.golvvarmebutiken.se
 .xiemvu.mecalux.es
 .xifda.yourprivatechef.com.au
+.xinfmi.helmonline.de
 .xiqznd.termecomano.it
 .xjaungyx.bysofiesoenderby.dk
 .xjbxpx.supermenu.com.pl
@@ -33196,7 +33022,6 @@
 .xmskvgwt.salaam.com.au
 .xmwiyb.maje.ru
 .xmwkjf.joya.ca
-.xmyvhu.soxo.pl
 .xnpwt.bibado.co.uk
 .xnywwo.pointfranchise.co.uk
 .xnzqmn.elecity.ru
@@ -33268,6 +33093,7 @@
 .xyz.najkolobezky.sk
 .xyz.nobio.at
 .xyz.nobio.cz
+.xyz.nobio.eu
 .xyz.nobio.hu
 .xyz.protechshop.pl
 .xyz.smartplantivy.co.uk
@@ -33286,6 +33112,7 @@
 .ybv.wm-meyer-anhaenger.de
 .ybysje.xxl-deals.de
 .yc2n4u7s.monsterbilligt.se
+.yciorh.chaty-chalupy-dds.cz
 .ycjxzf.footway.no
 .ycwc.rotimshop.be
 .ycwc.rotimshop.de
@@ -33294,6 +33121,7 @@
 .ydvcks.cornelia.ch
 .yeoitzya.sleeproyal.com.sa
 .yepcag.mrmarvis.fr
+.yeumii.neoness.fr
 .yfopaf.imwalking.de
 .yfvnzeoa.bloomtine.co.uk
 .ygecho.wenz.de
@@ -33406,7 +33234,6 @@
 .zgmqygmv.nordkveld.no
 .zgtcp.hotelcollectionofficial.uk
 .zhrcu.trywellbe.ba
-.zhwdqs.currentbody.de
 .zhzxqa.madeleine-mode.ch
 .ziapdq.mifcom.ch
 .zibmif.mes-bijoux.fr
@@ -33435,6 +33262,7 @@
 .zlvdcc.mypulsera.de
 .zlwnnmyw.kaiporten.de
 .zmyopn.babadotop.com.br
+.zngaaixe.fit1.hu
 .znomn.ehplabs.com.au
 .znq.elitebbq.se
 .znq.webflower.se
