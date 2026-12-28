@@ -287,6 +287,7 @@ alvenda.com
 alzexa.com
 amadesa.com
 amavalet.com
+amavik.site
 amazingcounters.com
 amazinglea.com
 amazy.ru
@@ -537,6 +538,7 @@ beandelight.com
 beanstalkdata.com
 beanstock.com
 beastbook.net
+beasthabits.com
 beautifulrope.com
 beautylulu.com
 becomemummy.com
@@ -592,6 +594,7 @@ bhs4.com
 bianopixel.com
 bid.run
 bidderstack.com
+bidfall.com
 bidmachine.io
 bidpapers.com
 bidr.io
@@ -877,6 +880,8 @@ captivatingillusion.com
 captivatingpanorama.com
 captivatingperformance.com
 carbongarden.net
+cardcoyote.com
+cardmanor.com
 cardmethod.com
 cardproducer.com
 carefuldolls.com
@@ -1055,6 +1060,7 @@ cloudguppy.com
 cloudhustles.com
 cloudjumbo.com
 cloudninefresh.com
+cloudroute.net
 cloudx.io
 clovehall.com
 cloverkeys.com
@@ -1657,6 +1663,7 @@ doubtdrawer.com
 dp1fzft1fdb84.cloudfront.net
 dpbolvw.net
 dq95d35.com
+draftsbox.com
 dragcal.com
 dragonbats.com
 dragonlace.net
@@ -2042,6 +2049,7 @@ find-ip-address.org
 findcalculator.com
 finderlocator.com
 findpenny.com
+findyourdailyjoy.com
 findyourdelight.com
 firecatfilms.com
 fireworkanalytics.com
@@ -2288,6 +2296,7 @@ geocompteur.com
 geocontatore.com
 geoedge.be
 geoplugin.net
+georiot.com
 get4click.ru
 getads.ru
 getbackstory.com
@@ -2310,7 +2319,6 @@ getui.net
 getwagtail.com
 gez.io
 gezaehlt.de
-gezinti.com
 gft2.de
 ghostgenie.com
 ghostscholars.com
@@ -2722,6 +2730,7 @@ indicative.com
 indicia.com
 indieskills.com
 individuad.net
+indoorluxury.com
 indscout.com
 ineedhits.com
 inetstats.org
@@ -3227,6 +3236,7 @@ mangamad.com
 manilazoo.com
 maniteka.com
 mansempire.com
+mansionroar.com
 manus-analytics.com
 manydiamonds.com
 manyfishes.com
@@ -3253,6 +3263,7 @@ marriedbelief.com
 marriedmailbox.com
 marriedvalue.com
 marsnextdoor.com
+marsnextstop.com
 mascguys.com
 maskdomains.com
 maskedadmin.com
@@ -3494,6 +3505,7 @@ muleoutlaw.com
 mundanenail.com
 mushroomgods.com
 mushywaste.com
+musicactivists.com
 musiccounter.ru
 musicenforcer.com
 musicflashcard.com
@@ -3524,6 +3536,7 @@ myprivate.pics
 myreferer.com
 myseostats.com
 mysketchpad.com
+myskinguru.com
 mysocialpixel.com
 mystat-in.net
 mystat.hu
@@ -3545,6 +3558,7 @@ mywebstats.com.au
 mywebstats.org
 n-analytics.io
 nablounge.com
+nailcal.com
 naillearn.com
 naivestatement.com
 naj.sk
@@ -3582,6 +3596,7 @@ neighborhoodbiketours.com
 neighborlywatch.com
 neonsites.com
 nerdworldcon.com
+nerdyflair.com
 nervoussummer.com
 nestbuyers.com
 net-filter.com
@@ -3811,6 +3826,7 @@ oswstat.cc
 otik.de
 otoshiana.com
 ourblogthing.com
+ourcozycubbyhole.com
 ournet-analytics.com
 ourstats.de
 oursustainable.com
@@ -4013,6 +4029,7 @@ platformpanda.com
 plausible-analytics-ce-production-4184.up.railway.app
 plausible.io
 plavxml.com
+playdynamo.com
 playerhappy.com
 playerscache.com
 playfulriver.com
@@ -4739,6 +4756,7 @@ shesubscriptions.com
 shgcdn3.com
 shhh.lol
 shidazuqiuappwangzhan.com
+shinycreated.com
 shinypond.com
 shinystat.com
 shinystat.it
