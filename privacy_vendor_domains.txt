@@ -883,10 +883,12 @@ captivatingperformance.com
 carbongarden.net
 carcheetah.com
 carconqueror.com
+cardcolleague.com
 cardcoyote.com
 cardmanor.com
 cardmethod.com
 cardproducer.com
+cardscouting.com
 carefuldolls.com
 cargrasp.com
 caringcast.com
@@ -998,6 +1000,7 @@ circascope.com
 circle.am
 circlelevel.com
 cirrus-full-snapshots-track-csv-v1-0-na-prod.s3.amazonaws.com
+cispromos.com
 citiservi.es
 citizensactive.com
 citrusad.net
@@ -1617,6 +1620,7 @@ distributionpocket.com
 distributiontomatoes.com
 disturbedquiet.com
 disutgh7q0ncc.cloudfront.net
+divadd.com
 divolution.com
 djers.com
 dkotrack.com
@@ -1700,6 +1704,7 @@ dtxtngytz5im1.cloudfront.net
 dualping.com
 duckshelf.com
 duetcode.com
+durablepromo.com
 durationmedia.net
 dusthorses.com
 dustydime.com
@@ -2537,6 +2542,7 @@ hentaicounter.com
 henwilkson.com
 herogrid.com
 hexagon-analytics.com
+hexcask.com
 heycomputers.com
 heycrate.com
 heyhotshots.com
@@ -3278,6 +3284,7 @@ massivemark.com
 master-shopify-tracker.s3.amazonaws.com
 masterenter.com
 masterstats.com
+matelike.com
 materialisticmoon.com
 materialmilk.com
 materialparcel.com
@@ -4002,6 +4009,7 @@ piratekarma.com
 pirsch.io
 pisano.com.tr
 pitmanmusic.com
+pitykitty.com
 pivotfresh.com
 piwik.org
 piwik.pro
@@ -4232,6 +4240,7 @@ pvdpix.com
 pwrlkyotm.com
 pxaction.com
 pxi.pub
+pyramidarts.net
 pzapi-nb.com
 q-counter.com
 q-stats.nl
@@ -4451,6 +4460,7 @@ retargetly.com
 retrievemint.com
 retrocrypt.com
 retrorays.com
+retrorecap.com
 revcatch.com
 revenuepilot.com
 revenueroll.com
@@ -4708,6 +4718,7 @@ seniordynamic.com
 senscal.com
 sensor.org.ua
 sensorsdata.cn
+sensorysurvey.com
 sentifi.com
 sentinelbi.com
 sentinelp.com
@@ -4777,6 +4788,7 @@ shirtseasons.com
 shirtsidewalk.com
 shiveringspot.com
 shiverscissors.com
+shoalgames.com
 shockinggrass.com
 shockingship.com
 shoeboxclubhouse.com
@@ -4800,6 +4812,7 @@ sibulla.com
 sicksmash.com
 siderain.com
 sidetrades.com
+sierraflow.net
 sierrakermit.com
 siftscience.com
 sigmawizard.com
@@ -5516,6 +5529,7 @@ top10sportsites.com
 topblogarea.com
 topcrazypress.com
 topdepo.com
+topfishingadvice.com
 tophits4u.de
 topicalcartel.com
 topicjungle.com
