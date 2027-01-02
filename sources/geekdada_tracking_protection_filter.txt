@@ -4,6 +4,7 @@
 .ib.snssdk.com
 .xlog.snssdk.com
 .log.snssdk.com
+.dm.slim02.jp
 .analytics2.truyen-hentai.com
 .track.bidgx.com
 .srv.bidgx.com
@@ -625,7 +626,7 @@
 .profile-api.amplitude.com
 .analytics.muses.org
 .smb-ecommerce-upsell.rokt.com
-.trueprofit.io
+.svc.trueprofit.io
 .reco.target2sell.com
 .t.tnafpt.com
 .getmetrical.com
@@ -2883,7 +2884,6 @@
 .forkcdn.com
 .formalyzer.com
 .formisimo.com
-.forter.com
 .foundry42.com
 .fout.jp
 .fpctraffic2.com
@@ -118564,6 +118564,7 @@
 .tagman.britishairways.com
 .ct.pinterest.com
 .incoming.telemetry.mozilla.org
+.s-cdn.anthropic.com
 .trk2.peatix.com
 .gif.mb.softbank.jp
 .kuronekoyamato.webcas.net
@@ -129584,6 +129585,7 @@
 .antcarter.com
 .anxiousapples.com
 .apeorganics.com
+.apextheme.com
 .applocus.com
 .applyless.com
 .appsecstudio.com
@@ -129730,6 +129732,7 @@
 .billtable.com
 .binarycrest.com
 .binarykite.com
+.binaryshine.com
 .binspiredtees.com
 .biocatalysts.net
 .biologylog.com
@@ -129787,6 +129790,7 @@
 .borefee.com
 .boringberry.com
 .boringpirate.com
+.botanicalray.com
 .bouncyproperty.com
 .boundarybusiness.com
 .boundlessargument.com
@@ -129806,6 +129810,7 @@
 .breezybright.com
 .breezygrove.com
 .brewthing.com
+.brewtropic.com
 .brianwould.com
 .brighttoe.com
 .briskedge.net
@@ -129858,6 +129863,7 @@
 .calmstudent.com
 .calvarycards.com
 .calypsocapsule.com
+.camelean.com
 .camelsfestival.com
 .camelspark.com
 .campcounselor.net
@@ -129977,6 +129983,7 @@
 .clovehall.com
 .cloverkeys.com
 .clumsycar.com
+.clustershy.com
 .clutchcourses.com
 .coachingalerts.com
 .coachingprep.com
@@ -130065,6 +130072,7 @@
 .couponbright.com
 .couponrail.com
 .courageousbaby.com
+.coursecolors.com
 .coverlayer.com
 .cowbelltime.com
 .cowboyskid.com
@@ -130211,6 +130219,7 @@
 .discjockeys.net
 .discopond.com
 .discreetfield.com
+.discreetmath.com
 .discreetquarter.com
 .discusfishinfo.com
 .dispeldesign.com
@@ -130375,6 +130384,7 @@
 .fabulousbooking.com
 .facilitatebreakfast.com
 .fadedsnow.com
+.faileveryday.com
 .fairfeeling.com
 .fairiesbranch.com
 .fairygaze.com
@@ -130466,6 +130476,7 @@
 .flameuncle.com
 .flashtexting.com
 .flatpebble.com
+.flauntsocial.com
 .fleathecat.com
 .flightark.com
 .flimsycircle.com
@@ -130520,6 +130531,7 @@
 .fourlevelsgame.com
 .fourpawsahead.com
 .foxlagoon.com
+.foxstacks.net
 .frailfruit.com
 .framebanana.com
 .franksfloral.com
@@ -130537,6 +130549,7 @@
 .friendlylook.com
 .friskyfever.com
 .frogator.com
+.fromscratchmag.com
 .fronttoad.com
 .frozekitchen.com
 .frugalfiestas.com
@@ -130548,6 +130561,7 @@
 .fullpeek.com
 .fullrestore.net
 .fumblingform.com
+.funbabyshower.com
 .functionalcrown.com
 .functionalfeather.com
 .fundguidebook.com
@@ -130574,6 +130588,7 @@
 .gaslessgrapes.com
 .gaudyairplane.com
 .gearbubbles.com
+.gearhero.net
 .geckohost.net
 .geekactive.com
 .geekbackyard.com
@@ -130597,6 +130612,7 @@
 .gistbecause.com
 .gitcrumbs.com
 .givevacation.com
+.gladiatordab.com
 .gladysway.com
 .glamhawk.com
 .glasscoyote.com
@@ -130690,6 +130706,7 @@
 .harborcub.com
 .hardsixhockey.net
 .harmonywing.com
+.haverooms.com
 .hayweb.net
 .hazmatworkshop.com
 .headbandeau.com
@@ -130752,6 +130769,7 @@
 .hostwaves.com
 .hotelcloset.com
 .houseahoy.com
+.houseinto.com
 .housewheels.com
 .howdoesthislook.com
 .howglam.com
@@ -130807,6 +130825,7 @@
 .insidepsych.net
 .insidercorp.net
 .inspirebees.com
+.instassociate.com
 .insulatech.com
 .intelligentscissors.com
 .intentlens.com
@@ -130872,6 +130891,7 @@
 .kartbarriersystem.com
 .keenquill.com
 .kernellife.com
+.keyclubs.com
 .keymono.net
 .kidpowers.com
 .kidrobotgames.com
@@ -131014,6 +131034,7 @@
 .manateemotors.com
 .mandalafairy.com
 .mangamad.com
+.mangopinion.com
 .manilazoo.com
 .mansempire.com
 .mansionroar.com
@@ -131400,6 +131421,7 @@
 .poisedfuel.com
 .poisedpig.com
 .poisonoussnakes.com
+.poketrials.com
 .polishedcrescent.com
 .polishedfolly.com
 .politeplanes.com
@@ -131558,6 +131580,7 @@
 .recipediner.com
 .recipepile.net
 .recipepin.com
+.recklesscoffee.com
 .reconditeprison.com
 .reconditerespect.com
 .recyclehits.com
@@ -131655,6 +131678,7 @@
 .rubymoonwinery.com
 .rubyswinehouse.com
 .ruralrobin.com
+.rushkit.net
 .rusticfrench.com
 .rusticprice.com
 .ruthlessdegree.com
@@ -131741,6 +131765,7 @@
 .secretspiders.com
 .secretturtle.com
 .securityannex.net
+.seecoderun.com
 .seedscissors.com
 .seekingdreams.com
 .seekingquest.com
@@ -131862,6 +131887,8 @@
 .slopesoap.com
 .smallershops.com
 .smartbuildnow.com
+.smartlifecafe.com
+.smashingants.com
 .smashquartz.com
 .smashshoe.com
 .smashsurprise.com
@@ -131936,6 +131963,7 @@
 .specialreview.net
 .specialscissors.com
 .specialtypin.com
+.specialyeti.com
 .speciesjewelry.com
 .spectacularstamp.com
 .speedhelper.com
@@ -132035,6 +132063,7 @@
 .stockerator.com
 .stockingsleet.com
 .stockingsneeze.com
+.stockspairs.com
 .stocktheme.com
 .stomachscience.com
 .stonepole.com
@@ -132377,6 +132406,7 @@
 .viowrel.com
 .viralfoodie.net
 .virtualvincent.com
+.visitthefix.com
 .vistacool.net
 .visualcommservices.com
 .vividcache.com
